@@ -1,0 +1,19 @@
+# Dependencies and build output
+node_modules/
+.next/
+out/
+dist/
+coverage/
+
+# Env and secrets
+.env
+.env*.local
+
+# Local tooling state
+.omc/
+.vercel/
+.DS_Store
+*.log
+
+# Employer's task document (not for public repo)
+task.pdf

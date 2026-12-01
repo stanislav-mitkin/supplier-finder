@@ -1,0 +1,73 @@
+schema: spec-driven
+
+context: |
+  Product: "Goulash Supplier Finder" — a web service that finds and compares
+  food-industry suppliers (ingredients, finished goods, packaging) by product
+  category and city/region, collects key facts about each supplier and helps
+  the user decide whom to contact first. Built as a take-home test for
+  Goulash.tech (role: AI Generalist / AI Automation Specialist).
+
+  Evaluation criteria (from task.pdf): clarity of the idea and service logic,
+  user convenience, prototype/demo quality, completeness of collected data,
+  justification of the chosen format, practical applicability.
+  Deliverables: public prototype URL, repository, short explanation for HR.
+
+  Tech stack:
+  - Next.js (App Router) + TypeScript strict, deployed on Vercel.
+  - Postgres (Neon) + Drizzle ORM. Keep the schema minimal: search_runs,
+    supplier_cache, usage budget counter.
+  - LLM via Vercel AI SDK (generateObject + zod). Provider and model are
+    selected by env (Anthropic / OpenAI); no provider-specific code outside
+    the adapter module.
+  - Web search behind a thin SearchProvider interface (Tavily / Yandex Search
+    API / Serper); default provider is chosen by a measured spike.
+  - Tests: Vitest; LLM and search providers are mocked in unit tests.
+
+  Core pipeline (single streaming response from a route handler):
+  query (category + region) -> LLM query expansion (3-5 phrasings) -> web
+  search -> dedupe by domain (aggregators kept, tagged source_type=aggregator)
+  -> fetch pages -> LLM extraction into SupplierProfile with per-field evidence
+  -> evidence verification in code -> stream supplier cards to the UI.
+
+  Hard budgets per search: <= 8 sites, <= 2 pages per site, fetch timeout 5s,
+  bounded concurrency, whole run must fit Vercel maxDuration.
+
+  Data integrity rule: the system never invents supplier data. Every extracted
+  field carries `evidence` (a verbatim quote) and `source_url`; code checks that
+  the quote occurs in the fetched page text, otherwise the field becomes null.
+  Phone, email and INN are additionally validated with regex.
+  Supplier location and delivery/operating region are separate fields.
+
+  Public demo constraints: API keys belong to the owner, never to visitors;
+  per-IP rate limit plus a global daily budget with a cache-only fallback;
+  seed data fallback when providers fail.
+
+  Conventions:
+  - Code, identifiers, code comments and commit messages: English.
+  - OpenSpec artifacts (proposal, specs, design, tasks) and README: Russian
+    (reviewers are Russian-speaking). Requirement keywords SHALL/MUST stay in
+    English so the validator recognises them.
+  - zod at every external boundary (LLM output, search API, HTTP input).
+  - No Claude/Anthropic authorship in commits or PRs.
+
+  Glossary:
+  - Supplier: a company that sells food products/ingredients/packaging B2B.
+  - SupplierProfile: structured record extracted from supplier web pages.
+  - Evidence: verbatim quote from a fetched page that backs a field value.
+  - SearchRun: one execution of the pipeline for a query, with status/trace.
+  - Shortlist: user-selected suppliers with notes (client-side storage).
+
+  Roadmap (changes are created lazily, one at a time):
+  1. add-search-pipeline — bootstrap, search-provider spike, pipeline with
+     evidence verification, streaming UI cards, first Vercel deploy.
+  2. add-ranking-shortlist — scoring + batch explanations, comparison table,
+     filters, shortlist with notes, RFQ draft generation, token/cost trace.
+  3. add-demo-readiness — rate limit + daily budget + cache-only mode, warmed
+     example queries, seed fallback, eval on a golden set, README, HR text.
+
+rules:
+  proposal:
+    - Include a "Non-goals" section.
+  tasks:
+    - Group tasks into numbered sections; each task is small (<= 2 hours).
+    - End every change with verification tasks (typecheck, lint, tests).
