@@ -46,7 +46,7 @@
 
 ## 6. Проверка и деплой
 
-- [ ] 6.1 Применить миграции к Neon, задать `IP_HASH_SALT` в Vercel, деплой
+- [x] 6.1 Применить миграции к Neon, задать `IP_HASH_SALT` в Vercel, деплой
 - [ ] 6.2 Smoke на production: пример из seed мгновенно, повтор запроса из снимка, `fresh`-обновление, лимит (на временно сниженном значении), заголовки без утечек
-- [ ] 6.3 `openspec validate add-demo-readiness --strict`
+- [x] 6.3 `openspec validate add-demo-readiness --strict`
 - [ ] 6.4 Commit and push этапа (typecheck/lint/tests зелёные)

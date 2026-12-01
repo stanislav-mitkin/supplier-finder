@@ -1,15 +1,15 @@
 import { z } from "zod";
 
-const field = (label: string) =>
+const field = (accusative: string, nominative: string) =>
   z
-    .string({ error: `Укажите ${label}` })
+    .string({ error: `Укажите ${accusative}` })
     .trim()
-    .min(2, `${label[0].toUpperCase()}${label.slice(1)}: минимум 2 символа`)
-    .max(100, `${label[0].toUpperCase()}${label.slice(1)}: максимум 100 символов`);
+    .min(2, `${nominative}: минимум 2 символа`)
+    .max(100, `${nominative}: максимум 100 символов`);
 
 export const searchQuerySchema = z.object({
-  category: field("категорию товара"),
-  region: field("город или регион"),
+  category: field("категорию товара", "Категория товара"),
+  region: field("город или регион", "Город или регион"),
 });
 
 export type SearchQuery = z.infer<typeof searchQuerySchema>;
