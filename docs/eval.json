@@ -1,6 +1,6 @@
 {
  "meta": {
-  "runAt": "2026-12-01 08:56 UTC",
+  "runAt": "2026-12-01 09:29 UTC",
   "model": "gpt-5.5",
   "searchProvider": "tavily",
   "environment": "офлайн-расчёт по собранным данным",
@@ -36,6 +36,12 @@
    "rejectedValues": null,
    "durationMs": null,
    "tokens": 72090,
+   "relevance": {
+    "high": 6,
+    "medium": 1,
+    "low": 0,
+    "none": 0
+   },
    "source": "seed (локально, РФ)"
   },
   {
@@ -62,6 +68,12 @@
    "rejectedValues": null,
    "durationMs": null,
    "tokens": 60807,
+   "relevance": {
+    "high": 6,
+    "medium": 0,
+    "low": 1,
+    "none": 0
+   },
    "source": "seed (локально, РФ)"
   },
   {
@@ -88,6 +100,12 @@
    "rejectedValues": null,
    "durationMs": null,
    "tokens": 42717,
+   "relevance": {
+    "high": 6,
+    "medium": 0,
+    "low": 0,
+    "none": 0
+   },
    "source": "seed (локально, РФ)"
   },
   {
@@ -114,6 +132,12 @@
    "rejectedValues": null,
    "durationMs": null,
    "tokens": 61328,
+   "relevance": {
+    "high": 3,
+    "medium": 4,
+    "low": 1,
+    "none": 0
+   },
    "source": "seed (локально, РФ)"
   },
   {
@@ -140,6 +164,12 @@
    "rejectedValues": 3,
    "durationMs": 27422,
    "tokens": 36874,
+   "relevance": {
+    "high": 1,
+    "medium": 3,
+    "low": 1,
+    "none": 0
+   },
    "source": "production (Vercel fra1)"
   },
   {
@@ -166,6 +196,12 @@
    "rejectedValues": 3,
    "durationMs": 40543,
    "tokens": 34472,
+   "relevance": {
+    "high": 5,
+    "medium": 1,
+    "low": 0,
+    "none": 0
+   },
    "source": "production (Vercel fra1)"
   },
   {
@@ -192,6 +228,12 @@
    "rejectedValues": 3,
    "durationMs": 43190,
    "tokens": 40195,
+   "relevance": {
+    "high": 3,
+    "medium": 4,
+    "low": 1,
+    "none": 0
+   },
    "source": "production (Vercel fra1)"
   }
  ],
@@ -226,6 +268,12 @@
     "rejectedValues": null,
     "durationMs": null,
     "tokens": 72090,
+    "relevance": {
+     "high": 6,
+     "medium": 1,
+     "low": 0,
+     "none": 0
+    },
     "source": "seed (локально, РФ)"
    },
    "contactChecks": [
@@ -429,6 +477,12 @@
     "rejectedValues": null,
     "durationMs": null,
     "tokens": 60807,
+    "relevance": {
+     "high": 6,
+     "medium": 0,
+     "low": 1,
+     "none": 0
+    },
     "source": "seed (локально, РФ)"
    },
    "contactChecks": [
@@ -656,6 +710,12 @@
     "rejectedValues": null,
     "durationMs": null,
     "tokens": 42717,
+    "relevance": {
+     "high": 6,
+     "medium": 0,
+     "low": 0,
+     "none": 0
+    },
     "source": "seed (локально, РФ)"
    },
    "contactChecks": [
@@ -817,6 +877,12 @@
     "rejectedValues": null,
     "durationMs": null,
     "tokens": 61328,
+    "relevance": {
+     "high": 3,
+     "medium": 4,
+     "low": 1,
+     "none": 0
+    },
     "source": "seed (локально, РФ)"
    },
    "contactChecks": [
@@ -948,6 +1014,12 @@
     "rejectedValues": 3,
     "durationMs": 27422,
     "tokens": 36874,
+    "relevance": {
+     "high": 1,
+     "medium": 3,
+     "low": 1,
+     "none": 0
+    },
     "source": "production (Vercel fra1)"
    },
    "contactChecks": [
@@ -1049,6 +1121,12 @@
     "rejectedValues": 3,
     "durationMs": 40543,
     "tokens": 34472,
+    "relevance": {
+     "high": 5,
+     "medium": 1,
+     "low": 0,
+     "none": 0
+    },
     "source": "production (Vercel fra1)"
    },
    "contactChecks": [
@@ -1186,6 +1264,12 @@
     "rejectedValues": 3,
     "durationMs": 43190,
     "tokens": 40195,
+    "relevance": {
+     "high": 3,
+     "medium": 4,
+     "low": 1,
+     "none": 0
+    },
     "source": "production (Vercel fra1)"
    },
    "contactChecks": [

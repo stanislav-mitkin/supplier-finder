@@ -1,3 +1,4 @@
+import type { LabelResult } from "./labeling";
 import { FIELD_LABEL, FIELDS, totals, type ContactCheck, type QueryMetrics, type RelevanceCounts } from "./metrics";
 
 const pct = (x: number) => `${Math.round(x * 100)}%`;
@@ -14,6 +15,7 @@ export function renderReport(
   rows: QueryMetrics[],
   contacts: Record<ContactCheck, number>,
   meta: { runAt: string; model: string; searchProvider: string; environment: string; dataNote: string },
+  labels: LabelResult | null = null,
 ): string {
   const t = totals(rows);
   const checked = contacts.confirmed + contacts.not_found + contacts.unreachable;
@@ -37,6 +39,7 @@ export function renderReport(
     `| Среднее время поиска | ${t.avgDurationSec === null ? "—" : `${t.avgDurationSec.toFixed(0)} с`} |`,
     `| Среднее число токенов LLM на поиск | ${Math.round(t.avgTokens).toLocaleString("ru-RU")} |`,
     "",
+    ...labelSection(labels),
     "## Заполненность полей (доля карточек)",
     "",
     `| ${FIELDS.map((f) => FIELD_LABEL[f]).join(" | ")} |`,
@@ -61,4 +64,25 @@ export function renderReport(
     "",
   ];
   return lines.join("\n");
+}
+
+function labelSection(labels: LabelResult | null): string[] {
+  if (!labels || labels.precision === null) {
+    return ["## Точность извлечения по ручной разметке", "", "Разметка ещё не выполнена: `docs/labeling/sample.md`.", ""];
+  }
+  return [
+    "## Точность извлечения по ручной разметке",
+    "",
+    `Человек проверил, что значение верно извлечено из цитаты и относится к своему полю. Выборка: ${labels.labeled} размеченных фактов` +
+      (labels.unlabeled ? `, ещё ${labels.unlabeled} не размечено` : "") +
+      " (`docs/labeling/sample.md`).",
+    "",
+    "| Группа полей | Верно | Точность |",
+    "|---|---|---|",
+    ...Object.entries(labels.byGroup)
+      .filter(([, g]) => g.labeled > 0)
+      .map(([name, g]) => `| ${name} | ${g.correct} из ${g.labeled} | ${pct(g.correct / g.labeled)} |`),
+    `| **Всего** | **${labels.correct} из ${labels.labeled}** | **${pct(labels.precision)}** |`,
+    "",
+  ];
 }

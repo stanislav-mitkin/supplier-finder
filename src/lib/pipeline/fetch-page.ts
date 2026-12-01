@@ -62,10 +62,14 @@ function findContactLinks(root: HTMLElement, pageUrl: string): string[] {
   return [...found].sort((a, b) => Number(isContacts(b)) - Number(isContacts(a))).slice(0, 5);
 }
 
-export async function fetchPage(url: string, parentSignal?: AbortSignal): Promise<FetchedPage | FetchFailure> {
+export async function fetchPage(
+  url: string,
+  parentSignal?: AbortSignal,
+  timeoutMs: number = FETCH_TIMEOUT_MS,
+): Promise<FetchedPage | FetchFailure> {
   const signal = parentSignal
-    ? AbortSignal.any([parentSignal, AbortSignal.timeout(FETCH_TIMEOUT_MS)])
-    : AbortSignal.timeout(FETCH_TIMEOUT_MS);
+    ? AbortSignal.any([parentSignal, AbortSignal.timeout(timeoutMs)])
+    : AbortSignal.timeout(timeoutMs);
   let res: Response;
   try {
     res = await fetch(url, {

@@ -5,7 +5,7 @@
 //                           (data/eval-captures, trace read from search_runs)
 // Both modes re-verify contacts by re-fetching source pages and write
 // docs/eval.md and docs/eval.json.
-import { readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { config } from "dotenv";
 
 config({ path: ".env.local" });
@@ -17,7 +17,6 @@ type SearchEvent = import("../src/lib/pipeline/events").SearchEvent;
 type TraceEntry = import("../src/lib/pipeline/events").TraceEntry;
 type QueryMetrics = import("../src/lib/eval/metrics").QueryMetrics;
 type ContactCheck = import("../src/lib/eval/metrics").ContactCheck;
-type Snapshot = import("../src/lib/snapshots/snapshot").Snapshot;
 
 interface Run {
   query: { category: string; region: string };
@@ -46,25 +45,26 @@ async function liveRuns(): Promise<Run[]> {
 }
 
 async function offlineRuns(): Promise<Run[]> {
-  const runs: Run[] = [];
-  for (const f of readdirSync("data/seed").filter((n) => n.endsWith(".json")).sort()) {
-    const s = JSON.parse(readFileSync(`data/seed/${f}`, "utf8")) as Snapshot;
-    runs.push({ query: s.query, events: s.events, trace: null, source: "seed (локально, РФ)" });
-  }
+  const { loadCollectedRuns } = await import("../src/lib/eval/collected");
   const { getDb } = await import("../src/lib/db/client");
   const { searchRuns } = await import("../src/lib/db/schema");
   const { eq } = await import("drizzle-orm");
-  for (const f of readdirSync("data/eval-captures").filter((n) => n.endsWith(".ndjson")).sort()) {
-    const events = readFileSync(`data/eval-captures/${f}`, "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l) as SearchEvent);
-    const runId = events.find((e) => e.type === "run")?.runId ?? null;
-    const [row] = runId
-      ? await getDb().select({ trace: searchRuns.trace, category: searchRuns.queryCategory, region: searchRuns.queryRegion }).from(searchRuns).where(eq(searchRuns.id, runId))
-      : [];
-    if (!row) {
-      console.log(`skip ${f}: run record not found`);
+  const runs: Run[] = [];
+  for (const c of loadCollectedRuns()) {
+    if (!c.runId) {
+      runs.push({ query: c.query!, events: c.events, trace: null, source: c.source });
       continue;
     }
-    runs.push({ query: { category: row.category, region: row.region }, events, trace: row.trace as TraceEntry[], source: "production (Vercel fra1)" });
+    // Production captures: query and trace come from the stored run record.
+    const [row] = await getDb()
+      .select({ trace: searchRuns.trace, category: searchRuns.queryCategory, region: searchRuns.queryRegion })
+      .from(searchRuns)
+      .where(eq(searchRuns.id, c.runId));
+    if (!row) {
+      console.log(`skip capture ${c.runId}: run record not found`);
+      continue;
+    }
+    runs.push({ query: { category: row.category, region: row.region }, events: c.events, trace: row.trace as TraceEntry[], source: c.source });
   }
   return runs;
 }
@@ -74,7 +74,13 @@ const runs = offline ? await offlineRuns() : await liveRuns();
 const pageCache = new Map<string, string | null>();
 async function pageText(url: string): Promise<string | null> {
   if (!pageCache.has(url)) {
-    const page = await fetchPage(url);
+    // Re-verification is not time-bound: a longer timeout and one retry keep
+    // network noise from being reported as unreachable sources.
+    let page = await fetchPage(url, undefined, 15_000);
+    if (isFetchFailure(page) && (page.reason === "timeout" || page.reason === "network")) {
+      await new Promise((r) => setTimeout(r, 2000));
+      page = await fetchPage(url, undefined, 15_000);
+    }
     pageCache.set(url, isFetchFailure(page) ? null : page.text);
   }
   return pageCache.get(url)!;
@@ -109,6 +115,9 @@ const meta = {
     ? `Данные: ${runs.length} уже выполненных поисков — seed-снимки демо-примеров (собраны локально из РФ) и production-прогоны на Vercel; новых вызовов LLM и поиска не было. Это не полный golden set из \`data/golden-set.json\`: полный живой прогон — \`npm run eval\` (платный).`
     : "Данные: golden set `data/golden-set.json`, кэш профилей и сохранённые результаты не использовались.",
 };
-writeFileSync("docs/eval.md", renderReport(rows, contacts, meta));
+const labels = existsSync("docs/labeling/result.json")
+  ? (JSON.parse(readFileSync("docs/labeling/result.json", "utf8")) as import("../src/lib/eval/labeling").LabelResult)
+  : null;
+writeFileSync("docs/eval.md", renderReport(rows, contacts, meta, labels));
 writeFileSync("docs/eval.json", `${JSON.stringify({ meta, contacts, rows, raw }, null, 1)}\n`);
 console.log("contacts:", contacts, "→ docs/eval.md");

@@ -69,8 +69,11 @@ flowchart LR
 | Карточек с проверенным телефоном или email | 89% (47 карточек) |
 | Контакты, подтверждённые повторной загрузкой страницы-источника | 135 из 135 (ещё 6 страниц не открылись) |
 | Значений, отклонённых проверкой цитат и форматов | 3% |
+| Релевантность найденных поставщиков (оценка ИИ): продают искомое / смежное / не то | 64% / 28% / 9% |
 | Заполненность: местоположение / доставка / цена / MOQ / документы | 87% / 74% / 49% / 32% / 36% |
 | Время поиска / токенов LLM на поиск | ~37 с / ~50 тыс. |
+
+Точность интерпретации цитат оценивается ручной разметкой случайной выборки фактов: [docs/labeling/sample.md](docs/labeling/sample.md) (`npm run label -- score` после разметки).
 
 Полный живой прогон на эталонном наборе из 10 запросов (`data/golden-set.json`): `npm run eval` (платный).
 
@@ -91,7 +94,7 @@ flowchart LR
 
 ## Технологии
 
-Next.js 16 (App Router, TypeScript strict), Vercel AI SDK v7 (OpenAI `gpt-5.5` для извлечения, `gpt-5.4-mini` для вспомогательных шагов; провайдер переключается через env, поддержан Anthropic), Tavily (поиск и Extract; Serper — альтернатива), Neon Postgres + Drizzle, Tailwind 4 + shadcn/ui, Vitest (90 unit-тестов).
+Next.js 16 (App Router, TypeScript strict), Vercel AI SDK v7 (OpenAI `gpt-5.5` для извлечения, `gpt-5.4-mini` для вспомогательных шагов; провайдер переключается через env, поддержан Anthropic), Tavily (поиск и Extract; Serper — альтернатива), Neon Postgres + Drizzle, Tailwind 4 + shadcn/ui, Vitest (98 unit-тестов).
 
 ## Процесс разработки: Spec-Driven Development
 
