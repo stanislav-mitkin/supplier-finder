@@ -16,6 +16,6 @@
 
 ## 3. Проверка
 
-- [ ] 3.1 `typecheck`, `lint`, `test`, `build`; `openspec validate fix-action-feedback --strict`
-- [ ] 3.2 Деплой; проверка на production, что профиль `russhoreca23.ru` из seed-снимка проходит схему `/api/rfq` (запрос с некорректными параметрами → ответ 400 с ошибками полей, а не профиля)
-- [ ] 3.3 Commit and push этапа (typecheck/lint/tests зелёные)
+- [x] 3.1 `typecheck`, `lint`, `test`, `build`; `openspec validate fix-action-feedback --strict`
+- [x] 3.2 Деплой; проверка на production, что профиль `russhoreca23.ru` из seed-снимка проходит схему `/api/rfq` (запрос с некорректными параметрами → ответ 400 с ошибками полей, а не профиля)
+- [x] 3.3 Commit and push этапа (typecheck/lint/tests зелёные)
