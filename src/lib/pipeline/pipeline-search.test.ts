@@ -132,6 +132,17 @@ describe("loadCandidatePages", () => {
     expect(blocked.failures[0].reason).toBe("timeout");
   });
 
+  it("falls back to the site home page when a deep link is 404", async () => {
+    vi.stubGlobal("fetch", vi.fn(async (url: string) =>
+      url === "https://d.ru/"
+        ? new Response(`<p>${"Производство упаковки для пищевых продуктов. ".repeat(3)}</p>`, { status: 200, headers: { "content-type": "text/html" } })
+        : new Response("", { status: 404, headers: { "content-type": "text/html" } }),
+    ));
+    const [r] = await loadCandidatePages([{ ...candidate("d.ru"), url: "https://d.ru/catalog/item-1" }]);
+    expect(r.pages.map((p) => p.url)).toEqual(["https://d.ru/"]);
+    expect(r.failures[0]).toMatchObject({ reason: "http", detail: "404" });
+  });
+
   it("fetches the contacts page found on the main page", async () => {
     const html: Record<string, string> = {
       "https://c.ru/": `<p>${"Сыр моцарелла оптом от производителя. ".repeat(3)}</p><a href="/kontakty">Контакты</a>`,

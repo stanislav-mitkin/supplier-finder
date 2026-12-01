@@ -38,6 +38,9 @@ export async function generateStructured<T extends z.ZodType>(params: {
     system: params.system,
     prompt: params.prompt,
     abortSignal: params.abortSignal,
+    // Extraction and expansion are reading tasks; low reasoning keeps latency
+    // within the streaming budget. Ignored by non-OpenAI providers.
+    providerOptions: { openai: { reasoningEffort: "low" } },
   });
   return {
     output: result.output as z.infer<T>,

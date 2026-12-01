@@ -36,7 +36,14 @@ export async function loadCandidatePages(
   await Promise.all(
     results.map((r) =>
       limit(async () => {
-        const main = await fetchPage(r.candidate.url, options.abortSignal);
+        let main = await fetchPage(r.candidate.url, options.abortSignal);
+        // Search results often point to deep catalog URLs that are 404 or
+        // JS-rendered; the site's home page usually has the company facts.
+        const root = siteRoot(r.candidate.url);
+        if (isFetchFailure(main) && (main.reason === "http" || main.reason === "empty") && root !== r.candidate.url) {
+          r.failures.push(main);
+          main = await fetchPage(root, options.abortSignal);
+        }
         if (isFetchFailure(main)) {
           r.failures.push(main);
           return;
@@ -74,6 +81,14 @@ export async function loadCandidatePages(
   }
 
   return results;
+}
+
+function siteRoot(url: string): string {
+  try {
+    return `${new URL(url).origin}/`;
+  } catch {
+    return url;
+  }
 }
 
 /** Providers may echo URLs with a different trailing slash or protocol. */

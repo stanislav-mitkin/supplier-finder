@@ -1,0 +1,29 @@
+import type { SearchRunStatus } from "@/lib/db/schema";
+import type { SupplierProfile } from "@/lib/profile/types";
+import type { SourceType } from "./domains";
+
+export type Stage = "expanding" | "searching" | "fetching" | "extracting" | "done";
+
+export interface CandidateInfo {
+  domain: string;
+  url: string;
+  sourceType: SourceType;
+  cached: boolean;
+}
+
+/** NDJSON events streamed from POST /api/search to the browser. */
+export type SearchEvent =
+  | { type: "run"; runId: string | null }
+  | { type: "stage"; stage: Stage }
+  | { type: "phrasings"; phrasings: string[]; usedFallback: boolean }
+  | { type: "candidates"; candidates: CandidateInfo[] }
+  | { type: "supplier"; profile: SupplierProfile; cached: boolean }
+  | { type: "warning"; message: string }
+  | { type: "done"; status: SearchRunStatus; suppliers: number; durationMs: number }
+  | { type: "error"; code: "config" | "provider" | "no_results" | "internal"; message: string };
+
+export interface TraceEntry {
+  at: number;
+  kind: "stage" | "warning" | "error" | "rejected" | "fetch_failure" | "usage";
+  data: unknown;
+}

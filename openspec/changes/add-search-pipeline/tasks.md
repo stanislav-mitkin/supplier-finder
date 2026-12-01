@@ -36,10 +36,10 @@
 
 ## 5. Стриминг и SearchRun
 
-- [ ] 5.1 `POST /api/search`: NDJSON-поток событий `stage` / `supplier` / `warning` / `done` / `error`, `maxDuration`
-- [ ] 5.2 Запись SearchRun: статусы `running` / `completed` / `partial` / `failed`, формулировки, кандидаты, трейс этапов и ошибок
-- [ ] 5.3 Явные ошибки конфигурации (нет ключа провайдера) и недоступности провайдера
-- [ ] 5.4 Commit and push этапа (typecheck/lint/tests зелёные)
+- [x] 5.1 `POST /api/search`: NDJSON-поток событий `stage` / `supplier` / `warning` / `done` / `error`, `maxDuration`
+- [x] 5.2 Запись SearchRun: статусы `running` / `completed` / `partial` / `failed`, формулировки, кандидаты, трейс этапов и ошибок
+- [x] 5.3 Явные ошибки конфигурации (нет ключа провайдера) и недоступности провайдера
+- [x] 5.4 Commit and push этапа (typecheck/lint/tests зелёные)
 
 ## 6. UI
 
