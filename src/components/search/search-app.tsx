@@ -1,11 +1,15 @@
 "use client";
 
 import { AlertTriangle, Search } from "lucide-react";
-import { useState, type FormEvent } from "react";
+import { useState, type FormEvent, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import type { SearchQuery } from "@/lib/pipeline/query";
+import type { SupplierProfile } from "@/lib/profile/types";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { ShortlistButton, ShortlistPanel } from "@/components/shortlist/shortlist-panel";
+import { useShortlist } from "@/components/shortlist/use-shortlist";
 import { SearchProgress } from "./search-progress";
 import { ResultsView } from "./results-view";
 import { useSearchStream } from "./use-search-stream";
@@ -24,7 +28,7 @@ const UNAVAILABLE_REASON: Record<string, string> = {
   extraction_failed: "ошибка обработки",
 };
 
-export function SearchApp() {
+function SearchSection({ renderActions }: { renderActions: (profile: SupplierProfile, query: SearchQuery) => ReactNode }) {
   const { state, start } = useSearchStream();
   const [query, setQuery] = useState<SearchQuery>({ category: "", region: "" });
   const running = state.phase === "running";
@@ -120,6 +124,7 @@ export function SearchApp() {
           region={state.query.region}
           assessments={state.assessments}
           finished={state.phase === "finished"}
+          renderActions={(profile) => renderActions(profile, state.query!)}
         />
       )}
 
@@ -152,5 +157,33 @@ export function SearchApp() {
         </p>
       )}
     </div>
+  );
+}
+
+export function SearchApp() {
+  const shortlist = useShortlist();
+
+  const actions = (profile: SupplierProfile, query: SearchQuery) => (
+    <ShortlistButton
+      active={shortlist.has(profile.domain)}
+      onToggle={() => (shortlist.has(profile.domain) ? shortlist.remove(profile.domain) : shortlist.add(profile, query))}
+    />
+  );
+
+  return (
+    <Tabs defaultValue="search">
+      <TabsList>
+        <TabsTrigger value="search">Поиск</TabsTrigger>
+        <TabsTrigger value="shortlist">
+          Шортлист{shortlist.entries.length > 0 && <span className="tabular-nums"> ({shortlist.entries.length})</span>}
+        </TabsTrigger>
+      </TabsList>
+      <TabsContent value="search" keepMounted className="mt-4">
+        <SearchSection renderActions={actions} />
+      </TabsContent>
+      <TabsContent value="shortlist" keepMounted className="mt-4">
+        <ShortlistPanel entries={shortlist.entries} onRemove={shortlist.remove} onUpdate={shortlist.update} />
+      </TabsContent>
+    </Tabs>
   );
 }
