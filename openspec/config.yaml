@@ -49,6 +49,10 @@ context: |
     English so the validator recognises them.
   - zod at every external boundary (LLM output, search API, HTTP input).
   - No Claude/Anthropic authorship in commits or PRs.
+  - Commit after every significant stage: at minimum when a numbered task
+    group in tasks.md is finished (typecheck/lint/tests green), plus after
+    any standalone milestone (first deploy, spike report). Push to origin
+    right after the commit. Never leave a finished stage uncommitted.
 
   Glossary:
   - Supplier: a company that sells food products/ingredients/packaging B2B.
@@ -71,3 +75,12 @@ rules:
   tasks:
     - Group tasks into numbered sections; each task is small (<= 2 hours).
     - End every change with verification tasks (typecheck, lint, tests).
+    - End every numbered task group with a "Commit and push" task.
+
+operations:
+  apply:
+    guidance:
+      - Commit and push after each completed task group (or standalone
+        milestone) once typecheck, lint and tests pass; use a conventional
+        English commit message describing the stage.
+      - Do not batch several finished task groups into one commit.

@@ -17,3 +17,4 @@ coverage/
 
 # Employer's task document (not for public repo)
 task.pdf
+.neon
