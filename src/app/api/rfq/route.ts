@@ -1,6 +1,8 @@
 import { ConfigError } from "@/lib/env";
 import { generateStructured } from "@/lib/llm/model";
 import { RFQ_SYSTEM, rfqOutputSchema, rfqPrompt, rfqRequestSchema } from "@/lib/rfq/rfq";
+import { clientIp, limitMessage } from "@/lib/limits/limits";
+import { checkAndConsume } from "@/lib/limits/store";
 
 export const maxDuration = 60;
 
@@ -20,6 +22,16 @@ export async function POST(req: Request) {
       }
     }
     return Response.json({ error: "Проверьте параметры запроса", fieldErrors }, { status: 400 });
+  }
+
+  try {
+    const decision = await checkAndConsume("rfq", clientIp(req.headers));
+    if (!decision.ok) {
+      return Response.json({ error: limitMessage(decision, "rfq") }, { status: 429, headers: { "Retry-After": String(decision.retryAfterSec) } });
+    }
+  } catch (err) {
+    // Limits outage must not block the demo; the request is allowed.
+    console.error(`[rfq] limit check failed: ${String(err)}`);
   }
 
   try {

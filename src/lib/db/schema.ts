@@ -1,4 +1,4 @@
-import { jsonb, pgTable, text, timestamp, uuid } from "drizzle-orm/pg-core";
+import { integer, jsonb, pgTable, primaryKey, text, timestamp, uuid } from "drizzle-orm/pg-core";
 
 export const searchRunStatus = ["running", "completed", "partial", "failed"] as const;
 export type SearchRunStatus = (typeof searchRunStatus)[number];
@@ -26,3 +26,15 @@ export const supplierCache = pgTable("supplier_cache", {
   sourceUrls: jsonb("source_urls").$type<string[]>().notNull().default([]),
   extractedAt: timestamp("extracted_at", { withTimezone: true }).notNull().defaultNow(),
 });
+
+// Rate-limit and budget counters: one row per key and time bucket.
+// Keys: "global:<kind>" (daily buckets) and "ip:<salted hash>:<kind>" (hourly).
+export const usageCounters = pgTable(
+  "usage_counters",
+  {
+    key: text("key").notNull(),
+    windowStart: timestamp("window_start", { withTimezone: true }).notNull(),
+    count: integer("count").notNull().default(0),
+  },
+  (t) => [primaryKey({ columns: [t.key, t.windowStart] })],
+);

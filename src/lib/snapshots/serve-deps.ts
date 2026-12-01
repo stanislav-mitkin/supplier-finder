@@ -5,11 +5,12 @@ import type { SearchQuery } from "@/lib/pipeline/query";
 import { runSearch } from "@/lib/pipeline/run";
 import type { ServeDeps } from "./serve";
 import { findDbSnapshot, saveSnapshot } from "./store";
+import { checkAndConsume } from "@/lib/limits/store";
 
 const HOUR_MS = 60 * 60 * 1000;
 
 /** Wires serveSearch to the database and the live pipeline. */
-export function createServeDeps(query: SearchQuery, signal: AbortSignal): ServeDeps {
+export function createServeDeps(query: SearchQuery, signal: AbortSignal, ip: string): ServeDeps {
   let ttlHours = 24;
   let hasDb = false;
   try {
@@ -22,6 +23,7 @@ export function createServeDeps(query: SearchQuery, signal: AbortSignal): ServeD
 
   return {
     snapshotTtlMs: ttlHours * HOUR_MS,
+    consume: hasDb ? () => checkAndConsume("search", ip) : undefined,
     findSnapshot: async (key, maxAgeMs) => {
       if (!hasDb) return null;
       const snapshot = await findDbSnapshot(key, maxAgeMs);

@@ -15,6 +15,13 @@
       "when": 1796114803747,
       "tag": "0001_demonic_lucky_pierre",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796114914255,
+      "tag": "0002_stale_jean_grey",
+      "breakpoints": true
     }
   ]
 }

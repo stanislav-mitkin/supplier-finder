@@ -2,6 +2,7 @@ import type { SearchEvent } from "@/lib/pipeline/events";
 import { parseSearchQuery } from "@/lib/pipeline/query";
 import { serveSearch } from "@/lib/snapshots/serve";
 import { createServeDeps } from "@/lib/snapshots/serve-deps";
+import { clientIp } from "@/lib/limits/limits";
 
 // Upper bound of Vercel Hobby with Fluid compute. The pipeline stops itself
 // earlier (TIME_BUDGET_MS) so the run record is saved and the stream closes
@@ -35,7 +36,7 @@ export async function POST(req: Request) {
           // The client is gone; keep running so the run record is still saved.
         }
       };
-      await serveSearch(parsed.query, { fresh }, createServeDeps(parsed.query, signal), emit);
+      await serveSearch(parsed.query, { fresh }, createServeDeps(parsed.query, signal, clientIp(req.headers)), emit);
       try {
         controller.close();
       } catch {

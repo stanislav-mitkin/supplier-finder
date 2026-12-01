@@ -24,6 +24,7 @@ export interface SearchState {
   unavailable: Array<{ domain: string; url: string; reason: string }>;
   warnings: string[];
   error: string | null;
+  errorCode: string | null;
   fieldErrors: FieldErrors;
   status: SearchRunStatus | null;
   /** True when the stream ended without a "done" event (network / function cut-off). */
@@ -45,6 +46,7 @@ const initial: SearchState = {
   unavailable: [],
   warnings: [],
   error: null,
+  errorCode: null,
   fieldErrors: {},
   status: null,
   interrupted: false,
@@ -77,7 +79,7 @@ function reduce(state: SearchState, event: SearchEvent): SearchState {
     case "warning":
       return { ...state, warnings: [...state.warnings, event.message] };
     case "error":
-      return { ...state, error: event.message };
+      return { ...state, error: event.message, errorCode: event.code };
     case "done":
       return { ...state, phase: "finished", status: event.status, durationMs: event.durationMs };
   }

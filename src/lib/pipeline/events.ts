@@ -31,7 +31,7 @@ export type SearchEvent =
   | { type: "usage"; usage: UsageReport }
   | { type: "assessment"; assessments: Record<string, Assessment> }
   | { type: "done"; status: SearchRunStatus; suppliers: number; durationMs: number }
-  | { type: "error"; code: "config" | "provider" | "no_results" | "internal"; message: string };
+  | { type: "error"; code: "config" | "provider" | "no_results" | "internal" | "limited"; message: string; retryAfterSec?: number };
 
 export interface TraceEntry {
   at: number;

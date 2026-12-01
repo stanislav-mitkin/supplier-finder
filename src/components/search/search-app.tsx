@@ -110,7 +110,10 @@ function SearchSection({ renderActions }: { renderActions: (profile: SupplierPro
           <AlertTriangle className="mt-0.5 size-4 shrink-0 text-destructive" aria-hidden />
           <div className="flex flex-col gap-2">
             <p>{state.error}</p>
-            {state.suppliers.length === 0 && (
+            {state.errorCode === "limited" && (
+              <p className="text-muted-foreground">Примеры под формой работают без лимита — откройте любой из них.</p>
+            )}
+            {state.suppliers.length === 0 && state.errorCode !== "limited" && (
               <Button variant="outline" size="sm" className="w-fit" onClick={() => submit(query)}>Повторить поиск</Button>
             )}
           </div>

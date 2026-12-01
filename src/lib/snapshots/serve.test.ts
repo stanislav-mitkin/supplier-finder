@@ -102,4 +102,29 @@ describe("serveSearch", () => {
     expect(d.run).toHaveBeenCalledOnce();
     expect(events.at(-1)).toMatchObject({ type: "done", status: "completed" });
   });
+
+  it("does not consume limits when replaying", async () => {
+    const consume = vi.fn(async () => ({ ok: true as const }));
+    await serve(deps({ consume, findSnapshot: vi.fn(async () => ({ snapshot, source: "cache" as const })) }));
+    expect(consume).not.toHaveBeenCalled();
+  });
+
+  it("serves an old snapshot when limited, otherwise a limited error", async () => {
+    const consume = vi.fn(async () => ({ ok: false as const, scope: "ip" as const, retryAfterSec: 600 }));
+    const findSnapshot = vi.fn(async (_k: string, maxAge: number | null) => (maxAge === null ? { snapshot, source: "seed" as const } : null));
+    const d = deps({ consume, findSnapshot });
+    const events = await serve(d);
+    expect(d.run).not.toHaveBeenCalled();
+    expect(events[0]).toMatchObject({ type: "snapshot", reason: "limited", source: "seed" });
+
+    const none = await serve(deps({ consume }));
+    expect(none[0]).toMatchObject({ type: "error", code: "limited", retryAfterSec: 600 });
+    expect(none.at(-1)).toMatchObject({ type: "done", status: "failed" });
+  });
+
+  it("allows the search when the limit check itself fails", async () => {
+    const d = deps({ consume: vi.fn(async () => { throw new Error("db down"); }) });
+    await serve(d);
+    expect(d.run).toHaveBeenCalledOnce();
+  });
 });
