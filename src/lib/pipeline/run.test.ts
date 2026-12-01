@@ -183,4 +183,16 @@ describe("runSearch", () => {
     expect(failed.record.status).toBe("completed");
     expect(failed.events).toContainEqual(expect.objectContaining({ type: "warning", message: expect.stringContaining("Оценка ИИ недоступна") }));
   });
+
+  it("reports a provider outage when every extraction fails with an error", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => page()));
+    const { events, record } = await collect(deps({
+      extract: async () => {
+        throw new Error("429 insufficient_quota");
+      },
+    }));
+    expect(record.status).toBe("failed");
+    expect(events).toContainEqual(expect.objectContaining({ type: "error", code: "provider" }));
+    expect(events.some((e) => e.type === "supplier")).toBe(false);
+  });
 });

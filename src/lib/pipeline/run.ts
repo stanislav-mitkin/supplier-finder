@@ -76,6 +76,8 @@ export async function runSearch(
     emit({ type: "warning", message });
   };
   let suppliers = 0;
+  // Extractions that failed with an LLM error (e.g. exhausted API balance).
+  let extractionErrors = 0;
   const shown: SupplierProfile[] = [];
 
   let runId: string | null = null;
@@ -182,6 +184,14 @@ export async function runSearch(
       warn("Время поиска истекло — показаны неполные результаты");
       return finish(suppliers > 0 ? "partial" : "failed", suppliers > 0 ? undefined : { code: "internal", message: "Время поиска истекло" });
     }
+    // Nothing shown because the model failed (not because sites were empty):
+    // report a provider outage so the user gets an explanation or a saved result.
+    if (suppliers === 0 && extractionErrors > 0) {
+      return finish("failed", {
+        code: "provider",
+        message: "Сервис извлечения данных сейчас недоступен — попробуйте позже или откройте один из примеров.",
+      });
+    }
     return finish("completed");
   } catch (err) {
     if (err instanceof ConfigError) return finish("failed", { code: "config", message: `Ошибка конфигурации сервера: ${err.message}` });
@@ -207,6 +217,7 @@ export async function runSearch(
 
         if (result.error || isEmptyProfile(result.profile)) {
           empty++;
+          if (result.error) extractionErrors++;
           const reason = result.error ? "extraction_failed" : result.profile.status === "no_data" ? "no_data" : "empty";
           record.candidates.push({ domain: candidate.domain, sourceType: candidate.sourceType, outcome: reason });
           emit({ type: "unavailable", domain: candidate.domain, url: candidate.url, reason });
