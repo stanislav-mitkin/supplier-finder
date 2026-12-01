@@ -16,6 +16,12 @@ export interface CandidateInfo {
 /** NDJSON events streamed from POST /api/search to the browser. */
 export type SearchEvent =
   | { type: "run"; runId: string | null }
+  | {
+      type: "snapshot";
+      source: "cache" | "seed";
+      reason: "recent" | "fallback" | "limited";
+      completedAt: string;
+    }
   | { type: "stage"; stage: Stage }
   | { type: "phrasings"; phrasings: string[]; usedFallback: boolean }
   | { type: "candidates"; candidates: CandidateInfo[] }

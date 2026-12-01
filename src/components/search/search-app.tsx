@@ -12,6 +12,7 @@ import { ShortlistButton, ShortlistPanel } from "@/components/shortlist/shortlis
 import { useShortlist } from "@/components/shortlist/use-shortlist";
 import { RfqDialog } from "@/components/rfq/rfq-dialog";
 import { SearchProgress } from "./search-progress";
+import { SnapshotBanner } from "./snapshot-banner";
 import { ResultsView } from "./results-view";
 import { useSearchStream } from "./use-search-stream";
 import { formatUsage } from "./format-usage";
@@ -94,7 +95,15 @@ function SearchSection({ renderActions }: { renderActions: (profile: SupplierPro
         </div>
       </form>
 
-      {state.phase !== "idle" && <SearchProgress state={state} />}
+      {state.snapshot && state.query ? (
+        <SnapshotBanner
+          snapshot={state.snapshot}
+          disabled={running}
+          onRefresh={() => state.query && void start(state.query, { fresh: true })}
+        />
+      ) : (
+        state.phase !== "idle" && <SearchProgress state={state} />
+      )}
 
       {state.error && (
         <div role="alert" className="flex items-start gap-2 rounded-xl border border-destructive/30 bg-destructive/5 p-4 text-sm">

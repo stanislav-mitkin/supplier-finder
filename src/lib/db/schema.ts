@@ -14,6 +14,8 @@ export const searchRuns = pgTable("search_runs", {
   candidates: jsonb("candidates").$type<unknown[]>().notNull().default([]),
   trace: jsonb("trace").$type<unknown[]>().notNull().default([]),
   error: text("error"),
+  // Snapshot of a completed run for instant replay (see lib/snapshots).
+  result: jsonb("result"),
   startedAt: timestamp("started_at", { withTimezone: true }).notNull().defaultNow(),
   finishedAt: timestamp("finished_at", { withTimezone: true }),
 });

@@ -1,7 +1,7 @@
-import { createPipelineDeps } from "@/lib/pipeline/deps";
 import type { SearchEvent } from "@/lib/pipeline/events";
 import { parseSearchQuery } from "@/lib/pipeline/query";
-import { runSearch } from "@/lib/pipeline/run";
+import { serveSearch } from "@/lib/snapshots/serve";
+import { createServeDeps } from "@/lib/snapshots/serve-deps";
 
 // Upper bound of Vercel Hobby with Fluid compute. The pipeline stops itself
 // earlier (TIME_BUDGET_MS) so the run record is saved and the stream closes
@@ -18,6 +18,8 @@ export async function POST(req: Request) {
   }
   const parsed = parseSearchQuery(body);
   if (!parsed.ok) return Response.json({ errors: parsed.errors }, { status: 400 });
+  // "fresh" skips replay of a recent snapshot (the "Обновить" button).
+  const fresh = typeof body === "object" && body !== null && (body as { fresh?: unknown }).fresh === true;
 
   const budget = AbortSignal.timeout(TIME_BUDGET_MS);
   // Stop work when the client disconnects or the time budget is spent.
@@ -33,13 +35,7 @@ export async function POST(req: Request) {
           // The client is gone; keep running so the run record is still saved.
         }
       };
-      try {
-        await runSearch(parsed.query, createPipelineDeps(signal), emit, signal);
-      } catch (err) {
-        // Only env parsing in createPipelineDeps can throw here; runSearch never does.
-        emit({ type: "error", code: "config", message: `Ошибка конфигурации сервера: ${err instanceof Error ? err.message : String(err)}` });
-        emit({ type: "done", status: "failed", suppliers: 0, durationMs: 0 });
-      }
+      await serveSearch(parsed.query, { fresh }, createServeDeps(parsed.query, signal), emit);
       try {
         controller.close();
       } catch {

@@ -18,6 +18,9 @@ const envSchema = z.object({
 
   DATABASE_URL: z.string().optional(),
 
+  // Completed results are replayed for this long before a new search runs.
+  SNAPSHOT_TTL_HOURS: z.coerce.number().positive().default(24),
+
   // Optional prices for the per-search cost estimate (USD).
   LLM_PRICE_FAST_IN_PER_1M_USD: z.coerce.number().nonnegative().optional(),
   LLM_PRICE_FAST_OUT_PER_1M_USD: z.coerce.number().nonnegative().optional(),

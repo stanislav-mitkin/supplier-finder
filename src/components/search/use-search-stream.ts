@@ -31,6 +31,8 @@ export interface SearchState {
   durationMs: number | null;
   usage: UsageReport | null;
   assessments: Record<string, Assessment> | null;
+  /** Set when the result is a replayed snapshot instead of a live run. */
+  snapshot: { source: "cache" | "seed"; reason: "recent" | "fallback" | "limited"; completedAt: string } | null;
 }
 
 const initial: SearchState = {
@@ -49,12 +51,15 @@ const initial: SearchState = {
   durationMs: null,
   usage: null,
   assessments: null,
+  snapshot: null,
 };
 
 function reduce(state: SearchState, event: SearchEvent): SearchState {
   switch (event.type) {
     case "run":
       return state;
+    case "snapshot":
+      return { ...state, snapshot: { source: event.source, reason: event.reason, completedAt: event.completedAt } };
     case "stage":
       return { ...state, stage: event.stage };
     case "phrasings":
@@ -82,7 +87,7 @@ export function useSearchStream() {
   const [state, setState] = useState<SearchState>(initial);
   const abortRef = useRef<AbortController | null>(null);
 
-  const start = useCallback(async (query: SearchQuery) => {
+  const start = useCallback(async (query: SearchQuery, options: { fresh?: boolean } = {}) => {
     abortRef.current?.abort();
     const controller = new AbortController();
     abortRef.current = controller;
@@ -93,7 +98,7 @@ export function useSearchStream() {
       const res = await fetch("/api/search", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(query),
+        body: JSON.stringify({ ...query, fresh: options.fresh === true }),
         signal: controller.signal,
       });
       if (res.status === 400) {
