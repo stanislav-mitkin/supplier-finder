@@ -1,11 +1,11 @@
 ## 1. Bootstrap
 
-- [ ] 1.1 Создать Next.js (App Router, TS strict) проект, подключить Tailwind и shadcn/ui, ESLint, Vitest; скрипты `typecheck`, `lint`, `test`
-- [ ] 1.2 Описать env-схему на zod (`lib/env.ts`): `LLM_PROVIDER`, `LLM_MODEL_FAST`, `LLM_MODEL_EXTRACT`, ключи LLM, `SEARCH_PROVIDER`, ключи поиска, `DATABASE_URL`; `.env.example`
-- [ ] 1.3 Подключить Neon + Drizzle, таблицы `search_runs` и `supplier_cache`, первая миграция
-- [ ] 1.4 Модуль выбора модели через Vercel AI SDK (`lib/llm/model.ts`) с уровнями `fast` / `extract`
-- [ ] 1.5 Создать Vercel-проект, привязать Neon, задать env, задеплоить пустую страницу; проверить актуальный лимит `maxDuration`
-- [ ] 1.6 Commit and push этапа (typecheck/lint/tests зелёные)
+- [x] 1.1 Создать Next.js (App Router, TS strict) проект, подключить Tailwind и shadcn/ui, ESLint, Vitest; скрипты `typecheck`, `lint`, `test`
+- [x] 1.2 Описать env-схему на zod (`lib/env.ts`): `LLM_PROVIDER`, `LLM_MODEL_FAST`, `LLM_MODEL_EXTRACT`, ключи LLM, `SEARCH_PROVIDER`, ключи поиска, `DATABASE_URL`; `.env.example`
+- [x] 1.3 Подключить Neon + Drizzle, таблицы `search_runs` и `supplier_cache`, первая миграция
+- [x] 1.4 Модуль выбора модели через Vercel AI SDK (`lib/llm/model.ts`) с уровнями `fast` / `extract`
+- [x] 1.5 Создать Vercel-проект, привязать Neon, задать env, задеплоить пустую страницу; проверить актуальный лимит `maxDuration`
+- [x] 1.6 Commit and push этапа (typecheck/lint/tests зелёные)
 
 ## 2. Search providers и spike
 

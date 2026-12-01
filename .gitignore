@@ -18,3 +18,9 @@ coverage/
 # Employer's task document (not for public repo)
 task.pdf
 .neon
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts
+.vercel
+.env*
