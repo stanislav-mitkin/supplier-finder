@@ -6,10 +6,14 @@ import {
   addEntry,
   parseShortlist,
   removeEntry,
+  saveShortlist,
   SHORTLIST_KEY,
   updateEntry,
   type ShortlistEntry,
+  type ShortlistResult,
 } from "@/lib/shortlist/store";
+
+export type { ShortlistResult };
 
 // Same-tab updates are broadcast with a custom event; other tabs get "storage".
 const LOCAL_EVENT = "supplier-finder:shortlist-changed";
@@ -39,27 +43,30 @@ function subscribe(onChange: () => void): () => void {
   };
 }
 
-function commit(next: ShortlistEntry[]) {
-  try {
-    window.localStorage.setItem(SHORTLIST_KEY, JSON.stringify(next));
-  } catch {
-    // Storage full or disabled (private mode): the change is kept in memory only.
-    cachedRaw = JSON.stringify(next);
-    cachedEntries = next;
-  }
+function commit(next: ShortlistEntry[], expectDomain?: string): ShortlistResult {
+  const result = saveShortlist(window.localStorage, next, expectDomain);
   window.dispatchEvent(new Event(LOCAL_EVENT));
+  return result;
 }
 
 export function useShortlist() {
   const entries = useSyncExternalStore(subscribe, getSnapshot, () => EMPTY);
 
-  const add = useCallback((profile: SupplierProfile, query: ShortlistEntry["query"]) => commit(addEntry(getSnapshot(), profile, query)), []);
+  const add = useCallback(
+    (profile: SupplierProfile, query: ShortlistEntry["query"]) => commit(addEntry(getSnapshot(), profile, query), profile.domain),
+    [],
+  );
+  /** Puts a removed entry back as it was (undo). */
+  const restore = useCallback(
+    (entry: ShortlistEntry) => commit([entry, ...removeEntry(getSnapshot(), entry.profile.domain)], entry.profile.domain),
+    [],
+  );
   const remove = useCallback((domain: string) => commit(removeEntry(getSnapshot(), domain)), []);
   const update = useCallback(
-    (domain: string, patch: Partial<Pick<ShortlistEntry, "note" | "contacted">>) => commit(updateEntry(getSnapshot(), domain, patch)),
+    (domain: string, patch: Partial<Pick<ShortlistEntry, "note" | "contacted">>) => commit(updateEntry(getSnapshot(), domain, patch), domain),
     [],
   );
   const has = useCallback((domain: string) => entries.some((e) => e.profile.domain === domain), [entries]);
 
-  return { entries, add, remove, update, has };
+  return { entries, add, restore, remove, update, has };
 }

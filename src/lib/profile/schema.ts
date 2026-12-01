@@ -2,8 +2,11 @@ import { z } from "zod";
 import type { SupplierProfile } from "./types";
 
 // Runtime schema for profiles coming from untrusted places (localStorage,
-// request bodies). Lengths are capped to keep prompts and storage bounded.
-const str = (max: number) => z.string().max(max);
+// request bodies). Oversized strings and lists are trimmed, not rejected:
+// a real supplier with a long assortment must stay usable, while prompts
+// and storage stay bounded. Structural errors are still rejected.
+const str = (max: number) => z.string().transform((s) => s.slice(0, max));
+const list = <T extends z.ZodType>(item: T, max: number) => z.array(item).transform((xs) => xs.slice(0, max));
 
 const factSchema = z.object({
   value: str(300),
@@ -11,7 +14,7 @@ const factSchema = z.object({
   sourceUrl: str(2000),
 });
 
-const facts = z.array(factSchema).max(20);
+const facts = list(factSchema, 20);
 
 export const supplierProfileSchema = z.object({
   domain: str(253),
@@ -30,7 +33,7 @@ export const supplierProfileSchema = z.object({
   certificates: facts,
   deliveryTerms: factSchema.nullable(),
   inn: factSchema.nullable(),
-  sourceUrls: z.array(str(2000)).max(10),
+  sourceUrls: list(str(2000), 10),
   extractedAt: str(40),
   status: z.enum(["ok", "no_data"]),
 }) satisfies z.ZodType<SupplierProfile>;

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { SupplierProfile } from "@/lib/profile/types";
-import { addEntry, NOTE_MAX, parseShortlist, readShortlist, removeEntry, SHORTLIST_KEY, updateEntry, writeShortlist } from "./store";
+import { addEntry, NOTE_MAX, parseShortlist, readShortlist, removeEntry, saveShortlist, SHORTLIST_KEY, updateEntry, writeShortlist } from "./store";
+import { rfqRequestSchema } from "@/lib/rfq/rfq";
 
 const profile = (domain: string): SupplierProfile => ({
   domain, name: domain, website: `https://${domain}`, sourceType: "supplier_site", supplierType: null, categories: [],
@@ -49,5 +50,30 @@ describe("shortlist store", () => {
     expect(readShortlist(storage)[0]).toMatchObject({ note: "Звонил, ждут реквизиты", contacted: true });
     expect(updateEntry(entries, "a.ru", { note: "x".repeat(5000) })[0].note).toHaveLength(NOTE_MAX);
     expect(storage.map.has(SHORTLIST_KEY)).toBe(true);
+  });
+
+  it("keeps a supplier with a long assortment, trimmed to the storage limit", () => {
+    const storage = memoryStorage();
+    const big = {
+      ...profile("russhoreca23.ru"),
+      categories: Array.from({ length: 31 }, (_, i) => ({ value: `позиция ${i}`, evidence: `позиция ${i}`, sourceUrl: "https://russhoreca23.ru/" })),
+    };
+    expect(saveShortlist(storage, addEntry([], big, query), "russhoreca23.ru")).toEqual({ ok: true });
+    const [entry] = readShortlist(storage);
+    expect(entry.profile.domain).toBe("russhoreca23.ru");
+    expect(entry.profile.categories).toHaveLength(20);
+    // The same profile is accepted by the RFQ request schema.
+    expect(rfqRequestSchema.safeParse({ profile: big, request: { product: "специи", volume: "10 кг", deliveryCity: "Краснодар" } }).success).toBe(true);
+  });
+
+  it("reports a storage failure instead of failing silently", () => {
+    const full = { getItem: () => null, setItem: () => { throw new DOMException("quota", "QuotaExceededError"); } };
+    const r = saveShortlist(full, addEntry([], profile("a.ru"), query), "a.ru");
+    expect(r).toMatchObject({ ok: false, error: expect.stringContaining("хранилище") });
+  });
+
+  it("reports structurally invalid data", () => {
+    const broken = [{ profile: { domain: 1 }, query, addedAt: "", note: "", contacted: false }] as never;
+    expect(saveShortlist(memoryStorage(), broken)).toMatchObject({ ok: false });
   });
 });

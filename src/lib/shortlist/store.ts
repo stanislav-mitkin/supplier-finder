@@ -35,6 +35,35 @@ export function parseShortlist(raw: string | null): ShortlistEntry[] {
   return out;
 }
 
+/** Applies the storage schema (trimming oversized data); throws on structural errors. */
+export function normalizeShortlist(entries: ShortlistEntry[]): ShortlistEntry[] {
+  return entries.map((e) => entrySchema.parse(e));
+}
+
+export type ShortlistResult = { ok: true } | { ok: false; error: string };
+
+/**
+ * Validates (trimming oversized data), writes and reads back the shortlist.
+ * Every failure is returned so the UI can tell the user.
+ */
+export function saveShortlist(storage: KeyValueStorage, entries: ShortlistEntry[], expectDomain?: string): ShortlistResult {
+  let normalized: ShortlistEntry[];
+  try {
+    normalized = normalizeShortlist(entries);
+  } catch {
+    return { ok: false, error: "Данные поставщика не удалось подготовить к сохранению" };
+  }
+  try {
+    storage.setItem(SHORTLIST_KEY, JSON.stringify(normalized));
+  } catch {
+    return { ok: false, error: "Браузер не дал сохранить шортлист: хранилище переполнено или отключено" };
+  }
+  if (expectDomain && !readShortlist(storage).some((e) => e.profile.domain === expectDomain)) {
+    return { ok: false, error: "Запись не сохранилась в шортлисте" };
+  }
+  return { ok: true };
+}
+
 export function readShortlist(storage: KeyValueStorage): ShortlistEntry[] {
   return parseShortlist(storage.getItem(SHORTLIST_KEY));
 }
