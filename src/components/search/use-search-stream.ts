@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useRef, useState } from "react";
+import { toast } from "sonner";
 import type { SearchRunStatus } from "@/lib/db/schema";
 import type { CandidateInfo, SearchEvent, Stage } from "@/lib/pipeline/events";
 import type { FieldErrors, SearchQuery } from "@/lib/pipeline/query";
@@ -117,7 +118,7 @@ export function useSearchStream() {
         setState({ ...initial, fieldErrors: body.errors });
         return;
       }
-      if (!res.ok || !res.body) throw new Error(`HTTP ${res.status}`);
+      if (!res.ok || !res.body) throw new Error(`сервер ответил ${res.status}`);
 
       const reader = res.body.pipeThrough(new TextDecoderStream()).getReader();
       let buffer = "";
@@ -131,11 +132,13 @@ export function useSearchStream() {
           if (!line.trim()) continue;
           const event = JSON.parse(line) as SearchEvent;
           if (event.type === "done") sawDone = true;
+          if (event.type === "error") toast.error("Поиск не выполнен", { description: event.message });
           setState((s) => reduce(s, event));
         }
       }
     } catch (err) {
       if (controller.signal.aborted) return;
+      toast.error("Соединение с сервером прервано", { description: "Показаны результаты, полученные до сбоя. Попробуйте повторить поиск." });
       setState((s) => ({ ...s, error: s.error ?? `Соединение прервано: ${err instanceof Error ? err.message : String(err)}` }));
     }
     if (!sawDone && !controller.signal.aborted) {

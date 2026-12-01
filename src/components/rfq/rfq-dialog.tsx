@@ -2,6 +2,7 @@
 
 import { Copy, FileText, Loader2, Mail, Phone } from "lucide-react";
 import { useState } from "react";
+import { toast } from "sonner";
 import { buttonVariants, Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
@@ -40,13 +41,16 @@ export function RfqDialog({ profile, defaults }: { profile: SupplierProfile; def
       });
       const data = (await res.json()) as RfqDraft & { error?: string; fieldErrors?: FieldErrors };
       if (!res.ok) {
+        const message = data.error ?? "Не удалось подготовить черновик";
         setErrors(data.fieldErrors ?? {});
-        setError(data.error ?? "Не удалось подготовить черновик");
+        setError(message);
+        toast.error("Черновик КП не подготовлен", { description: message });
         return;
       }
       setDraft({ subject: data.subject, body: data.body });
     } catch {
       setError("Нет связи с сервером, попробуйте ещё раз");
+      toast.error("Черновик КП не подготовлен", { description: "Нет связи с сервером, попробуйте ещё раз" });
     } finally {
       setLoading(false);
     }
@@ -54,9 +58,14 @@ export function RfqDialog({ profile, defaults }: { profile: SupplierProfile; def
 
   const copy = async () => {
     if (!draft) return;
-    await navigator.clipboard.writeText(`${draft.subject}\n\n${draft.body}`);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    try {
+      await navigator.clipboard.writeText(`${draft.subject}\n\n${draft.body}`);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+      toast.success("Черновик скопирован");
+    } catch {
+      toast.error("Не удалось скопировать", { description: "Выделите текст письма и скопируйте вручную" });
+    }
   };
 
   return (

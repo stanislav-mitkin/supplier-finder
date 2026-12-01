@@ -10,6 +10,8 @@ import type { SupplierProfile } from "@/lib/profile/types";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ShortlistButton, ShortlistPanel } from "@/components/shortlist/shortlist-panel";
 import { useShortlist } from "@/components/shortlist/use-shortlist";
+import type { ShortlistEntry } from "@/lib/shortlist/store";
+import { toast } from "sonner";
 import { RfqDialog } from "@/components/rfq/rfq-dialog";
 import { SearchProgress } from "./search-progress";
 import { SnapshotBanner } from "./snapshot-banner";
@@ -170,15 +172,51 @@ function SearchSection({ renderActions }: { renderActions: (profile: SupplierPro
 export function SearchApp() {
   const shortlist = useShortlist();
 
+  const toggleShortlist = (profile: SupplierProfile, query: SearchQuery) => {
+    if (shortlist.has(profile.domain)) {
+      removeFromShortlist(profile.domain);
+      return;
+    }
+    const result = shortlist.add(profile, query);
+    if (result.ok) toast.success("Добавлено в шортлист", { description: profile.name });
+    else toast.error("Не удалось добавить в шортлист", { description: result.error });
+  };
+
+  const removeFromShortlist = (domain: string) => {
+    const entry = shortlist.entries.find((e) => e.profile.domain === domain);
+    const result = shortlist.remove(domain);
+    if (!result.ok) {
+      toast.error("Не удалось убрать из шортлиста", { description: result.error });
+      return;
+    }
+    toast("Убрано из шортлиста", {
+      description: entry?.profile.name,
+      action: entry
+        ? {
+            label: "Вернуть",
+            onClick: () => {
+              const restored = shortlist.restore(entry);
+              if (!restored.ok) toast.error("Не удалось вернуть запись", { description: restored.error });
+            },
+          }
+        : undefined,
+    });
+  };
+
+  const updateShortlist = (domain: string, patch: Partial<Pick<ShortlistEntry, "note" | "contacted">>) => {
+    const result = shortlist.update(domain, patch);
+    if (!result.ok) {
+      toast.error(patch.note !== undefined ? "Заметка не сохранена" : "Отметка не сохранена", { description: result.error });
+    }
+    return result;
+  };
+
   const rfq = (profile: SupplierProfile, query: SearchQuery) => (
     <RfqDialog profile={profile} defaults={{ product: query.category, deliveryCity: query.region }} />
   );
   const actions = (profile: SupplierProfile, query: SearchQuery) => (
     <>
-      <ShortlistButton
-        active={shortlist.has(profile.domain)}
-        onToggle={() => (shortlist.has(profile.domain) ? shortlist.remove(profile.domain) : shortlist.add(profile, query))}
-      />
+      <ShortlistButton active={shortlist.has(profile.domain)} onToggle={() => toggleShortlist(profile, query)} />
       {rfq(profile, query)}
     </>
   );
@@ -195,7 +233,7 @@ export function SearchApp() {
         <SearchSection renderActions={actions} />
       </TabsContent>
       <TabsContent value="shortlist" keepMounted className="mt-4">
-        <ShortlistPanel entries={shortlist.entries} onRemove={shortlist.remove} onUpdate={shortlist.update} renderActions={rfq} />
+        <ShortlistPanel entries={shortlist.entries} onRemove={removeFromShortlist} onUpdate={updateShortlist} renderActions={rfq} />
       </TabsContent>
     </Tabs>
   );
