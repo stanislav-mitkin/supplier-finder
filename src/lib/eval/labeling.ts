@@ -110,11 +110,18 @@ export interface LabelResult {
   unlabeled: number;
   precision: number | null;
   byGroup: Record<string, { labeled: number; correct: number }>;
+  /** Facts marked incorrect, with the labeler's comment. */
+  errors: Array<{ n: number; field: string; value: string; comment: string }>;
 }
 
-/** Reads `+` / `−` (or `-`) marks from the sample table. */
+/**
+ * Reads marks from the sample table. A mark starts with `+` (correct) or
+ * `−`/`-` (incorrect) and may be followed by a comment; anything else,
+ * including mixed marks like "+ и -", counts as unlabeled.
+ */
 export function scoreLabels(markdown: string): LabelResult {
   const byGroup: LabelResult["byGroup"] = Object.fromEntries(Object.keys(FIELD_GROUPS).map((g) => [g, { labeled: 0, correct: 0 }]));
+  const errors: LabelResult["errors"] = [];
   let labeled = 0;
   let correct = 0;
   let unlabeled = 0;
@@ -122,20 +129,22 @@ export function scoreLabels(markdown: string): LabelResult {
     const cells = line.split("|").map((c) => c.trim());
     // | # | field | value | quote | source | mark |  → ["", "#", field, value, quote, source, mark, ""]
     if (cells.length < 8 || !/^\d+$/.test(cells[1])) continue;
-    const field = cells[2];
-    const mark = cells[6];
-    const group = Object.entries(FIELD_GROUPS).find(([, fields]) => fields.includes(field))?.[0];
-    if (mark === "+" || mark === "−" || mark === "-") {
-      labeled++;
-      const ok = mark === "+";
-      if (ok) correct++;
-      if (group) {
-        byGroup[group].labeled++;
-        if (ok) byGroup[group].correct++;
-      }
-    } else {
+    const [, n, field, value, , , mark] = cells;
+    const head = /^([+−-])(?:\s+(.*))?$/.exec(mark);
+    const mixed = /^[+−-]\s*и\s*[+−-]/i.test(mark);
+    if (!head || mixed) {
       unlabeled++;
+      continue;
+    }
+    const ok = head[1] === "+";
+    labeled++;
+    if (ok) correct++;
+    else errors.push({ n: Number(n), field, value, comment: head[2] ?? "" });
+    const group = Object.entries(FIELD_GROUPS).find(([, fields]) => fields.includes(field))?.[0];
+    if (group) {
+      byGroup[group].labeled++;
+      if (ok) byGroup[group].correct++;
     }
   }
-  return { labeled, correct, unlabeled, precision: labeled ? correct / labeled : null, byGroup };
+  return { labeled, correct, unlabeled, precision: labeled ? correct / labeled : null, byGroup, errors };
 }

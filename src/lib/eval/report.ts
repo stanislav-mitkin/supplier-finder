@@ -87,5 +87,13 @@ function labelSection(labels: LabelResult | null): string[] {
       .map(([name, g]) => `| ${name} | ${g.correct} из ${g.labeled} | ${pct(g.correct / g.labeled)} |`),
     `| **Всего** | **${labels.correct} из ${labels.labeled}** | **${pct(labels.precision)}** |`,
     "",
+    ...(labels.errors?.length
+      ? [
+          "Ошибки, найденные разметкой:",
+          "",
+          ...labels.errors.map((e) => `- №${e.n}, ${e.field} «${e.value}»${e.comment ? ` — ${e.comment}` : ""}`),
+          "",
+        ]
+      : []),
   ];
 }

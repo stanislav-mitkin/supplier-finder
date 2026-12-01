@@ -1,16 +1,16 @@
 {
  "meta": {
   "avgCostRub": 37.17142857142858,
-  "runAt": "2026-12-01 09:34 UTC",
+  "runAt": "2026-12-01 09:48 UTC",
   "model": "gpt-5.5",
   "searchProvider": "tavily",
   "environment": "офлайн-расчёт по собранным данным",
   "dataNote": "Данные: 7 уже выполненных поисков — seed-снимки демо-примеров (собраны локально из РФ) и production-прогоны на Vercel; новых вызовов LLM и поиска не было. Это не полный golden set из `data/golden-set.json`: полный живой прогон — `npm run eval` (платный)."
  },
  "contacts": {
-  "confirmed": 134,
+  "confirmed": 135,
   "not_found": 0,
-  "unreachable": 7
+  "unreachable": 6
  },
  "rows": [
   {
@@ -939,7 +939,7 @@
      "domain": "alligator.market",
      "kind": "email",
      "value": "support@alligator.market",
-     "result": "unreachable"
+     "result": "confirmed"
     },
     {
      "domain": "sulabash.ru",

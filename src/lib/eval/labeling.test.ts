@@ -52,4 +52,14 @@ describe("labeling", () => {
     const md = renderSample([{ domain: "a.ru", field: "Цена", value: "100 | 200", evidence: "a\nb", sourceUrl: "https://a.ru/" }], { seed: 1, total: 1 });
     expect(md).toContain("| 1 | Цена | 100 / 200 | a b | [a.ru](https://a.ru/) |  |");
   });
+
+  it("accepts marks with comments and skips mixed marks", () => {
+    const row = (n: number, mark: string) => `| ${n} | Цена | v | q | [a.ru](https://a.ru/) | ${mark} |`;
+    const r = scoreLabels([row(1, "+ но с оговоркой"), row(2, "- не нашёл на странице"), row(3, "− неверное поле"), row(4, "+ и - спорно"), row(5, "")].join("\n"));
+    expect(r).toMatchObject({ labeled: 3, correct: 1, unlabeled: 2 });
+    expect(r.errors).toEqual([
+      { n: 2, field: "Цена", value: "v", comment: "не нашёл на странице" },
+      { n: 3, field: "Цена", value: "v", comment: "неверное поле" },
+    ]);
+  });
 });
