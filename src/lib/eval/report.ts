@@ -1,6 +1,13 @@
-import { FIELD_LABEL, FIELDS, totals, type ContactCheck, type QueryMetrics } from "./metrics";
+import { FIELD_LABEL, FIELDS, totals, type ContactCheck, type QueryMetrics, type RelevanceCounts } from "./metrics";
 
 const pct = (x: number) => `${Math.round(x * 100)}%`;
+
+function relevanceLine(r: RelevanceCounts): string {
+  const assessed = r.high + r.medium + r.low;
+  if (assessed === 0) return "—";
+  const base = `${pct(r.high / assessed)} / ${pct(r.medium / assessed)} / ${pct(r.low / assessed)}`;
+  return r.none > 0 ? `${base} (не оценено: ${r.none})` : base;
+}
 
 /** Markdown report for docs/eval.md. */
 export function renderReport(
@@ -26,6 +33,7 @@ export function renderReport(
     `| Карточек с проверенным телефоном или email | ${pct(t.contactShare)} |`,
     `| Значений, отклонённых проверкой цитат и форматов | ${t.rejectedShare === null ? "—" : `${pct(t.rejectedShare)} (по ${t.tracedRuns} прогонам с trace)`} |`,
     `| Контакты, подтверждённые повторной загрузкой страницы | ${verifiable ? pct(contacts.confirmed / verifiable) : "—"} (${contacts.confirmed} из ${verifiable}; ещё ${contacts.unreachable} из ${checked} — страница не открылась) |`,
+    `| Релевантность поставщиков (оценка ИИ): продают искомое / смежное / не то | ${relevanceLine(t.relevance)} |`,
     `| Среднее время поиска | ${t.avgDurationSec === null ? "—" : `${t.avgDurationSec.toFixed(0)} с`} |`,
     `| Среднее число токенов LLM на поиск | ${Math.round(t.avgTokens).toLocaleString("ru-RU")} |`,
     "",
@@ -37,16 +45,17 @@ export function renderReport(
     "",
     "## По запросам",
     "",
-    "| Запрос | Регион | Источник данных | Карточек | С контактами | Без данных | Отклонено значений | Время, с |",
-    "|---|---|---|---|---|---|---|---|",
+    "| Запрос | Регион | Источник данных | Карточек | С контактами | Релевантность high/medium/low | Без данных | Отклонено значений | Время, с |",
+    "|---|---|---|---|---|---|---|---|---|",
     ...rows.map(
       (r) =>
-        `| ${r.category} | ${r.region} | ${r.source} | ${r.cards} | ${r.withContacts} | ${r.unavailable} | ${r.rejectedValues === null ? "—" : `${r.rejectedValues} из ${r.acceptedValues + r.rejectedValues}`} | ${r.durationMs === null ? "—" : Math.round(r.durationMs / 1000)} |`,
+        `| ${r.category} | ${r.region} | ${r.source} | ${r.cards} | ${r.withContacts} | ${r.relevance.high}/${r.relevance.medium}/${r.relevance.low} | ${r.unavailable} | ${r.rejectedValues === null ? "—" : `${r.rejectedValues} из ${r.acceptedValues + r.rejectedValues}`} | ${r.durationMs === null ? "—" : Math.round(r.durationMs / 1000)} |`,
     ),
     "",
     "## Как читать",
     "",
     "- «Отклонено значений» — значения, которые модель предложила, но код не нашёл их цитату на странице или формат не прошёл проверку (телефон, email, ИНН). Такие значения пользователю не показываются.",
+    "- Релевантность — оценка ИИ по проверенным фактам: high — поставщик явно продаёт искомый товар, medium — смежный ассортимент или неясно, low — товара нет. Это не разметка человека.",
     "- Повторная проверка контактов заново загружает страницу-источник и ищет на ней цифры телефона или email. «Страница не открылась» не считается ошибкой извлечения.",
     "- Заполненность MOQ и цены отражает рынок: многие поставщики пишут «цена по запросу», и сервис честно показывает «не указано».",
     "",

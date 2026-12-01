@@ -31,6 +31,14 @@ export const FIELD_LABEL: Record<Field, string> = {
   inn: "ИНН",
 };
 
+export interface RelevanceCounts {
+  high: number;
+  medium: number;
+  low: number;
+  /** Suppliers without an AI assessment in the run. */
+  none: number;
+}
+
 export interface QueryMetrics {
   category: string;
   region: string;
@@ -45,6 +53,8 @@ export interface QueryMetrics {
   /** null when the duration was not recorded (seed snapshots). */
   durationMs: number | null;
   tokens: number;
+  /** Category relevance graded by the AI assessment (not by a human). */
+  relevance: RelevanceCounts;
   /** Where the data came from: live run, production capture or seed snapshot. */
   source: string;
 }
@@ -79,6 +89,9 @@ export function queryMetrics(
     trace === null
       ? null
       : trace.filter((t) => t.kind === "rejected").reduce((n, t) => n + ((t.data as { fields?: unknown[] }).fields?.length ?? 0), 0);
+  const assessments = events.find((e): e is Extract<SearchEvent, { type: "assessment" }> => e.type === "assessment")?.assessments ?? {};
+  const relevance: RelevanceCounts = { high: 0, medium: 0, low: 0, none: 0 };
+  for (const p of profiles) relevance[assessments[p.domain]?.relevance ?? "none"]++;
   const fieldFilled = Object.fromEntries(FIELDS.map((f) => [f, profiles.filter((p) => filled(p, f)).length])) as Record<Field, number>;
   return {
     ...query,
@@ -91,6 +104,7 @@ export function queryMetrics(
     rejectedValues: rejected,
     durationMs: done?.type === "done" ? done.durationMs : null,
     tokens: usage ? totalTokens(usage) : 0,
+    relevance,
     source,
   };
 }
@@ -109,6 +123,7 @@ export interface Totals {
   tracedRuns: number;
   avgDurationSec: number | null;
   avgTokens: number;
+  relevance: RelevanceCounts;
 }
 
 export function totals(rows: QueryMetrics[]): Totals {
@@ -129,6 +144,10 @@ export function totals(rows: QueryMetrics[]): Totals {
     tracedRuns: traced.length,
     avgDurationSec: timed.length ? share(timed.reduce((n, r) => n + (r.durationMs ?? 0), 0), timed.length) / 1000 : null,
     avgTokens: share(rows.reduce((n, r) => n + r.tokens, 0), rows.length),
+    relevance: rows.reduce(
+      (acc, r) => ({ high: acc.high + r.relevance.high, medium: acc.medium + r.relevance.medium, low: acc.low + r.relevance.low, none: acc.none + r.relevance.none }),
+      { high: 0, medium: 0, low: 0, none: 0 },
+    ),
   };
 }
 

@@ -15,6 +15,7 @@ const events: SearchEvent[] = [
   { type: "supplier", profile: profile("a.ru", { phones: [fact("+78431234567")], moq: fact("от 50 кг"), categories: [fact("сыр")] }), cached: false },
   { type: "supplier", profile: profile("b.ru", { price: fact("от 400 ₽") }), cached: false },
   { type: "unavailable", domain: "c.ru", url: "https://c.ru/", reason: "no_data" },
+  { type: "assessment", assessments: { "a.ru": { relevance: "high", reasons: [], risks: [] } } },
   {
     type: "usage",
     usage: { llm: { fast: { inputTokens: 100, outputTokens: 50 }, extract: { inputTokens: 1000, outputTokens: 200 } }, searchCalls: 3, extractCalls: 0, costRub: null },
@@ -40,6 +41,14 @@ describe("eval metrics", () => {
     expect(t.avgDurationSec).toBe(30);
   });
 
+  it("counts relevance and treats missing assessments as not assessed", () => {
+    const m = queryMetrics({ category: "сыр", region: "Казань" }, events, trace);
+    expect(m.relevance).toEqual({ high: 1, medium: 0, low: 0, none: 1 });
+    const noAssessment = queryMetrics({ category: "сыр", region: "Казань" }, events.filter((e) => e.type !== "assessment"), trace);
+    expect(noAssessment.relevance).toEqual({ high: 0, medium: 0, low: 0, none: 2 });
+    expect(totals([m, noAssessment]).relevance).toEqual({ high: 1, medium: 0, low: 0, none: 3 });
+  });
+
   it("leaves rejection share and duration empty without trace", () => {
     const seedEvents = events.filter((e) => e.type !== "done");
     const m = queryMetrics({ category: "сыр", region: "Казань" }, seedEvents, null, "seed");
@@ -58,6 +67,7 @@ describe("eval metrics", () => {
     const m = queryMetrics({ category: "сыр", region: "Казань" }, events, trace);
     const md = renderReport([m], { confirmed: 1, not_found: 0, unreachable: 0 }, { runAt: "2026-12-01 10:00 UTC", model: "m", searchProvider: "tavily", environment: "test", dataNote: "test" });
     expect(md).toContain("| Карточек с проверенным телефоном или email | 50% |");
-    expect(md).toContain("| сыр | Казань | live | 2 | 1 | 1 | 2 из 6 | 30 |");
+    expect(md).toContain("| сыр | Казань | live | 2 | 1 | 1/0/0 | 1 | 2 из 6 | 30 |");
+    expect(md).toContain("| 100% / 0% / 0% (не оценено: 1) |");
   });
 });
