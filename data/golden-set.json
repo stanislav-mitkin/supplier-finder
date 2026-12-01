@@ -1,0 +1,15 @@
+{
+  "description": "Golden set for quality evaluation: ingredients, finished goods and packaging across 9 Russian regions.",
+  "queries": [
+    { "category": "сыр моцарелла", "region": "Казань", "kind": "ingredient" },
+    { "category": "мука пшеничная высший сорт", "region": "Ростов-на-Дону", "kind": "ingredient" },
+    { "category": "говядина охлаждённая полутуши", "region": "Новосибирск", "kind": "ingredient" },
+    { "category": "сухое молоко", "region": "Санкт-Петербург", "kind": "ingredient" },
+    { "category": "специи и приправы", "region": "Краснодар", "kind": "ingredient" },
+    { "category": "замороженные овощи", "region": "Москва", "kind": "finished_goods" },
+    { "category": "пельмени замороженные", "region": "Екатеринбург", "kind": "finished_goods" },
+    { "category": "хлебобулочные изделия для кафе", "region": "Самара", "kind": "finished_goods" },
+    { "category": "крафт-упаковка для еды", "region": "Екатеринбург", "kind": "packaging" },
+    { "category": "одноразовая посуда для кафе", "region": "Нижний Новгород", "kind": "packaging" }
+  ]
+}

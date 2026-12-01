@@ -1,0 +1,1291 @@
+{
+ "meta": {
+  "runAt": "2026-12-01 08:56 UTC",
+  "model": "gpt-5.5",
+  "searchProvider": "tavily",
+  "environment": "офлайн-расчёт по собранным данным",
+  "dataNote": "Данные: 7 уже выполненных поисков — seed-снимки демо-примеров (собраны локально из РФ) и production-прогоны на Vercel; новых вызовов LLM и поиска не было. Это не полный golden set из `data/golden-set.json`: полный живой прогон — `npm run eval` (платный)."
+ },
+ "contacts": {
+  "confirmed": 135,
+  "not_found": 0,
+  "unreachable": 6
+ },
+ "rows": [
+  {
+   "category": "крафт-упаковка для еды",
+   "region": "Екатеринбург",
+   "status": "completed",
+   "cards": 7,
+   "unavailable": 2,
+   "withContacts": 7,
+   "fieldFilled": {
+    "phones": 7,
+    "emails": 6,
+    "location": 5,
+    "deliveryRegions": 6,
+    "categories": 7,
+    "supplierType": 7,
+    "moq": 2,
+    "price": 5,
+    "certificates": 2,
+    "deliveryTerms": 6,
+    "inn": 3
+   },
+   "acceptedValues": 127,
+   "rejectedValues": null,
+   "durationMs": null,
+   "tokens": 72090,
+   "source": "seed (локально, РФ)"
+  },
+  {
+   "category": "одноразовая посуда для кафе",
+   "region": "Нижний Новгород",
+   "status": "completed",
+   "cards": 7,
+   "unavailable": 4,
+   "withContacts": 7,
+   "fieldFilled": {
+    "phones": 7,
+    "emails": 5,
+    "location": 6,
+    "deliveryRegions": 4,
+    "categories": 6,
+    "supplierType": 7,
+    "moq": 2,
+    "price": 4,
+    "certificates": 2,
+    "deliveryTerms": 5,
+    "inn": 0
+   },
+   "acceptedValues": 114,
+   "rejectedValues": null,
+   "durationMs": null,
+   "tokens": 60807,
+   "source": "seed (локально, РФ)"
+  },
+  {
+   "category": "специи и приправы",
+   "region": "Краснодар",
+   "status": "completed",
+   "cards": 6,
+   "unavailable": 4,
+   "withContacts": 6,
+   "fieldFilled": {
+    "phones": 6,
+    "emails": 6,
+    "location": 6,
+    "deliveryRegions": 4,
+    "categories": 6,
+    "supplierType": 6,
+    "moq": 2,
+    "price": 1,
+    "certificates": 2,
+    "deliveryTerms": 5,
+    "inn": 1
+   },
+   "acceptedValues": 144,
+   "rejectedValues": null,
+   "durationMs": null,
+   "tokens": 42717,
+   "source": "seed (локально, РФ)"
+  },
+  {
+   "category": "сыр моцарелла",
+   "region": "Казань",
+   "status": "completed",
+   "cards": 8,
+   "unavailable": 4,
+   "withContacts": 6,
+   "fieldFilled": {
+    "phones": 5,
+    "emails": 6,
+    "location": 8,
+    "deliveryRegions": 7,
+    "categories": 8,
+    "supplierType": 8,
+    "moq": 5,
+    "price": 4,
+    "certificates": 4,
+    "deliveryTerms": 7,
+    "inn": 4
+   },
+   "acceptedValues": 114,
+   "rejectedValues": null,
+   "durationMs": null,
+   "tokens": 61328,
+   "source": "seed (локально, РФ)"
+  },
+  {
+   "category": "мука пшеничная высший сорт",
+   "region": "Ростов-на-Дону",
+   "status": "completed",
+   "cards": 5,
+   "unavailable": 6,
+   "withContacts": 4,
+   "fieldFilled": {
+    "phones": 4,
+    "emails": 4,
+    "location": 4,
+    "deliveryRegions": 4,
+    "categories": 5,
+    "supplierType": 5,
+    "moq": 0,
+    "price": 2,
+    "certificates": 3,
+    "deliveryTerms": 4,
+    "inn": 0
+   },
+   "acceptedValues": 72,
+   "rejectedValues": 3,
+   "durationMs": 27422,
+   "tokens": 36874,
+   "source": "production (Vercel fra1)"
+  },
+  {
+   "category": "одноразовая посуда для кафе",
+   "region": "Нижний Новгород",
+   "status": "completed",
+   "cards": 6,
+   "unavailable": 5,
+   "withContacts": 6,
+   "fieldFilled": {
+    "phones": 6,
+    "emails": 3,
+    "location": 4,
+    "deliveryRegions": 5,
+    "categories": 6,
+    "supplierType": 6,
+    "moq": 1,
+    "price": 5,
+    "certificates": 2,
+    "deliveryTerms": 4,
+    "inn": 1
+   },
+   "acceptedValues": 101,
+   "rejectedValues": 3,
+   "durationMs": 40543,
+   "tokens": 34472,
+   "source": "production (Vercel fra1)"
+  },
+  {
+   "category": "сыр моцарелла",
+   "region": "Казань",
+   "status": "completed",
+   "cards": 8,
+   "unavailable": 4,
+   "withContacts": 6,
+   "fieldFilled": {
+    "phones": 6,
+    "emails": 6,
+    "location": 8,
+    "deliveryRegions": 5,
+    "categories": 8,
+    "supplierType": 8,
+    "moq": 3,
+    "price": 2,
+    "certificates": 2,
+    "deliveryTerms": 6,
+    "inn": 1
+   },
+   "acceptedValues": 112,
+   "rejectedValues": 3,
+   "durationMs": 43190,
+   "tokens": 40195,
+   "source": "production (Vercel fra1)"
+  }
+ ],
+ "raw": [
+  {
+   "query": {
+    "category": "крафт-упаковка для еды",
+    "region": "Екатеринбург"
+   },
+   "source": "seed (локально, РФ)",
+   "metrics": {
+    "category": "крафт-упаковка для еды",
+    "region": "Екатеринбург",
+    "status": "completed",
+    "cards": 7,
+    "unavailable": 2,
+    "withContacts": 7,
+    "fieldFilled": {
+     "phones": 7,
+     "emails": 6,
+     "location": 5,
+     "deliveryRegions": 6,
+     "categories": 7,
+     "supplierType": 7,
+     "moq": 2,
+     "price": 5,
+     "certificates": 2,
+     "deliveryTerms": 6,
+     "inn": 3
+    },
+    "acceptedValues": 127,
+    "rejectedValues": null,
+    "durationMs": null,
+    "tokens": 72090,
+    "source": "seed (локально, РФ)"
+   },
+   "contactChecks": [
+    {
+     "domain": "po-karton.com",
+     "kind": "phone",
+     "value": "+73432663118",
+     "result": "confirmed"
+    },
+    {
+     "domain": "po-karton.com",
+     "kind": "email",
+     "value": "info@po-karton.com",
+     "result": "confirmed"
+    },
+    {
+     "domain": "po-karton.com",
+     "kind": "email",
+     "value": "3565214@po-karton.com",
+     "result": "confirmed"
+    },
+    {
+     "domain": "kraft-upakovka.ru",
+     "kind": "phone",
+     "value": "+79222253872",
+     "result": "confirmed"
+    },
+    {
+     "domain": "kraft-upakovka.ru",
+     "kind": "phone",
+     "value": "+78005500374",
+     "result": "confirmed"
+    },
+    {
+     "domain": "kraft-upakovka.ru",
+     "kind": "phone",
+     "value": "+73433280695",
+     "result": "confirmed"
+    },
+    {
+     "domain": "kraft-upakovka.ru",
+     "kind": "email",
+     "value": "kraft-upakovka@mail.ru",
+     "result": "confirmed"
+    },
+    {
+     "domain": "kraft-upakovka.ru",
+     "kind": "email",
+     "value": "3280695@mail.ru",
+     "result": "confirmed"
+    },
+    {
+     "domain": "trial-market.ru",
+     "kind": "phone",
+     "value": "+79263562935",
+     "result": "unreachable"
+    },
+    {
+     "domain": "trial-market.ru",
+     "kind": "phone",
+     "value": "+78007772307",
+     "result": "unreachable"
+    },
+    {
+     "domain": "osqgroup.ru",
+     "kind": "phone",
+     "value": "+74957738718",
+     "result": "confirmed"
+    },
+    {
+     "domain": "osqgroup.ru",
+     "kind": "email",
+     "value": "clients@osqgroup.ru",
+     "result": "confirmed"
+    },
+    {
+     "domain": "osqgroup.ru",
+     "kind": "email",
+     "value": "marketing@osqgroup.ru",
+     "result": "confirmed"
+    },
+    {
+     "domain": "osqgroup.ru",
+     "kind": "email",
+     "value": "zakupki@osqgroup.ru",
+     "result": "confirmed"
+    },
+    {
+     "domain": "osqgroup.ru",
+     "kind": "email",
+     "value": "pr@osqgroup.ru",
+     "result": "confirmed"
+    },
+    {
+     "domain": "xn--80aapbjoboyoy.xn--p1ai",
+     "kind": "phone",
+     "value": "+73412791711",
+     "result": "confirmed"
+    },
+    {
+     "domain": "xn--80aapbjoboyoy.xn--p1ai",
+     "kind": "phone",
+     "value": "+79225201514",
+     "result": "confirmed"
+    },
+    {
+     "domain": "xn--80aapbjoboyoy.xn--p1ai",
+     "kind": "phone",
+     "value": "+79821255505",
+     "result": "confirmed"
+    },
+    {
+     "domain": "xn--80aapbjoboyoy.xn--p1ai",
+     "kind": "email",
+     "value": "izhpackmarket@gmail.com",
+     "result": "confirmed"
+    },
+    {
+     "domain": "xn--80aapbjoboyoy.xn--p1ai",
+     "kind": "email",
+     "value": "ipmsnab18@gmail.com",
+     "result": "confirmed"
+    },
+    {
+     "domain": "groster.me",
+     "kind": "phone",
+     "value": "+78003303635",
+     "result": "confirmed"
+    },
+    {
+     "domain": "groster.me",
+     "kind": "email",
+     "value": "zakaz@groster.me",
+     "result": "confirmed"
+    },
+    {
+     "domain": "groster.me",
+     "kind": "email",
+     "value": "zakupki@groster.me",
+     "result": "confirmed"
+    },
+    {
+     "domain": "groster.me",
+     "kind": "email",
+     "value": "development@groster.me",
+     "result": "confirmed"
+    },
+    {
+     "domain": "groster.me",
+     "kind": "email",
+     "value": "info@groster.me",
+     "result": "confirmed"
+    },
+    {
+     "domain": "u2b.ru",
+     "kind": "phone",
+     "value": "+73432260936",
+     "result": "confirmed"
+    },
+    {
+     "domain": "u2b.ru",
+     "kind": "email",
+     "value": "66@u2b.ru",
+     "result": "confirmed"
+    },
+    {
+     "domain": "u2b.ru",
+     "kind": "email",
+     "value": "info@u2b.ru",
+     "result": "confirmed"
+    }
+   ]
+  },
+  {
+   "query": {
+    "category": "одноразовая посуда для кафе",
+    "region": "Нижний Новгород"
+   },
+   "source": "seed (локально, РФ)",
+   "metrics": {
+    "category": "одноразовая посуда для кафе",
+    "region": "Нижний Новгород",
+    "status": "completed",
+    "cards": 7,
+    "unavailable": 4,
+    "withContacts": 7,
+    "fieldFilled": {
+     "phones": 7,
+     "emails": 5,
+     "location": 6,
+     "deliveryRegions": 4,
+     "categories": 6,
+     "supplierType": 7,
+     "moq": 2,
+     "price": 4,
+     "certificates": 2,
+     "deliveryTerms": 5,
+     "inn": 0
+    },
+    "acceptedValues": 114,
+    "rejectedValues": null,
+    "durationMs": null,
+    "tokens": 60807,
+    "source": "seed (локально, РФ)"
+   },
+   "contactChecks": [
+    {
+     "domain": "artplast.ru",
+     "kind": "phone",
+     "value": "+78007700929",
+     "result": "confirmed"
+    },
+    {
+     "domain": "trial-market.ru",
+     "kind": "phone",
+     "value": "+78312601134",
+     "result": "unreachable"
+    },
+    {
+     "domain": "trial-market.ru",
+     "kind": "phone",
+     "value": "+78007772307",
+     "result": "unreachable"
+    },
+    {
+     "domain": "trapeza.ru",
+     "kind": "phone",
+     "value": "+78312389194",
+     "result": "confirmed"
+    },
+    {
+     "domain": "trapeza.ru",
+     "kind": "phone",
+     "value": "+78002004000",
+     "result": "confirmed"
+    },
+    {
+     "domain": "trapeza.ru",
+     "kind": "email",
+     "value": "info@nn.trapeza.ru",
+     "result": "confirmed"
+    },
+    {
+     "domain": "atlas-nn.ru",
+     "kind": "phone",
+     "value": "+78314351352",
+     "result": "confirmed"
+    },
+    {
+     "domain": "atlas-nn.ru",
+     "kind": "phone",
+     "value": "+79107979445",
+     "result": "confirmed"
+    },
+    {
+     "domain": "atlas-nn.ru",
+     "kind": "phone",
+     "value": "+79103870101",
+     "result": "confirmed"
+    },
+    {
+     "domain": "atlas-nn.ru",
+     "kind": "phone",
+     "value": "+79107979386",
+     "result": "confirmed"
+    },
+    {
+     "domain": "atlas-nn.ru",
+     "kind": "phone",
+     "value": "+78314338343",
+     "result": "confirmed"
+    },
+    {
+     "domain": "atlas-nn.ru",
+     "kind": "phone",
+     "value": "+78314282468",
+     "result": "confirmed"
+    },
+    {
+     "domain": "atlas-nn.ru",
+     "kind": "email",
+     "value": "atlas@atlas-nn.ru",
+     "result": "confirmed"
+    },
+    {
+     "domain": "atlas-nn.ru",
+     "kind": "email",
+     "value": "atlasn@kis.ru",
+     "result": "confirmed"
+    },
+    {
+     "domain": "atlas-nn.ru",
+     "kind": "email",
+     "value": "mve1806@mail.ru",
+     "result": "confirmed"
+    },
+    {
+     "domain": "mystery.ru",
+     "kind": "phone",
+     "value": "+78314351814",
+     "result": "confirmed"
+    },
+    {
+     "domain": "mystery.ru",
+     "kind": "phone",
+     "value": "+78005501750",
+     "result": "confirmed"
+    },
+    {
+     "domain": "mystery.ru",
+     "kind": "phone",
+     "value": "+79200776010",
+     "result": "confirmed"
+    },
+    {
+     "domain": "mystery.ru",
+     "kind": "phone",
+     "value": "+79200776020",
+     "result": "confirmed"
+    },
+    {
+     "domain": "mystery.ru",
+     "kind": "phone",
+     "value": "+78312180006",
+     "result": "confirmed"
+    },
+    {
+     "domain": "mystery.ru",
+     "kind": "email",
+     "value": "info@mystery.ru",
+     "result": "confirmed"
+    },
+    {
+     "domain": "mystery.ru",
+     "kind": "email",
+     "value": "mystery@mystery.ru",
+     "result": "confirmed"
+    },
+    {
+     "domain": "mystery.ru",
+     "kind": "email",
+     "value": "nn1@mystery.ru",
+     "result": "confirmed"
+    },
+    {
+     "domain": "mystery.ru",
+     "kind": "email",
+     "value": "nn4@mystery.ru",
+     "result": "confirmed"
+    },
+    {
+     "domain": "nnov.ru",
+     "kind": "phone",
+     "value": "+78314348424",
+     "result": "confirmed"
+    },
+    {
+     "domain": "nnov.ru",
+     "kind": "phone",
+     "value": "+78314348414",
+     "result": "confirmed"
+    },
+    {
+     "domain": "nnov.ru",
+     "kind": "phone",
+     "value": "+78314348404",
+     "result": "confirmed"
+    },
+    {
+     "domain": "nnov.ru",
+     "kind": "phone",
+     "value": "+78314369490",
+     "result": "confirmed"
+    },
+    {
+     "domain": "nnov.ru",
+     "kind": "phone",
+     "value": "+78312778722",
+     "result": "confirmed"
+    },
+    {
+     "domain": "nnov.ru",
+     "kind": "email",
+     "value": "polymernn@yandex.ru",
+     "result": "confirmed"
+    },
+    {
+     "domain": "okolo.market",
+     "kind": "phone",
+     "value": "+78003014733",
+     "result": "confirmed"
+    },
+    {
+     "domain": "okolo.market",
+     "kind": "email",
+     "value": "info@okolo.market",
+     "result": "confirmed"
+    }
+   ]
+  },
+  {
+   "query": {
+    "category": "специи и приправы",
+    "region": "Краснодар"
+   },
+   "source": "seed (локально, РФ)",
+   "metrics": {
+    "category": "специи и приправы",
+    "region": "Краснодар",
+    "status": "completed",
+    "cards": 6,
+    "unavailable": 4,
+    "withContacts": 6,
+    "fieldFilled": {
+     "phones": 6,
+     "emails": 6,
+     "location": 6,
+     "deliveryRegions": 4,
+     "categories": 6,
+     "supplierType": 6,
+     "moq": 2,
+     "price": 1,
+     "certificates": 2,
+     "deliveryTerms": 5,
+     "inn": 1
+    },
+    "acceptedValues": 144,
+    "rejectedValues": null,
+    "durationMs": null,
+    "tokens": 42717,
+    "source": "seed (локально, РФ)"
+   },
+   "contactChecks": [
+    {
+     "domain": "standart-specis.ru",
+     "kind": "phone",
+     "value": "+78006005313",
+     "result": "confirmed"
+    },
+    {
+     "domain": "standart-specis.ru",
+     "kind": "email",
+     "value": "standart.1@mail.ru",
+     "result": "confirmed"
+    },
+    {
+     "domain": "ugagro.com",
+     "kind": "phone",
+     "value": "+78612139139",
+     "result": "confirmed"
+    },
+    {
+     "domain": "ugagro.com",
+     "kind": "phone",
+     "value": "+79385352244",
+     "result": "confirmed"
+    },
+    {
+     "domain": "ugagro.com",
+     "kind": "email",
+     "value": "info@ugagro.com",
+     "result": "confirmed"
+    },
+    {
+     "domain": "dolina-pryanostej.ru",
+     "kind": "phone",
+     "value": "+78612186486",
+     "result": "confirmed"
+    },
+    {
+     "domain": "dolina-pryanostej.ru",
+     "kind": "phone",
+     "value": "+79002521919",
+     "result": "confirmed"
+    },
+    {
+     "domain": "dolina-pryanostej.ru",
+     "kind": "email",
+     "value": "bibarspec@gmail.com",
+     "result": "confirmed"
+    },
+    {
+     "domain": "mukomoloff.ru",
+     "kind": "phone",
+     "value": "+78612040270",
+     "result": "confirmed"
+    },
+    {
+     "domain": "mukomoloff.ru",
+     "kind": "phone",
+     "value": "+79265332177",
+     "result": "confirmed"
+    },
+    {
+     "domain": "mukomoloff.ru",
+     "kind": "email",
+     "value": "krd@mukomoloff.ru",
+     "result": "confirmed"
+    },
+    {
+     "domain": "sun-isle.ru",
+     "kind": "phone",
+     "value": "+79184448871",
+     "result": "confirmed"
+    },
+    {
+     "domain": "sun-isle.ru",
+     "kind": "phone",
+     "value": "+78612289153",
+     "result": "confirmed"
+    },
+    {
+     "domain": "sun-isle.ru",
+     "kind": "email",
+     "value": "standart.1@mail.ru",
+     "result": "confirmed"
+    },
+    {
+     "domain": "russhoreca23.ru",
+     "kind": "phone",
+     "value": "+79183879662",
+     "result": "confirmed"
+    },
+    {
+     "domain": "russhoreca23.ru",
+     "kind": "phone",
+     "value": "+79042135322",
+     "result": "confirmed"
+    },
+    {
+     "domain": "russhoreca23.ru",
+     "kind": "phone",
+     "value": "+79191881846",
+     "result": "confirmed"
+    },
+    {
+     "domain": "russhoreca23.ru",
+     "kind": "phone",
+     "value": "+79610780330",
+     "result": "confirmed"
+    },
+    {
+     "domain": "russhoreca23.ru",
+     "kind": "email",
+     "value": "89183879662@russhoreca.ru",
+     "result": "confirmed"
+    },
+    {
+     "domain": "russhoreca23.ru",
+     "kind": "email",
+     "value": "89610780330@russhoreca.ru",
+     "result": "confirmed"
+    },
+    {
+     "domain": "russhoreca23.ru",
+     "kind": "email",
+     "value": "restservis@list.ru",
+     "result": "confirmed"
+    }
+   ]
+  },
+  {
+   "query": {
+    "category": "сыр моцарелла",
+    "region": "Казань"
+   },
+   "source": "seed (локально, РФ)",
+   "metrics": {
+    "category": "сыр моцарелла",
+    "region": "Казань",
+    "status": "completed",
+    "cards": 8,
+    "unavailable": 4,
+    "withContacts": 6,
+    "fieldFilled": {
+     "phones": 5,
+     "emails": 6,
+     "location": 8,
+     "deliveryRegions": 7,
+     "categories": 8,
+     "supplierType": 8,
+     "moq": 5,
+     "price": 4,
+     "certificates": 4,
+     "deliveryTerms": 7,
+     "inn": 4
+    },
+    "acceptedValues": 114,
+    "rejectedValues": null,
+    "durationMs": null,
+    "tokens": 61328,
+    "source": "seed (локально, РФ)"
+   },
+   "contactChecks": [
+    {
+     "domain": "farfatorre.ru",
+     "kind": "phone",
+     "value": "+79050382096",
+     "result": "confirmed"
+    },
+    {
+     "domain": "farfatorre.ru",
+     "kind": "email",
+     "value": "info@farfatorre.ru",
+     "result": "confirmed"
+    },
+    {
+     "domain": "gurman-llc.ru",
+     "kind": "phone",
+     "value": "+74951330060",
+     "result": "confirmed"
+    },
+    {
+     "domain": "gurman-llc.ru",
+     "kind": "phone",
+     "value": "+74956402494",
+     "result": "confirmed"
+    },
+    {
+     "domain": "gurman-llc.ru",
+     "kind": "email",
+     "value": "office@gurman-llc.ru",
+     "result": "confirmed"
+    },
+    {
+     "domain": "gostpp.ru",
+     "kind": "phone",
+     "value": "+78007079442",
+     "result": "confirmed"
+    },
+    {
+     "domain": "gostpp.ru",
+     "kind": "email",
+     "value": "batkina-ferma@mail.ru",
+     "result": "confirmed"
+    },
+    {
+     "domain": "gostpp.ru",
+     "kind": "email",
+     "value": "director@gostpp.ru",
+     "result": "confirmed"
+    },
+    {
+     "domain": "alligator.market",
+     "kind": "email",
+     "value": "support@alligator.market",
+     "result": "confirmed"
+    },
+    {
+     "domain": "sulabash.ru",
+     "kind": "phone",
+     "value": "+79868451368",
+     "result": "confirmed"
+    },
+    {
+     "domain": "sulabash.ru",
+     "kind": "email",
+     "value": "kfhrubtcov@gmail.com",
+     "result": "confirmed"
+    },
+    {
+     "domain": "ekorfish.com",
+     "kind": "phone",
+     "value": "+78005050182",
+     "result": "confirmed"
+    },
+    {
+     "domain": "ekorfish.com",
+     "kind": "phone",
+     "value": "+74956378228",
+     "result": "confirmed"
+    },
+    {
+     "domain": "ekorfish.com",
+     "kind": "phone",
+     "value": "+78125095267",
+     "result": "confirmed"
+    },
+    {
+     "domain": "ekorfish.com",
+     "kind": "phone",
+     "value": "+78612121073",
+     "result": "confirmed"
+    },
+    {
+     "domain": "ekorfish.com",
+     "kind": "email",
+     "value": "info@ekorfish.ru",
+     "result": "confirmed"
+    }
+   ]
+  },
+  {
+   "query": {
+    "category": "мука пшеничная высший сорт",
+    "region": "Ростов-на-Дону"
+   },
+   "source": "production (Vercel fra1)",
+   "metrics": {
+    "category": "мука пшеничная высший сорт",
+    "region": "Ростов-на-Дону",
+    "status": "completed",
+    "cards": 5,
+    "unavailable": 6,
+    "withContacts": 4,
+    "fieldFilled": {
+     "phones": 4,
+     "emails": 4,
+     "location": 4,
+     "deliveryRegions": 4,
+     "categories": 5,
+     "supplierType": 5,
+     "moq": 0,
+     "price": 2,
+     "certificates": 3,
+     "deliveryTerms": 4,
+     "inn": 0
+    },
+    "acceptedValues": 72,
+    "rejectedValues": 3,
+    "durationMs": 27422,
+    "tokens": 36874,
+    "source": "production (Vercel fra1)"
+   },
+   "contactChecks": [
+    {
+     "domain": "mukomoloff.ru",
+     "kind": "phone",
+     "value": "+78002019961",
+     "result": "confirmed"
+    },
+    {
+     "domain": "mukomoloff.ru",
+     "kind": "phone",
+     "value": "+79265332177",
+     "result": "confirmed"
+    },
+    {
+     "domain": "mukomoloff.ru",
+     "kind": "email",
+     "value": "opt@mukomoloff.ru",
+     "result": "confirmed"
+    },
+    {
+     "domain": "okolo.market",
+     "kind": "phone",
+     "value": "+78003014733",
+     "result": "confirmed"
+    },
+    {
+     "domain": "okolo.market",
+     "kind": "email",
+     "value": "info@okolo.market",
+     "result": "confirmed"
+    },
+    {
+     "domain": "rostov-kovsh.ru",
+     "kind": "phone",
+     "value": "+79281671749",
+     "result": "confirmed"
+    },
+    {
+     "domain": "rostov-kovsh.ru",
+     "kind": "phone",
+     "value": "+79281668147",
+     "result": "confirmed"
+    },
+    {
+     "domain": "rostov-kovsh.ru",
+     "kind": "phone",
+     "value": "+79377373020",
+     "result": "confirmed"
+    },
+    {
+     "domain": "rostov-kovsh.ru",
+     "kind": "email",
+     "value": "op@diona-agro.ru",
+     "result": "confirmed"
+    },
+    {
+     "domain": "100best.ru",
+     "kind": "phone",
+     "value": "+78632618380",
+     "result": "confirmed"
+    },
+    {
+     "domain": "100best.ru",
+     "kind": "email",
+     "value": "contact@grain.ru",
+     "result": "confirmed"
+    }
+   ]
+  },
+  {
+   "query": {
+    "category": "одноразовая посуда для кафе",
+    "region": "Нижний Новгород"
+   },
+   "source": "production (Vercel fra1)",
+   "metrics": {
+    "category": "одноразовая посуда для кафе",
+    "region": "Нижний Новгород",
+    "status": "completed",
+    "cards": 6,
+    "unavailable": 5,
+    "withContacts": 6,
+    "fieldFilled": {
+     "phones": 6,
+     "emails": 3,
+     "location": 4,
+     "deliveryRegions": 5,
+     "categories": 6,
+     "supplierType": 6,
+     "moq": 1,
+     "price": 5,
+     "certificates": 2,
+     "deliveryTerms": 4,
+     "inn": 1
+    },
+    "acceptedValues": 101,
+    "rejectedValues": 3,
+    "durationMs": 40543,
+    "tokens": 34472,
+    "source": "production (Vercel fra1)"
+   },
+   "contactChecks": [
+    {
+     "domain": "artplast.ru",
+     "kind": "phone",
+     "value": "+78007700929",
+     "result": "confirmed"
+    },
+    {
+     "domain": "mystery.ru",
+     "kind": "phone",
+     "value": "+78314351814",
+     "result": "confirmed"
+    },
+    {
+     "domain": "mystery.ru",
+     "kind": "phone",
+     "value": "+78005501750",
+     "result": "confirmed"
+    },
+    {
+     "domain": "mystery.ru",
+     "kind": "email",
+     "value": "info@mystery.ru",
+     "result": "confirmed"
+    },
+    {
+     "domain": "mystery.ru",
+     "kind": "email",
+     "value": "mystery@mystery.ru",
+     "result": "confirmed"
+    },
+    {
+     "domain": "trial-market.ru",
+     "kind": "phone",
+     "value": "+79263562935",
+     "result": "unreachable"
+    },
+    {
+     "domain": "trial-market.ru",
+     "kind": "phone",
+     "value": "+78007772307",
+     "result": "unreachable"
+    },
+    {
+     "domain": "nnov.ru",
+     "kind": "phone",
+     "value": "+78314348424",
+     "result": "confirmed"
+    },
+    {
+     "domain": "nnov.ru",
+     "kind": "phone",
+     "value": "+78314348414",
+     "result": "confirmed"
+    },
+    {
+     "domain": "nnov.ru",
+     "kind": "phone",
+     "value": "+78314348404",
+     "result": "confirmed"
+    },
+    {
+     "domain": "nnov.ru",
+     "kind": "phone",
+     "value": "+78314369490",
+     "result": "confirmed"
+    },
+    {
+     "domain": "nnov.ru",
+     "kind": "phone",
+     "value": "+78312778722",
+     "result": "confirmed"
+    },
+    {
+     "domain": "nnov.ru",
+     "kind": "email",
+     "value": "polymernn@yandex.ru",
+     "result": "confirmed"
+    },
+    {
+     "domain": "xn--80aunp.xn--p1ai",
+     "kind": "phone",
+     "value": "+78002228625",
+     "result": "confirmed"
+    },
+    {
+     "domain": "trapeza.ru",
+     "kind": "phone",
+     "value": "+78312389194",
+     "result": "confirmed"
+    },
+    {
+     "domain": "trapeza.ru",
+     "kind": "phone",
+     "value": "+78002004000",
+     "result": "confirmed"
+    },
+    {
+     "domain": "trapeza.ru",
+     "kind": "email",
+     "value": "info@nn.trapeza.ru",
+     "result": "confirmed"
+    }
+   ]
+  },
+  {
+   "query": {
+    "category": "сыр моцарелла",
+    "region": "Казань"
+   },
+   "source": "production (Vercel fra1)",
+   "metrics": {
+    "category": "сыр моцарелла",
+    "region": "Казань",
+    "status": "completed",
+    "cards": 8,
+    "unavailable": 4,
+    "withContacts": 6,
+    "fieldFilled": {
+     "phones": 6,
+     "emails": 6,
+     "location": 8,
+     "deliveryRegions": 5,
+     "categories": 8,
+     "supplierType": 8,
+     "moq": 3,
+     "price": 2,
+     "certificates": 2,
+     "deliveryTerms": 6,
+     "inn": 1
+    },
+    "acceptedValues": 112,
+    "rejectedValues": 3,
+    "durationMs": 43190,
+    "tokens": 40195,
+    "source": "production (Vercel fra1)"
+   },
+   "contactChecks": [
+    {
+     "domain": "gurman-llc.ru",
+     "kind": "phone",
+     "value": "+74951330060",
+     "result": "confirmed"
+    },
+    {
+     "domain": "gurman-llc.ru",
+     "kind": "phone",
+     "value": "+74956402494",
+     "result": "confirmed"
+    },
+    {
+     "domain": "gurman-llc.ru",
+     "kind": "email",
+     "value": "office@gurman-llc.ru",
+     "result": "confirmed"
+    },
+    {
+     "domain": "gostpp.ru",
+     "kind": "phone",
+     "value": "+78007079442",
+     "result": "confirmed"
+    },
+    {
+     "domain": "gostpp.ru",
+     "kind": "email",
+     "value": "batkina-ferma@mail.ru",
+     "result": "confirmed"
+    },
+    {
+     "domain": "gostpp.ru",
+     "kind": "email",
+     "value": "director@gostpp.ru",
+     "result": "confirmed"
+    },
+    {
+     "domain": "farfatorre.ru",
+     "kind": "phone",
+     "value": "+79050382096",
+     "result": "confirmed"
+    },
+    {
+     "domain": "farfatorre.ru",
+     "kind": "email",
+     "value": "info@farfatorre.ru",
+     "result": "confirmed"
+    },
+    {
+     "domain": "moldolina.site",
+     "kind": "phone",
+     "value": "+78432055044",
+     "result": "confirmed"
+    },
+    {
+     "domain": "moldolina.site",
+     "kind": "phone",
+     "value": "+78432379152",
+     "result": "confirmed"
+    },
+    {
+     "domain": "moldolina.site",
+     "kind": "email",
+     "value": "moldolina@bk.ru",
+     "result": "confirmed"
+    },
+    {
+     "domain": "smaylovich.ru",
+     "kind": "phone",
+     "value": "+78435005310",
+     "result": "confirmed"
+    },
+    {
+     "domain": "smaylovich.ru",
+     "kind": "email",
+     "value": "info@smaylovich.ru",
+     "result": "confirmed"
+    },
+    {
+     "domain": "mossadistribution.com",
+     "kind": "phone",
+     "value": "+74951377715",
+     "result": "confirmed"
+    },
+    {
+     "domain": "mossadistribution.com",
+     "kind": "phone",
+     "value": "+74951907715",
+     "result": "confirmed"
+    },
+    {
+     "domain": "mossadistribution.com",
+     "kind": "email",
+     "value": "horeca@mossadistribution.com",
+     "result": "confirmed"
+    }
+   ]
+  }
+ ]
+}

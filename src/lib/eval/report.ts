@@ -1,0 +1,55 @@
+import { FIELD_LABEL, FIELDS, totals, type ContactCheck, type QueryMetrics } from "./metrics";
+
+const pct = (x: number) => `${Math.round(x * 100)}%`;
+
+/** Markdown report for docs/eval.md. */
+export function renderReport(
+  rows: QueryMetrics[],
+  contacts: Record<ContactCheck, number>,
+  meta: { runAt: string; model: string; searchProvider: string; environment: string; dataNote: string },
+): string {
+  const t = totals(rows);
+  const checked = contacts.confirmed + contacts.not_found + contacts.unreachable;
+  const verifiable = contacts.confirmed + contacts.not_found;
+  const lines: string[] = [
+    "# Оценка качества поиска",
+    "",
+    `Прогон: ${meta.runAt}. Модель извлечения: \`${meta.model}\`, поиск: \`${meta.searchProvider}\`, окружение: ${meta.environment}.`,
+    meta.dataNote,
+    "",
+    "## Итог",
+    "",
+    "| Метрика | Значение |",
+    "|---|---|",
+    `| Карточек поставщиков | ${t.cards} (в среднем ${(t.cards / Math.max(1, t.queries)).toFixed(1)} на запрос) |`,
+    `| Источников без проверяемых данных | ${t.unavailable} |`,
+    `| Карточек с проверенным телефоном или email | ${pct(t.contactShare)} |`,
+    `| Значений, отклонённых проверкой цитат и форматов | ${t.rejectedShare === null ? "—" : `${pct(t.rejectedShare)} (по ${t.tracedRuns} прогонам с trace)`} |`,
+    `| Контакты, подтверждённые повторной загрузкой страницы | ${verifiable ? pct(contacts.confirmed / verifiable) : "—"} (${contacts.confirmed} из ${verifiable}; ещё ${contacts.unreachable} из ${checked} — страница не открылась) |`,
+    `| Среднее время поиска | ${t.avgDurationSec === null ? "—" : `${t.avgDurationSec.toFixed(0)} с`} |`,
+    `| Среднее число токенов LLM на поиск | ${Math.round(t.avgTokens).toLocaleString("ru-RU")} |`,
+    "",
+    "## Заполненность полей (доля карточек)",
+    "",
+    `| ${FIELDS.map((f) => FIELD_LABEL[f]).join(" | ")} |`,
+    `|${FIELDS.map(() => "---").join("|")}|`,
+    `| ${FIELDS.map((f) => pct(t.fieldShare[f])).join(" | ")} |`,
+    "",
+    "## По запросам",
+    "",
+    "| Запрос | Регион | Источник данных | Карточек | С контактами | Без данных | Отклонено значений | Время, с |",
+    "|---|---|---|---|---|---|---|---|",
+    ...rows.map(
+      (r) =>
+        `| ${r.category} | ${r.region} | ${r.source} | ${r.cards} | ${r.withContacts} | ${r.unavailable} | ${r.rejectedValues === null ? "—" : `${r.rejectedValues} из ${r.acceptedValues + r.rejectedValues}`} | ${r.durationMs === null ? "—" : Math.round(r.durationMs / 1000)} |`,
+    ),
+    "",
+    "## Как читать",
+    "",
+    "- «Отклонено значений» — значения, которые модель предложила, но код не нашёл их цитату на странице или формат не прошёл проверку (телефон, email, ИНН). Такие значения пользователю не показываются.",
+    "- Повторная проверка контактов заново загружает страницу-источник и ищет на ней цифры телефона или email. «Страница не открылась» не считается ошибкой извлечения.",
+    "- Заполненность MOQ и цены отражает рынок: многие поставщики пишут «цена по запросу», и сервис честно показывает «не указано».",
+    "",
+  ];
+  return lines.join("\n");
+}

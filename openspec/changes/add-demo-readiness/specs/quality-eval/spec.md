@@ -32,3 +32,14 @@ The evaluation SHALL independently re-fetch the source page of every verified ph
 #### Scenario: Unreachable source
 - **WHEN** страница-источник при повторной проверке не открылась
 - **THEN** контакт засчитывается как «не проверен», а не как ошибка извлечения
+
+### Requirement: Offline evaluation
+The evaluation script SHALL offer an offline mode that computes the same metrics over already collected results (seed snapshots and saved production run captures with their stored traces) without any LLM or search calls. The report MUST state which data it is based on and that it is not a full golden-set run; metrics that the data does not contain MUST be shown as unavailable rather than as zero.
+
+#### Scenario: Free report from collected data
+- **WHEN** владелец запускает оценку в офлайн-режиме
+- **THEN** отчёт строится по seed-снимкам и сохранённым production-прогонам, без вызовов LLM и поиска, и в нём указан источник данных
+
+#### Scenario: Missing metric is not zero
+- **WHEN** у seed-снимка нет trace с отклонёнными значениями и длительности
+- **THEN** в отчёте для него стоит «—», а итоговая доля отклонённых значений считается только по прогонам с trace
