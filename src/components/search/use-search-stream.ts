@@ -14,6 +14,8 @@ export interface SupplierEntry {
 }
 
 export interface SearchState {
+  /** The query this state belongs to (the form may be edited meanwhile). */
+  query: SearchQuery | null;
   phase: "idle" | "running" | "finished";
   stage: Stage | null;
   phrasings: string[];
@@ -32,6 +34,7 @@ export interface SearchState {
 }
 
 const initial: SearchState = {
+  query: null,
   phase: "idle",
   stage: null,
   phrasings: [],
@@ -83,7 +86,7 @@ export function useSearchStream() {
     abortRef.current?.abort();
     const controller = new AbortController();
     abortRef.current = controller;
-    setState({ ...initial, phase: "running" });
+    setState({ ...initial, query, phase: "running" });
 
     let sawDone = false;
     try {

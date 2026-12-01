@@ -4,6 +4,10 @@ import { Globe, Mail, MessageCircle, Phone } from "lucide-react";
 import type { ReactNode } from "react";
 import { Badge } from "@/components/ui/badge";
 import type { Fact, SupplierProfile } from "@/lib/profile/types";
+import type { Assessment } from "@/lib/ranking/assessment";
+import type { SupplierScore } from "@/lib/ranking/score";
+import { AssessmentBlock } from "./assessment-block";
+import { ScoreBadge } from "./score-badge";
 import { FactList, FactValue, NotSpecified } from "./fact-value";
 
 const SUPPLIER_TYPE_LABEL: Record<string, string> = {
@@ -58,7 +62,20 @@ function Contacts({ profile }: { profile: SupplierProfile }) {
   );
 }
 
-export function SupplierCard({ profile, cached }: { profile: SupplierProfile; cached: boolean }) {
+export function SupplierCard({
+  profile,
+  cached,
+  score,
+  assessment,
+  actions,
+}: {
+  profile: SupplierProfile;
+  cached: boolean;
+  score?: SupplierScore;
+  assessment?: Assessment;
+  /** Extra controls (shortlist, RFQ) rendered in the card footer. */
+  actions?: ReactNode;
+}) {
   const typeLabel = profile.supplierType && SUPPLIER_TYPE_LABEL[profile.supplierType.value];
   const collected = new Date(profile.extractedAt).toLocaleDateString("ru-RU");
 
@@ -66,6 +83,7 @@ export function SupplierCard({ profile, cached }: { profile: SupplierProfile; ca
     <article className="flex flex-col gap-4 rounded-xl border bg-card p-5 shadow-xs">
       <header className="flex flex-col gap-2">
         <div className="flex flex-wrap items-center gap-1.5">
+          {score && <ScoreBadge score={score} />}
           {profile.sourceType === "aggregator" ? (
             <Badge variant="outline" className="border-amber-300 bg-amber-50 text-amber-900">Агрегатор / каталог</Badge>
           ) : (
@@ -107,6 +125,9 @@ export function SupplierCard({ profile, cached }: { profile: SupplierProfile; ca
           <Row label="ИНН"><Single fact={profile.inn} /></Row>
         </dl>
       )}
+
+      {assessment && <AssessmentBlock assessment={assessment} />}
+      {actions && <footer className="mt-auto flex flex-wrap gap-2 border-t pt-3">{actions}</footer>}
     </article>
   );
 }

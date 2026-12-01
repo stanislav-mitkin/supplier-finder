@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import type { SearchQuery } from "@/lib/pipeline/query";
 import { SearchProgress } from "./search-progress";
-import { SupplierCard } from "./supplier-card";
+import { ResultsView } from "./results-view";
 import { useSearchStream } from "./use-search-stream";
 import { formatUsage } from "./format-usage";
 
@@ -114,17 +114,13 @@ export function SearchApp() {
         </ul>
       )}
 
-      {state.suppliers.length > 0 && (
-        <section className="flex flex-col gap-3">
-          <p className="text-sm text-muted-foreground">
-            Нажмите на любое значение, чтобы увидеть цитату с сайта и ссылку на источник.
-          </p>
-          <div className="grid gap-4 md:grid-cols-2">
-            {state.suppliers.map(({ profile, cached }) => (
-              <SupplierCard key={profile.domain} profile={profile} cached={cached} />
-            ))}
-          </div>
-        </section>
+      {state.suppliers.length > 0 && state.query && (
+        <ResultsView
+          suppliers={state.suppliers}
+          region={state.query.region}
+          assessments={state.assessments}
+          finished={state.phase === "finished"}
+        />
       )}
 
       {state.unavailable.length > 0 && (

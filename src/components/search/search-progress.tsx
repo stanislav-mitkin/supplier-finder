@@ -10,6 +10,7 @@ const STEPS: Array<{ stage: Exclude<Stage, "done">; label: string }> = [
   { stage: "searching", label: "Ищем в интернете" },
   { stage: "fetching", label: "Открываем сайты" },
   { stage: "extracting", label: "Извлекаем и проверяем данные" },
+  { stage: "assessing", label: "Сравниваем поставщиков" },
 ];
 
 export function SearchProgress({ state }: { state: SearchState }) {
