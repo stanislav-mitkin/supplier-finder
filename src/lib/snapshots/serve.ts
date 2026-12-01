@@ -4,6 +4,8 @@ import type { LimitDecision } from "@/lib/limits/limits";
 import { limitMessage } from "@/lib/limits/limits";
 import { replaySnapshot, SnapshotRecorder, type Snapshot, type SnapshotSource } from "./snapshot";
 
+const FALLBACK_CODES = new Set(["provider", "config", "internal"]);
+
 export interface FoundSnapshot {
   snapshot: Snapshot;
   source: SnapshotSource;
@@ -60,6 +62,15 @@ export async function serveSearch(
     recorder.capture(event);
     emit(event);
   });
+
+  // Provider/config outage with nothing shown: fall back to any saved result.
+  if (recorder.status === "failed" && recorder.suppliers === 0 && recorder.errorCode && FALLBACK_CODES.has(recorder.errorCode)) {
+    const any = await safeFind(deps, key, null, log);
+    if (any) {
+      replaySnapshot(any.snapshot, any.source, "fallback", emit);
+      return;
+    }
+  }
 
   const snapshot = recorder.build(query, key);
   if (snapshot && recorder.runId) {

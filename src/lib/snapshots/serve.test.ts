@@ -127,4 +127,54 @@ describe("serveSearch", () => {
     await serve(d);
     expect(d.run).toHaveBeenCalledOnce();
   });
+
+  it("falls back to any saved result when providers fail with nothing shown", async () => {
+    const failed: SearchEvent[] = [
+      { type: "run", runId: "run-2" },
+      { type: "error", code: "provider", message: "Поисковый провайдер недоступен" },
+      { type: "done", status: "failed", suppliers: 0, durationMs: 1000 },
+    ];
+    const findSnapshot = vi.fn(async (_k: string, maxAge: number | null) => (maxAge === null ? { snapshot, source: "seed" as const } : null));
+    const d = deps({ findSnapshot, run: vi.fn(async (emit) => failed.forEach(emit)) });
+    const events = await serve(d);
+    const marker = events.findIndex((e) => e.type === "snapshot");
+    expect(marker).toBeGreaterThan(events.findIndex((e) => e.type === "error"));
+    expect(events[marker]).toMatchObject({ reason: "fallback", source: "seed" });
+    expect(d.saveSnapshot).not.toHaveBeenCalled();
+  });
+
+  it("keeps the original error when there is nothing to fall back to", async () => {
+    const d = deps({
+      run: vi.fn(async (emit) => {
+        emit({ type: "error", code: "provider", message: "down" });
+        emit({ type: "done", status: "failed", suppliers: 0, durationMs: 0 });
+      }),
+    });
+    const events = await serve(d);
+    expect(events.some((e) => e.type === "snapshot")).toBe(false);
+    expect(events.at(-1)).toMatchObject({ type: "done", status: "failed" });
+  });
+
+  it("does not fall back for an honest empty result", async () => {
+    const findSnapshot = vi.fn(async () => ({ snapshot, source: "seed" as const }));
+    const d = deps({
+      findSnapshot,
+      run: vi.fn(async (emit) => {
+        emit({ type: "error", code: "no_results", message: "ничего" });
+        emit({ type: "done", status: "failed", suppliers: 0, durationMs: 0 });
+      }),
+    });
+    const events = await serve(d, true);
+    expect(events.some((e) => e.type === "snapshot")).toBe(false);
+  });
+});
+
+describe("newest", () => {
+  it("picks the more recent snapshot", async () => {
+    const { newest } = await import("./seed");
+    const older = { ...snapshot, completedAt: "2026-11-20T00:00:00.000Z" };
+    expect(newest(older, snapshot)).toBe(snapshot);
+    expect(newest(null, older)).toBe(older);
+    expect(newest(null, null)).toBeNull();
+  });
 });

@@ -21,8 +21,10 @@ export class SnapshotRecorder {
   runId: string | null = null;
   status: string | null = null;
   suppliers = 0;
+  errorCode: string | null = null;
 
   capture(event: SearchEvent): void {
+    if (event.type === "error") this.errorCode = event.code;
     if (event.type === "run") this.runId = event.runId;
     if (event.type === "done") this.status = event.status;
     if (event.type === "supplier") this.suppliers++;

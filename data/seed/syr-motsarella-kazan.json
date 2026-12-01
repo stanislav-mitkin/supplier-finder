@@ -1,0 +1,984 @@
+{
+ "version": 1,
+ "query": {
+  "category": "сыр моцарелла",
+  "region": "Казань"
+ },
+ "normalizedKey": "сыр моцарелла|казань",
+ "completedAt": "2026-12-01T08:52:40.845Z",
+ "events": [
+  {
+   "type": "phrasings",
+   "phrasings": [
+    "Казань сыр моцарелла оптом поставщик",
+    "Казань моцарелла для пиццы производитель",
+    "Казань сырный продукт моцарелла для HoReCa поставщик",
+    "Казань свежая моцарелла для ресторанов оптом"
+   ],
+   "usedFallback": false
+  },
+  {
+   "type": "unavailable",
+   "domain": "mag1c.ru",
+   "url": "https://rk.mag1c.ru",
+   "reason": "no_data"
+  },
+  {
+   "type": "unavailable",
+   "domain": "avito.ru",
+   "url": "https://m.avito.ru/kazan/produkty_pitaniya/motsarella_optom_dlya_pitstseriy_i_kafe_8325318957",
+   "reason": "no_data"
+  },
+  {
+   "type": "unavailable",
+   "domain": "tradedir.ru",
+   "url": "https://kazan.tradedir.ru/good/syr_mocarella.html",
+   "reason": "empty"
+  },
+  {
+   "type": "unavailable",
+   "domain": "agroserver.ru",
+   "url": "https://agroserver.ru/b/motsarella-syr-i-syrnyy-produkt-dlya-prigotovleniya-pitstsy-s-voz-1288641.htm",
+   "reason": "empty"
+  },
+  {
+   "type": "supplier",
+   "profile": {
+    "domain": "farfatorre.ru",
+    "name": "Фарфаторре",
+    "website": "https://farfatorre.ru",
+    "sourceType": "supplier_site",
+    "supplierType": {
+     "value": "manufacturer",
+     "evidence": "Производим и поставляем сыры",
+     "sourceUrl": "https://farfatorre.ru/"
+    },
+    "categories": [
+     {
+      "value": "сыр моцарелла",
+      "evidence": "Сыр Моцарелла для ресторанов, кафе, пекарен и пиццерий.",
+      "sourceUrl": "https://farfatorre.ru/"
+     },
+     {
+      "value": "молокосодержащий сырный продукт моцарелла",
+      "evidence": "Молоко-содержащий сырный продукт Моцарелла",
+      "sourceUrl": "https://farfatorre.ru/"
+     }
+    ],
+    "location": {
+     "value": "г. Казань, ул. Бухарская 4В",
+     "evidence": "Адрес: г. Казань, ул. Бухарская 4В",
+     "sourceUrl": "https://farfatorre.ru/"
+    },
+    "deliveryRegions": [],
+    "phones": [
+     {
+      "value": "+79050382096",
+      "evidence": "+7 (905) 038 20 96",
+      "sourceUrl": "https://farfatorre.ru/"
+     }
+    ],
+    "emails": [
+     {
+      "value": "info@farfatorre.ru",
+      "evidence": "info@farfatorre.ru",
+      "sourceUrl": "https://farfatorre.ru/"
+     }
+    ],
+    "messengers": [
+     {
+      "value": "WhatsApp",
+      "evidence": "+79050382096 WhatsApp",
+      "sourceUrl": "https://farfatorre.ru/"
+     },
+     {
+      "value": "Telegram",
+      "evidence": "Telegram",
+      "sourceUrl": "https://farfatorre.ru/"
+     },
+     {
+      "value": "MAX",
+      "evidence": "Написать в MAX",
+      "sourceUrl": "https://farfatorre.ru/"
+     }
+    ],
+    "moq": null,
+    "price": null,
+    "certificates": [],
+    "deliveryTerms": {
+     "value": "поставки для HoReCa и оптового сектора",
+     "evidence": "Выгодные условия для профессионалов HoReCa",
+     "sourceUrl": "https://farfatorre.ru/"
+    },
+    "inn": null,
+    "sourceUrls": [
+     "https://farfatorre.ru/"
+    ],
+    "extractedAt": "2026-12-01T08:52:01.959Z",
+    "status": "ok"
+   },
+   "cached": false
+  },
+  {
+   "type": "supplier",
+   "profile": {
+    "domain": "gurman-llc.ru",
+    "name": "ООО ТД \"ГУРМАН\"",
+    "website": "https://gurman-llc.ru",
+    "sourceType": "supplier_site",
+    "supplierType": {
+     "value": "distributor",
+     "evidence": "Торговый дом «Гурман» поставляет продукты для Хорека по всей России.",
+     "sourceUrl": "https://gurman-llc.ru/"
+    },
+    "categories": [
+     {
+      "value": "заморозка",
+      "evidence": "Каталог продуктов\nЗаморозка\nКонсервация\nМасла фритюрные, растительные",
+      "sourceUrl": "https://gurman-llc.ru/"
+     },
+     {
+      "value": "консервация",
+      "evidence": "Заморозка\nКонсервация\nМасла фритюрные, растительные\nМолочные продукты",
+      "sourceUrl": "https://gurman-llc.ru/"
+     },
+     {
+      "value": "масла фритюрные и растительные",
+      "evidence": "Консервация\nМасла фритюрные, растительные\nМолочные продукты\nСыры",
+      "sourceUrl": "https://gurman-llc.ru/"
+     },
+     {
+      "value": "молочные продукты",
+      "evidence": "Масла фритюрные, растительные\nМолочные продукты\nСыры\nМайонез, соус, горчица",
+      "sourceUrl": "https://gurman-llc.ru/"
+     },
+     {
+      "value": "сыры",
+      "evidence": "Молочные продукты\nСыры\nМайонез, соус, горчица\nМясная продукция",
+      "sourceUrl": "https://gurman-llc.ru/"
+     },
+     {
+      "value": "майонез, соусы, горчица",
+      "evidence": "Сыры\nМайонез, соус, горчица\nМясная продукция\nШоколад, какао",
+      "sourceUrl": "https://gurman-llc.ru/"
+     },
+     {
+      "value": "мясная продукция",
+      "evidence": "Майонез, соус, горчица\nМясная продукция\nШоколад, какао\nБакалея",
+      "sourceUrl": "https://gurman-llc.ru/"
+     },
+     {
+      "value": "шоколад и какао",
+      "evidence": "Мясная продукция\nШоколад, какао\nБакалея",
+      "sourceUrl": "https://gurman-llc.ru/"
+     },
+     {
+      "value": "бакалея",
+      "evidence": "Шоколад, какао\nБакалея",
+      "sourceUrl": "https://gurman-llc.ru/"
+     }
+    ],
+    "location": {
+     "value": "Московская область, Люберецкий район, пос. Томилино",
+     "evidence": "140172, Московская область, Люберецкий район, пос. Томилино 23 км. Новорязанского шоссе, строение 27/2",
+     "sourceUrl": "https://gurman-llc.ru/contacts/"
+    },
+    "deliveryRegions": [
+     {
+      "value": "Россия",
+      "evidence": "Торговый дом «Гурман» поставляет продукты для Хорека по всей России.",
+      "sourceUrl": "https://gurman-llc.ru/"
+     },
+     {
+      "value": "все регионы",
+      "evidence": "Быстрая обработка — отгрузка через день после заказа, доставка во все регионы",
+      "sourceUrl": "https://gurman-llc.ru/"
+     }
+    ],
+    "phones": [
+     {
+      "value": "+74951330060",
+      "evidence": "+7 (495) 133-00-60 +74951330060 +7 (495) 640-24-94",
+      "sourceUrl": "https://gurman-llc.ru/contacts/"
+     },
+     {
+      "value": "+74956402494",
+      "evidence": "+7 (495) 133-00-60 +74951330060 +7 (495) 640-24-94 +74956402494",
+      "sourceUrl": "https://gurman-llc.ru/contacts/"
+     }
+    ],
+    "emails": [
+     {
+      "value": "office@gurman-llc.ru",
+      "evidence": "office@gurman-llc.ru",
+      "sourceUrl": "https://gurman-llc.ru/contacts/"
+     }
+    ],
+    "messengers": [],
+    "moq": {
+     "value": "бесплатная доставка от 20 000 рублей",
+     "evidence": "Бесплатная доставка от 20 000 рублей",
+     "sourceUrl": "https://gurman-llc.ru/"
+    },
+    "price": {
+     "value": "Сыр мягкий Моцарелла Ностра тертый кубик замороженный — 550,00 ₽/шт",
+     "evidence": "Сыр мягкий Моцарелла Ностра тертый кубик замороженный (1 кг)\nЦена 550,00 ₽/шт",
+     "sourceUrl": "https://gurman-llc.ru/"
+    },
+    "certificates": [
+     {
+      "value": "ГОСТ",
+      "evidence": "Масло сладко-сливочное Традиционное ГОСТ 82,5% (500 гр)",
+      "sourceUrl": "https://gurman-llc.ru/"
+     }
+    ],
+    "deliveryTerms": {
+     "value": "бесплатная доставка от 20 000 рублей; отгрузка через день после заказа; доставка во все регионы",
+     "evidence": "Быстрая обработка — отгрузка через день после заказа, доставка во все регионы",
+     "sourceUrl": "https://gurman-llc.ru/"
+    },
+    "inn": null,
+    "sourceUrls": [
+     "https://gurman-llc.ru/",
+     "https://gurman-llc.ru/contacts/"
+    ],
+    "extractedAt": "2026-12-01T08:52:06.704Z",
+    "status": "ok"
+   },
+   "cached": false
+  },
+  {
+   "type": "supplier",
+   "profile": {
+    "domain": "gostpp.ru",
+    "name": "ИП Ховренок Д.А.",
+    "website": "https://gostpp.ru",
+    "sourceType": "supplier_site",
+    "supplierType": {
+     "value": "distributor",
+     "evidence": "Покупка сыра моцарелла через наш каталог – это просто и удобно.",
+     "sourceUrl": "https://kazan.gostpp.ru/katalog/syry/mocarella/"
+    },
+    "categories": [
+     {
+      "value": "мясная продукция",
+      "evidence": "Мясная продукция\nКолбасы\nСвинина и говядина ВК",
+      "sourceUrl": "https://kazan.gostpp.ru/katalog/syry/mocarella/"
+     },
+     {
+      "value": "колбасы",
+      "evidence": "Мясная продукция\nКолбасы\nСвинина и говядина ВК",
+      "sourceUrl": "https://kazan.gostpp.ru/katalog/syry/mocarella/"
+     },
+     {
+      "value": "замороженные полуфабрикаты",
+      "evidence": "Замороженные полуфабрикаты\nПельмени\nВареники",
+      "sourceUrl": "https://kazan.gostpp.ru/katalog/syry/mocarella/"
+     },
+     {
+      "value": "бакалея",
+      "evidence": "Бакалея\nСоки и Нектары\nКетчупы и майонезы",
+      "sourceUrl": "https://kazan.gostpp.ru/katalog/syry/mocarella/"
+     },
+     {
+      "value": "сыры",
+      "evidence": "Сыры\nПармезан\nСливочный\nТворожный",
+      "sourceUrl": "https://kazan.gostpp.ru/katalog/syry/mocarella/"
+     },
+     {
+      "value": "молочная продукция",
+      "evidence": "Молочная продукция\nСливочное масло\nСпреды",
+      "sourceUrl": "https://kazan.gostpp.ru/katalog/syry/mocarella/"
+     },
+     {
+      "value": "готовые блюда",
+      "evidence": "Готовые блюда\nГлавная\n•\nКаталог",
+      "sourceUrl": "https://kazan.gostpp.ru/katalog/syry/mocarella/"
+     }
+    ],
+    "location": {
+     "value": "Тула, Одоевское шоссе 130, склад №7",
+     "evidence": "г. Казань обслуживается через филиал г. Тула Одоевское шоссе 130, склад №7",
+     "sourceUrl": "https://kazan.gostpp.ru/kontakty.html"
+    },
+    "deliveryRegions": [
+     {
+      "value": "любой город России",
+      "evidence": "Доставку можем организовать в любой город России – либо с использованием услуг транспортных компаний, либо бесплатно (в Орёл, Калугу, Тулу).",
+      "sourceUrl": "https://kazan.gostpp.ru/katalog/syry/mocarella/"
+     },
+     {
+      "value": "Орёл",
+      "evidence": "либо бесплатно (в Орёл, Калугу, Тулу).",
+      "sourceUrl": "https://kazan.gostpp.ru/katalog/syry/mocarella/"
+     },
+     {
+      "value": "Калуга",
+      "evidence": "либо бесплатно (в Орёл, Калугу, Тулу).",
+      "sourceUrl": "https://kazan.gostpp.ru/katalog/syry/mocarella/"
+     },
+     {
+      "value": "Тула",
+      "evidence": "либо бесплатно (в Орёл, Калугу, Тулу).",
+      "sourceUrl": "https://kazan.gostpp.ru/katalog/syry/mocarella/"
+     }
+    ],
+    "phones": [
+     {
+      "value": "+78007079442",
+      "evidence": "Прием заявок тел: 8 (800) 707-94-42 +78007079442",
+      "sourceUrl": "https://kazan.gostpp.ru/kontakty.html"
+     }
+    ],
+    "emails": [
+     {
+      "value": "batkina-ferma@mail.ru",
+      "evidence": "E-mail: batkina-ferma@mail.ru batkina-ferma@mail.ruu",
+      "sourceUrl": "https://kazan.gostpp.ru/kontakty.html"
+     },
+     {
+      "value": "director@gostpp.ru",
+      "evidence": "Руководитель Ховренок Дмитрий Александрович: E-mail: director@gostpp.ru",
+      "sourceUrl": "https://kazan.gostpp.ru/kontakty.html"
+     }
+    ],
+    "messengers": [],
+    "moq": {
+     "value": "минимум к заказу: 1 шт.",
+     "evidence": "Минимум к заказу: 1шт.",
+     "sourceUrl": "https://kazan.gostpp.ru/katalog/syry/mocarella/"
+    },
+    "price": null,
+    "certificates": [
+     {
+      "value": "ГОСТ",
+      "evidence": "Моцарелла из Беларуси — купить оптом в Казани по ГОСТу",
+      "sourceUrl": "https://kazan.gostpp.ru/katalog/syry/mocarella/"
+     }
+    ],
+    "deliveryTerms": {
+     "value": "транспортные компании или бесплатно в Орёл, Калугу, Тулу",
+     "evidence": "Доставку можем организовать в любой город России – либо с использованием услуг транспортных компаний, либо бесплатно (в Орёл, Калугу, Тулу).",
+     "sourceUrl": "https://kazan.gostpp.ru/katalog/syry/mocarella/"
+    },
+    "inn": {
+     "value": "710511011093",
+     "evidence": "«ИП Ховренок Д.А.» ИНН: 710511011093",
+     "sourceUrl": "https://kazan.gostpp.ru/kontakty.html"
+    },
+    "sourceUrls": [
+     "https://kazan.gostpp.ru/katalog/syry/mocarella/",
+     "https://kazan.gostpp.ru/kontakty.html"
+    ],
+    "extractedAt": "2026-12-01T08:52:07.251Z",
+    "status": "ok"
+   },
+   "cached": false
+  },
+  {
+   "type": "supplier",
+   "profile": {
+    "domain": "regtorg.ru",
+    "name": "Закиров ИП",
+    "website": "https://kazan.regtorg.ru/goods/t1254300-syr_dlya_piccy_ot_proizvoditelya_mocarella_horeca.htm",
+    "sourceType": "aggregator",
+    "supplierType": {
+     "value": "manufacturer",
+     "evidence": "Сыр для пиццы и другой кулинарии оптом от производителя.",
+     "sourceUrl": "https://kazan.regtorg.ru/goods/t1254300-syr_dlya_piccy_ot_proizvoditelya_mocarella_horeca.htm"
+    },
+    "categories": [
+     {
+      "value": "Сыр для пиццы",
+      "evidence": "Сыр для пиццы от производителя Моцарелла Horeca",
+      "sourceUrl": "https://kazan.regtorg.ru/goods/t1254300-syr_dlya_piccy_ot_proizvoditelya_mocarella_horeca.htm"
+     },
+     {
+      "value": "Сыры",
+      "evidence": "Рубрики: Молоко и молочная продукция в Казани / Сыры в Казани",
+      "sourceUrl": "https://kazan.regtorg.ru/goods/t1254300-syr_dlya_piccy_ot_proizvoditelya_mocarella_horeca.htm"
+     },
+     {
+      "value": "Молоко и молочная продукция",
+      "evidence": "Рубрики: Молоко и молочная продукция в Казани / Сыры в Казани",
+      "sourceUrl": "https://kazan.regtorg.ru/goods/t1254300-syr_dlya_piccy_ot_proizvoditelya_mocarella_horeca.htm"
+     }
+    ],
+    "location": {
+     "value": "Республика Татарстан, Казань, ул. Химиков, 40",
+     "evidence": "Республика Татарстан, Казань , Химиков ул., 40",
+     "sourceUrl": "https://kazan.regtorg.ru/goods/t1254300-syr_dlya_piccy_ot_proizvoditelya_mocarella_horeca.htm"
+    },
+    "deliveryRegions": [
+     {
+      "value": "Казань",
+      "evidence": "Доставка по Казани каждый день",
+      "sourceUrl": "https://kazan.regtorg.ru/goods/t1254300-syr_dlya_piccy_ot_proizvoditelya_mocarella_horeca.htm"
+     },
+     {
+      "value": "Другие республики",
+      "evidence": "Ищем представителей в других республиках.",
+      "sourceUrl": "https://kazan.regtorg.ru/goods/t1254300-syr_dlya_piccy_ot_proizvoditelya_mocarella_horeca.htm"
+     }
+    ],
+    "phones": [],
+    "emails": [],
+    "messengers": [],
+    "moq": null,
+    "price": null,
+    "certificates": [],
+    "deliveryTerms": {
+     "value": "Доставка по Казани каждый день",
+     "evidence": "Доставка по Казани каждый день",
+     "sourceUrl": "https://kazan.regtorg.ru/goods/t1254300-syr_dlya_piccy_ot_proizvoditelya_mocarella_horeca.htm"
+    },
+    "inn": null,
+    "sourceUrls": [
+     "https://kazan.regtorg.ru/goods/t1254300-syr_dlya_piccy_ot_proizvoditelya_mocarella_horeca.htm"
+    ],
+    "extractedAt": "2026-12-01T08:52:07.485Z",
+    "status": "ok"
+   },
+   "cached": false
+  },
+  {
+   "type": "supplier",
+   "profile": {
+    "domain": "alligator.market",
+    "name": "ООО “Аллигатор Маркетплейс”",
+    "website": "https://kzn.alligator.market/ru/products/molochnaya-produkciya/syr",
+    "sourceType": "aggregator",
+    "supplierType": {
+     "value": "distributor",
+     "evidence": "Маркетплейс",
+     "sourceUrl": "https://kzn.alligator.market/ru/products/molochnaya-produkciya/syr"
+    },
+    "categories": [
+     {
+      "value": "сыр",
+      "evidence": "Молочная продукция\nСыр\nСыр оптом",
+      "sourceUrl": "https://kzn.alligator.market/ru/products/molochnaya-produkciya/syr"
+     },
+     {
+      "value": "молочная продукция",
+      "evidence": "На нашем сайте представлен широкий ассортимент молочной продукции",
+      "sourceUrl": "https://kzn.alligator.market/ru/products/molochnaya-produkciya/syr"
+     }
+    ],
+    "location": {
+     "value": "Москва",
+     "evidence": "бульвар Петровский, д. 11, кв./оф. 302, г. Москва. ИНН",
+     "sourceUrl": "https://kzn.alligator.market/ru/products/molochnaya-produkciya/syr"
+    },
+    "deliveryRegions": [
+     {
+      "value": "Казань",
+      "evidence": "купить с доставкой в Казани",
+      "sourceUrl": "https://kzn.alligator.market/ru/products/molochnaya-produkciya/syr"
+     }
+    ],
+    "phones": [],
+    "emails": [
+     {
+      "value": "support@alligator.market",
+      "evidence": "Эл. адрес: support@alligator.market",
+      "sourceUrl": "https://kzn.alligator.market/ru/products/molochnaya-produkciya/syr"
+     }
+    ],
+    "messengers": [],
+    "moq": null,
+    "price": {
+     "value": "от 9.35 ₽",
+     "evidence": "от 9.35 ₽\n1116.68.13414.1\n4.5\nПлавленый продукт с сыром ломтевой 70 г",
+     "sourceUrl": "https://kzn.alligator.market/ru/products/molochnaya-produkciya/syr"
+    },
+    "certificates": [
+     {
+      "value": "сертификаты",
+      "evidence": "Товар без соответствующих сертификатов не допускается к продаже.",
+      "sourceUrl": "https://kzn.alligator.market/ru/products/molochnaya-produkciya/syr"
+     }
+    ],
+    "deliveryTerms": null,
+    "inn": {
+     "value": "7707463616",
+     "evidence": "г. Москва. ИНН\n7707463616",
+     "sourceUrl": "https://kzn.alligator.market/ru/products/molochnaya-produkciya/syr"
+    },
+    "sourceUrls": [
+     "https://kzn.alligator.market/ru/products/molochnaya-produkciya/syr",
+     "https://kzn.alligator.market/ru/contacts"
+    ],
+    "extractedAt": "2026-12-01T08:52:16.752Z",
+    "status": "ok"
+   },
+   "cached": false
+  },
+  {
+   "type": "supplier",
+   "profile": {
+    "domain": "syrnaya-produkciya.ru",
+    "name": "Сыр Моцарелла Ярославская универсальный для пиццы, цена в Казани от компании Хабибуллин Т.Н.",
+    "website": "https://syrnaya-produkciya.ru",
+    "sourceType": "supplier_site",
+    "supplierType": {
+     "value": "distributor",
+     "evidence": "Высокое качество продукции: компания работает только с проверенными поставщиками, что гарантирует безопасность и вкусность продукции.",
+     "sourceUrl": "https://www.syrnaya-produkciya.ru/goods/185657570-syr_motsarella_yaroslavskaya_universalny_dlya_pitstsy"
+    },
+    "categories": [
+     {
+      "value": "сыр моцарелла",
+      "evidence": "Сыр Моцарелла Ярославская универсальный для пиццы",
+      "sourceUrl": "https://www.syrnaya-produkciya.ru/goods/185657570-syr_motsarella_yaroslavskaya_universalny_dlya_pitstsy"
+     },
+     {
+      "value": "молодые сыры",
+      "evidence": "Молодые сыры – это сыры которым не нужно дозревать долгое время",
+      "sourceUrl": "https://www.syrnaya-produkciya.ru/goods/185657570-syr_motsarella_yaroslavskaya_universalny_dlya_pitstsy"
+     }
+    ],
+    "location": {
+     "value": "Казань, ул. Складская, 7",
+     "evidence": "Адрес: г. Казань, ул. Складская, 7",
+     "sourceUrl": "https://www.syrnaya-produkciya.ru/goods/185657570-syr_motsarella_yaroslavskaya_universalny_dlya_pitstsy"
+    },
+    "deliveryRegions": [
+     {
+      "value": "Казань",
+      "evidence": "Осуществляем бесплатную доставку по г. Казань.",
+      "sourceUrl": "https://www.syrnaya-produkciya.ru/goods/185657570-syr_motsarella_yaroslavskaya_universalny_dlya_pitstsy"
+     }
+    ],
+    "phones": [],
+    "emails": [],
+    "messengers": [],
+    "moq": {
+     "value": "от 3500 руб.",
+     "evidence": "Бесплатная доставка осуществляется при покупке от 3500 руб.",
+     "sourceUrl": "https://www.syrnaya-produkciya.ru/goods/185657570-syr_motsarella_yaroslavskaya_universalny_dlya_pitstsy"
+    },
+    "price": null,
+    "certificates": [],
+    "deliveryTerms": {
+     "value": "бесплатная доставка по Казани при покупке от 3500 руб.",
+     "evidence": "Бесплатная доставка осуществляется при покупке от 3500 руб.",
+     "sourceUrl": "https://www.syrnaya-produkciya.ru/goods/185657570-syr_motsarella_yaroslavskaya_universalny_dlya_pitstsy"
+    },
+    "inn": null,
+    "sourceUrls": [
+     "https://www.syrnaya-produkciya.ru/goods/185657570-syr_motsarella_yaroslavskaya_universalny_dlya_pitstsy"
+    ],
+    "extractedAt": "2026-12-01T08:52:17.957Z",
+    "status": "ok"
+   },
+   "cached": false
+  },
+  {
+   "type": "supplier",
+   "profile": {
+    "domain": "sulabash.ru",
+    "name": "Сулабаш",
+    "website": "https://sulabash.ru",
+    "sourceType": "supplier_site",
+    "supplierType": {
+     "value": "manufacturer",
+     "evidence": "Собственная фермерская сыроварня. Варим сами, не отдаём производство на сторону.",
+     "sourceUrl": "https://sulabash.ru/"
+    },
+    "categories": [
+     {
+      "value": "фермерские сыры",
+      "evidence": "Фермерские сыры из молока джерсейских коров",
+      "sourceUrl": "https://sulabash.ru/"
+     },
+     {
+      "value": "молодые сыры",
+      "evidence": "Молодые итальянские сыры, рассольные и кисломолочные продукты.",
+      "sourceUrl": "https://sulabash.ru/"
+     },
+     {
+      "value": "рассольные сыры",
+      "evidence": "Молодые итальянские сыры, рассольные и кисломолочные продукты.",
+      "sourceUrl": "https://sulabash.ru/"
+     },
+     {
+      "value": "кисломолочные продукты",
+      "evidence": "Молодые итальянские сыры, рассольные и кисломолочные продукты.",
+      "sourceUrl": "https://sulabash.ru/"
+     },
+     {
+      "value": "творог",
+      "evidence": "Кисломолочные\nТворог\nЗернистая консистенция, лёгкая кислинка, много белка.",
+      "sourceUrl": "https://sulabash.ru/"
+     },
+     {
+      "value": "йогурт",
+      "evidence": "Кисломолочные\nЙогурт\nПлотная кремообразная консистенция, мягкий вкус.",
+      "sourceUrl": "https://sulabash.ru/catalog/"
+     }
+    ],
+    "location": {
+     "value": "д. Малый Сулабаш, ул. Школьная, Высокогорский район, Республика Татарстан",
+     "evidence": "Ферма и сыроварня\nд. Малый Сулабаш, ул. Школьная\nВысокогорский район, Республика Татарстан",
+     "sourceUrl": "https://sulabash.ru/"
+    },
+    "deliveryRegions": [
+     {
+      "value": "Казань",
+      "evidence": "Доставка по Казани: от 1 000 до 2 500 ₽ — 300 ₽, от 2 500 ₽ — бесплатно",
+      "sourceUrl": "https://sulabash.ru/"
+     }
+    ],
+    "phones": [
+     {
+      "value": "+79868451368",
+      "evidence": "+7 986 845-13-68 +79868451368",
+      "sourceUrl": "https://sulabash.ru/"
+     }
+    ],
+    "emails": [
+     {
+      "value": "kfhrubtcov@gmail.com",
+      "evidence": "Почта\nkfhrubtcov@gmail.com",
+      "sourceUrl": "https://sulabash.ru/"
+     }
+    ],
+    "messengers": [
+     {
+      "value": "MAX",
+      "evidence": "Звонок или сообщение в MAX — отвечаем в течение дня",
+      "sourceUrl": "https://sulabash.ru/"
+     },
+     {
+      "value": "Telegram",
+      "evidence": "MAX\nTelegram\n+7 986 845-13-68 +79868451368",
+      "sourceUrl": "https://sulabash.ru/"
+     }
+    ],
+    "moq": {
+     "value": "минимальный заказ — 1 000 ₽",
+     "evidence": "Для розницы минимальный заказ — 1 000 ₽.",
+     "sourceUrl": "https://sulabash.ru/"
+    },
+    "price": {
+     "value": "розничные цены за 100 г; примеры: буррата 145 ₽ за 100 г / 1 450 ₽/кг",
+     "evidence": "Буррата\nМешочек из моцареллы со сливочной начинкой из страчателлы и сливок.\n145 ₽за 100 г · 1 450 ₽/кг",
+     "sourceUrl": "https://sulabash.ru/"
+    },
+    "certificates": [],
+    "deliveryTerms": {
+     "value": "доставка по Казани: от 1 000 до 2 500 ₽ — 300 ₽, от 2 500 ₽ — бесплатно; самовывоз улица Липатова, 4Б",
+     "evidence": "Доставка по Казани: от 1 000 до 2 500 ₽ — 300 ₽, от 2 500 ₽ — бесплатно\nСамовывоз: улица Липатова, 4Б",
+     "sourceUrl": "https://sulabash.ru/"
+    },
+    "inn": {
+     "value": "165719410310",
+     "evidence": "ГКФХ Рубцов Артём Дмитриевич · ИНН 165719410310 · ОГРНИП 317169000175767",
+     "sourceUrl": "https://sulabash.ru/"
+    },
+    "sourceUrls": [
+     "https://sulabash.ru/catalog/",
+     "https://sulabash.ru/"
+    ],
+    "extractedAt": "2026-12-01T08:52:20.931Z",
+    "status": "ok"
+   },
+   "cached": false
+  },
+  {
+   "type": "supplier",
+   "profile": {
+    "domain": "ekorfish.com",
+    "name": "ООО «ПТК ЭКОР»",
+    "website": "https://ekorfish.com",
+    "sourceType": "supplier_site",
+    "supplierType": {
+     "value": "distributor",
+     "evidence": "ПТК Экор и ПТК Экор-Фиш — оптовые поставщики продуктов питания для ресторанов, сетей и производств.",
+     "sourceUrl": "https://ekorfish.com/contacts/"
+    },
+    "categories": [
+     {
+      "value": "сыр моцарелла",
+      "evidence": "Сыр моцарелла оптом",
+      "sourceUrl": "https://ekorfish.com/catalog/maslo-i-molochnaya-produktsiya/syr-motsarella/"
+     },
+     {
+      "value": "рыба",
+      "evidence": "Более 3 500 позиций: рыба, морепродукты, мясо, овощи, бакалея — у одного поставщика.",
+      "sourceUrl": "https://ekorfish.com/catalog/maslo-i-molochnaya-produktsiya/syr-motsarella/"
+     },
+     {
+      "value": "морепродукты",
+      "evidence": "Более 3 500 позиций: рыба, морепродукты, мясо, овощи, бакалея — у одного поставщика.",
+      "sourceUrl": "https://ekorfish.com/catalog/maslo-i-molochnaya-produktsiya/syr-motsarella/"
+     },
+     {
+      "value": "мясо",
+      "evidence": "Более 3 500 позиций: рыба, морепродукты, мясо, овощи, бакалея — у одного поставщика.",
+      "sourceUrl": "https://ekorfish.com/catalog/maslo-i-molochnaya-produktsiya/syr-motsarella/"
+     },
+     {
+      "value": "овощи",
+      "evidence": "Более 3 500 позиций: рыба, морепродукты, мясо, овощи, бакалея — у одного поставщика.",
+      "sourceUrl": "https://ekorfish.com/catalog/maslo-i-molochnaya-produktsiya/syr-motsarella/"
+     },
+     {
+      "value": "бакалея",
+      "evidence": "Более 3 500 позиций: рыба, морепродукты, мясо, овощи, бакалея — у одного поставщика.",
+      "sourceUrl": "https://ekorfish.com/catalog/maslo-i-molochnaya-produktsiya/syr-motsarella/"
+     },
+     {
+      "value": "птица",
+      "evidence": "Рыба оптомМясо оптомПтица оптомКрасная рыба оптомКопчёная рыба оптомСубпродукты оптомСыры оптом",
+      "sourceUrl": "https://ekorfish.com/catalog/maslo-i-molochnaya-produktsiya/syr-motsarella/"
+     },
+     {
+      "value": "полуфабрикаты",
+      "evidence": "Полуфабрикаты\nРыбные полуфабрикатыБеконБлинчики с мясомВетчинаКальмар в панировке",
+      "sourceUrl": "https://ekorfish.com/catalog/maslo-i-molochnaya-produktsiya/syr-motsarella/"
+     },
+     {
+      "value": "консервация",
+      "evidence": "Консервация\nАнанасы консервацияГорошек зеленый (консервация)Икра Кабачковая",
+      "sourceUrl": "https://ekorfish.com/catalog/maslo-i-molochnaya-produktsiya/syr-motsarella/"
+     }
+    ],
+    "location": {
+     "value": "Москва, Санкт-Петербург, Краснодар; производство — Балашиха, Московская область",
+     "evidence": "Офисы и оптовые базы работают в Москве, Санкт-Петербурге и Краснодаре, собственное производство — в Балашихе, Московская область.",
+     "sourceUrl": "https://ekorfish.com/contacts/"
+    },
+    "deliveryRegions": [
+     {
+      "value": "Москва",
+      "evidence": "Доставка по Москве, СПб и Краснодару: в день заказа при оформлении до 11:00 в будни",
+      "sourceUrl": "https://ekorfish.com/catalog/maslo-i-molochnaya-produktsiya/syr-motsarella/"
+     },
+     {
+      "value": "Санкт-Петербург",
+      "evidence": "Доставка по Москве, СПб и Краснодару: в день заказа при оформлении до 11:00 в будни",
+      "sourceUrl": "https://ekorfish.com/catalog/maslo-i-molochnaya-produktsiya/syr-motsarella/"
+     },
+     {
+      "value": "Краснодар",
+      "evidence": "Доставка по Москве, СПб и Краснодару: в день заказа при оформлении до 11:00 в будни",
+      "sourceUrl": "https://ekorfish.com/catalog/maslo-i-molochnaya-produktsiya/syr-motsarella/"
+     }
+    ],
+    "phones": [
+     {
+      "value": "+78005050182",
+      "evidence": "Позвоните по единому номеру 8 (800) 505-01-82 или в московский офис +7 (495) 637-82-28",
+      "sourceUrl": "https://ekorfish.com/contacts/"
+     },
+     {
+      "value": "+74956378228",
+      "evidence": "Позвоните по единому номеру 8 (800) 505-01-82 или в московский офис +7 (495) 637-82-28",
+      "sourceUrl": "https://ekorfish.com/contacts/"
+     },
+     {
+      "value": "+78125095267",
+      "evidence": "г. Санкт-Петербург, проспект Непокорённых, 63К42\n+7 (812) 509-52-67",
+      "sourceUrl": "https://ekorfish.com/contacts/"
+     },
+     {
+      "value": "+78612121073",
+      "evidence": "г. Краснодар, микрорайон имени Петра Метальникова, ул. Тополиная, 20\n+7 (861) 212-10-73",
+      "sourceUrl": "https://ekorfish.com/contacts/"
+     }
+    ],
+    "emails": [
+     {
+      "value": "info@ekorfish.ru",
+      "evidence": "напишите на info@ekorfish.ru — менеджер отдела продаж подберёт позиции",
+      "sourceUrl": "https://ekorfish.com/contacts/"
+     }
+    ],
+    "messengers": [],
+    "moq": {
+     "value": "самовывоз от 3 000 ₽, доставка от 5 000 ₽",
+     "evidence": "— Самовывоз — от 3 000 руб., доставка — от 5 000 руб.",
+     "sourceUrl": "https://ekorfish.com/catalog/maslo-i-molochnaya-produktsiya/syr-motsarella/"
+    },
+    "price": {
+     "value": "сыр Моцарелла для пиццы 40% — от 674,73 ₽/кг",
+     "evidence": "от 70 000 ₽674,73 ₽/кг674,73 ₽",
+     "sourceUrl": "https://ekorfish.com/catalog/maslo-i-molochnaya-produktsiya/syr-motsarella/"
+    },
+    "certificates": [
+     {
+      "value": "Меркурий",
+      "evidence": "Ветеринарные документы через «Меркурий», на сыр маркировка «Честный знак», электронные ТТН и УПД",
+      "sourceUrl": "https://ekorfish.com/catalog/maslo-i-molochnaya-produktsiya/syr-motsarella/"
+     },
+     {
+      "value": "Честный знак",
+      "evidence": "Ветеринарные документы через «Меркурий», на сыр маркировка «Честный знак», электронные ТТН и УПД",
+      "sourceUrl": "https://ekorfish.com/catalog/maslo-i-molochnaya-produktsiya/syr-motsarella/"
+     },
+     {
+      "value": "электронные ТТН и УПД",
+      "evidence": "Ветеринарные документы через «Меркурий», на сыр маркировка «Честный знак», электронные ТТН и УПД",
+      "sourceUrl": "https://ekorfish.com/catalog/maslo-i-molochnaya-produktsiya/syr-motsarella/"
+     },
+     {
+      "value": "ГОСТ",
+      "evidence": "ГОСТ/ТУ\nГОСТ\nТУ",
+      "sourceUrl": "https://ekorfish.com/catalog/maslo-i-molochnaya-produktsiya/syr-motsarella/"
+     },
+     {
+      "value": "ТУ",
+      "evidence": "ГОСТ/ТУ\nГОСТ\nТУ",
+      "sourceUrl": "https://ekorfish.com/catalog/maslo-i-molochnaya-produktsiya/syr-motsarella/"
+     }
+    ],
+    "deliveryTerms": {
+     "value": "самовывоз от 3 000 руб.; доставка от 5 000 руб.; по Москве, Санкт-Петербургу и Краснодару в день заказа при оформлении до 11:00 в будни, иначе на следующий день; бесплатная доставка по городу и области",
+     "evidence": "— Доставка по Москве, СПб и Краснодару: в день заказа при оформлении до 11:00 в будни, иначе на следующий день.",
+     "sourceUrl": "https://ekorfish.com/catalog/maslo-i-molochnaya-produktsiya/syr-motsarella/"
+    },
+    "inn": {
+     "value": "7718741865",
+     "evidence": "ИНН\n7718741865",
+     "sourceUrl": "https://ekorfish.com/contacts/"
+    },
+    "sourceUrls": [
+     "https://ekorfish.com/catalog/maslo-i-molochnaya-produktsiya/syr-motsarella/",
+     "https://ekorfish.com/contacts/"
+    ],
+    "extractedAt": "2026-12-01T08:52:32.716Z",
+    "status": "ok"
+   },
+   "cached": false
+  },
+  {
+   "type": "assessment",
+   "assessments": {
+    "farfatorre.ru": {
+     "relevance": "high",
+     "reasons": [
+      "Есть сыр моцарелла в ассортименте",
+      "Производитель в Казани",
+      "Работает с HoReCa и оптом"
+     ],
+     "risks": [
+      "Уточнить цену",
+      "Уточнить минимальный заказ",
+      "Уточнить условия доставки по Казани"
+     ]
+    },
+    "gurman-llc.ru": {
+     "relevance": "high",
+     "reasons": [
+      "Есть моцарелла в ассортименте",
+      "Есть цена на товар",
+      "Доставка во все регионы"
+     ],
+     "risks": [
+      "Уточнить минимальный заказ по сумме",
+      "Уточнить наличие нужного формата",
+      "Уточнить сроки отгрузки в Казань"
+     ]
+    },
+    "gostpp.ru": {
+     "relevance": "medium",
+     "reasons": [
+      "Есть сыры в ассортименте",
+      "Минимум к заказу — 1 шт.",
+      "Доставка в любой город России"
+     ],
+     "risks": [
+      "Не указана моцарелла отдельно",
+      "Уточнить цену",
+      "Уточнить условия доставки в Казань"
+     ]
+    },
+    "regtorg.ru": {
+     "relevance": "medium",
+     "reasons": [
+      "Есть сыр для пиццы и сыры",
+      "Производитель в Казани",
+      "Доставка по Казани каждый день"
+     ],
+     "risks": [
+      "Не указано, что это именно моцарелла",
+      "Уточнить цену",
+      "Уточнить контакты для связи"
+     ]
+    },
+    "alligator.market": {
+     "relevance": "medium",
+     "reasons": [
+      "Есть сыр и молочная продукция",
+      "Есть доставка в Казань",
+      "Указана цена от 9.35 ₽"
+     ],
+     "risks": [
+      "Не указано, что есть моцарелла",
+      "Уточнить ассортимент по моцарелле",
+      "Уточнить условия доставки и MOQ"
+     ]
+    },
+    "syrnaya-produkciya.ru": {
+     "relevance": "high",
+     "reasons": [
+      "Есть сыр моцарелла в ассортименте",
+      "Доставка по Казани",
+      "Бесплатная доставка от 3500 ₽"
+     ],
+     "risks": [
+      "Уточнить цену",
+      "Уточнить минимальный заказ",
+      "Нет телефона и email на сайте"
+     ]
+    },
+    "sulabash.ru": {
+     "relevance": "low",
+     "reasons": [
+      "Есть сыры и молодые сыры",
+      "Работает с Казанью",
+      "Есть доставка и самовывоз"
+     ],
+     "risks": [
+      "Моцарелла не указана в ассортименте",
+      "Уточнить, есть ли нужный вид сыра",
+      "Уточнить цену на нужный товар"
+     ]
+    },
+    "ekorfish.com": {
+     "relevance": "medium",
+     "reasons": [
+      "Есть сыр моцарелла в ассортименте",
+      "Есть цена на товар",
+      "Есть документы: Меркурий, Честный знак, ГОСТ"
+     ],
+     "risks": [
+      "В доставке не указана Казань",
+      "Уточнить, доставляют ли в Казань",
+      "Уточнить минимальный заказ для Казани"
+     ]
+    }
+   }
+  },
+  {
+   "type": "usage",
+   "usage": {
+    "llm": {
+     "fast": {
+      "inputTokens": 2268,
+      "outputTokens": 915
+     },
+     "extract": {
+      "inputTokens": 49779,
+      "outputTokens": 8366
+     }
+    },
+    "searchCalls": 4,
+    "extractCalls": 1,
+    "costRub": null
+   }
+  }
+ ]
+}

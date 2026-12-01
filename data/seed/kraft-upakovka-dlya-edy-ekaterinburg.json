@@ -1,0 +1,1021 @@
+{
+ "version": 1,
+ "query": {
+  "category": "крафт-упаковка для еды",
+  "region": "Екатеринбург"
+ },
+ "normalizedKey": "крафт-упаковка для еды|екатеринбург",
+ "completedAt": "2026-12-01T08:51:40.327Z",
+ "events": [
+  {
+   "type": "phrasings",
+   "phrasings": [
+    "крафт упаковка для еды Екатеринбург оптом",
+    "крафт пакеты и коробки для фастфуда Екатеринбург поставщик",
+    "упаковка из крафт бумаги для пищевых продуктов Екатеринбург производитель",
+    "экологичная пищeвая упаковка крафт для кафе и доставки Екатеринбург",
+    "крафт тара для еды и takeaway Екатеринбург купить оптом"
+   ],
+   "usedFallback": false
+  },
+  {
+   "type": "unavailable",
+   "domain": "tara.ru",
+   "url": "https://ekaterinburg.tara.ru/catalog/horeca/upakovka_dlya_keyteringa/konteynery_i_lotki_dlya_dostavki_edy",
+   "reason": "no_data"
+  },
+  {
+   "type": "supplier",
+   "profile": {
+    "domain": "po-karton.com",
+    "name": "ПО Картон",
+    "website": "https://po-karton.com",
+    "sourceType": "supplier_site",
+    "supplierType": {
+     "value": "manufacturer",
+     "evidence": "Производитель гофротары и полиграфической упаковки",
+     "sourceUrl": "https://po-karton.com/catalog/upakovka_dlya_pishchevykh_predpriyatiy/"
+    },
+    "categories": [
+     {
+      "value": "пищевая упаковка из картона и бумаги",
+      "evidence": "Пищевая упаковка из картона и бумаги оптом от производителя",
+      "sourceUrl": "https://po-karton.com/catalog/upakovka_dlya_pishchevykh_predpriyatiy/"
+     },
+     {
+      "value": "гофротара и полиграфическая упаковка",
+      "evidence": "Производитель гофротары и полиграфической упаковки",
+      "sourceUrl": "https://po-karton.com/catalog/upakovka_dlya_pishchevykh_predpriyatiy/"
+     },
+     {
+      "value": "упаковка для фаст-фуда",
+      "evidence": "Упаковка для фаст-фуда",
+      "sourceUrl": "https://po-karton.com/catalog/upakovka_dlya_pishchevykh_predpriyatiy/"
+     },
+     {
+      "value": "коробки для продуктов питания",
+      "evidence": "Коробки для продуктов питания",
+      "sourceUrl": "https://po-karton.com/catalog/upakovka_dlya_pishchevykh_predpriyatiy/"
+     },
+     {
+      "value": "упаковка для конфет и сладостей",
+      "evidence": "Упаковка для конфет и сладостей",
+      "sourceUrl": "https://po-karton.com/catalog/upakovka_dlya_pishchevykh_predpriyatiy/"
+     },
+     {
+      "value": "упаковка для чая",
+      "evidence": "Упаковка для чая",
+      "sourceUrl": "https://po-karton.com/catalog/upakovka_dlya_pishchevykh_predpriyatiy/"
+     },
+     {
+      "value": "упаковка для орехов",
+      "evidence": "Упаковка для орехов",
+      "sourceUrl": "https://po-karton.com/catalog/upakovka_dlya_pishchevykh_predpriyatiy/"
+     },
+     {
+      "value": "коробки для пиццы и пирогов",
+      "evidence": "Коробки для пиццы и пирогов",
+      "sourceUrl": "https://po-karton.com/catalog/upakovka_dlya_pishchevykh_predpriyatiy/"
+     }
+    ],
+    "location": {
+     "value": "г. Екатеринбург, ул. Вишневая, 35, оф. 402; производство: г. Дегтярск, ул. Советская, 30",
+     "evidence": "Офис компании расположен по адресу г. Екатеринбург, ул. Вишневая, 35. Производство, откуда возможен самовывоз - по адресу г. Дегтярск, ул. Советская, 30.",
+     "sourceUrl": "https://po-karton.com/contacts/"
+    },
+    "deliveryRegions": [],
+    "phones": [
+     {
+      "value": "+73432663118",
+      "evidence": "+7 (343) 266-31-18",
+      "sourceUrl": "https://po-karton.com/contacts/"
+     }
+    ],
+    "emails": [
+     {
+      "value": "info@po-karton.com",
+      "evidence": "info@po-karton.com",
+      "sourceUrl": "https://po-karton.com/contacts/"
+     },
+     {
+      "value": "3565214@po-karton.com",
+      "evidence": "3565214@po-karton.com",
+      "sourceUrl": "https://po-karton.com/contacts/"
+     }
+    ],
+    "messengers": [],
+    "moq": null,
+    "price": null,
+    "certificates": [],
+    "deliveryTerms": {
+     "value": "самовывоз с производства в г. Дегтярск",
+     "evidence": "Производство, откуда возможен самовывоз - по адресу г. Дегтярск, ул. Советская, 30.",
+     "sourceUrl": "https://po-karton.com/contacts/"
+    },
+    "inn": null,
+    "sourceUrls": [
+     "https://po-karton.com/catalog/upakovka_dlya_pishchevykh_predpriyatiy/",
+     "https://po-karton.com/contacts/"
+    ],
+    "extractedAt": "2026-12-01T08:51:19.306Z",
+    "status": "ok"
+   },
+   "cached": false
+  },
+  {
+   "type": "supplier",
+   "profile": {
+    "domain": "kraft-upakovka.ru",
+    "name": "ООО «Крафт Упаковка»",
+    "website": "https://kraft-upakovka.ru",
+    "sourceType": "supplier_site",
+    "supplierType": {
+     "value": "manufacturer",
+     "evidence": "Мы производим бумажную продукцию в Екатеринбурге и предлагаем ее в широком ассортименте.",
+     "sourceUrl": "https://kraft-upakovka.ru/pakety-pod-fast-fud-i-shaurmu/"
+    },
+    "categories": [
+     {
+      "value": "Бумажные пакеты под фаст-фуд и шаурму",
+      "evidence": "Пакеты под Фаст-Фуд и Шаурму",
+      "sourceUrl": "https://kraft-upakovka.ru/pakety-pod-fast-fud-i-shaurmu/"
+     },
+     {
+      "value": "Бумажные крафт-пакеты",
+      "evidence": "Бумажные Крафт Пакеты с Плоскими Ручками",
+      "sourceUrl": "https://kraft-upakovka.ru/pakety-pod-fast-fud-i-shaurmu/"
+     },
+     {
+      "value": "Бумага и пергамент",
+      "evidence": "Бумага и Пергамент (Обёрточная бумага)",
+      "sourceUrl": "https://kraft-upakovka.ru/pakety-pod-fast-fud-i-shaurmu/"
+     },
+     {
+      "value": "Пакеты для хлеба и выпечки",
+      "evidence": "Пакеты Хлеб и Выпечка",
+      "sourceUrl": "https://kraft-upakovka.ru/pakety-pod-fast-fud-i-shaurmu/"
+     },
+     {
+      "value": "Стаканчики и аксессуары",
+      "evidence": "Стаканчики и Аксессуары",
+      "sourceUrl": "https://kraft-upakovka.ru/pakety-pod-fast-fud-i-shaurmu/"
+     }
+    ],
+    "location": {
+     "value": "Свердловская область, Екатеринбург",
+     "evidence": "Офис компании: Свердловская область, г. Екатеринбург, Сибирский тракт, 8Б, офис 512",
+     "sourceUrl": "https://kraft-upakovka.ru/kontakty/"
+    },
+    "deliveryRegions": [
+     {
+      "value": "Россия",
+      "evidence": "Обращайтесь в компанию «Крафт Упаковка» ведь свою продукцию мы доставляем по всей России.",
+      "sourceUrl": "https://kraft-upakovka.ru/pakety-pod-fast-fud-i-shaurmu/"
+     }
+    ],
+    "phones": [
+     {
+      "value": "+79222253872",
+      "evidence": "+7 (922) 225-38-72 +79222253872",
+      "sourceUrl": "https://kraft-upakovka.ru/kontakty/"
+     },
+     {
+      "value": "+78005500374",
+      "evidence": "8(800) 550-0374 88005500374",
+      "sourceUrl": "https://kraft-upakovka.ru/kontakty/"
+     },
+     {
+      "value": "+73433280695",
+      "evidence": "Телефоны: 8 (343) 328-06-95 83433280695",
+      "sourceUrl": "https://kraft-upakovka.ru/kontakty/"
+     }
+    ],
+    "emails": [
+     {
+      "value": "kraft-upakovka@mail.ru",
+      "evidence": "E-mail: kraft-upakovka@mail.ru",
+      "sourceUrl": "https://kraft-upakovka.ru/kontakty/"
+     },
+     {
+      "value": "3280695@mail.ru",
+      "evidence": "Почта директора компании: 3280695@mail.ru",
+      "sourceUrl": "https://kraft-upakovka.ru/kontakty/"
+     }
+    ],
+    "messengers": [
+     {
+      "value": "WhatsApp",
+      "evidence": "Написать в WhatsApp",
+      "sourceUrl": "https://kraft-upakovka.ru/kontakty/"
+     },
+     {
+      "value": "Telegram",
+      "evidence": "Написать в Telegram",
+      "sourceUrl": "https://kraft-upakovka.ru/kontakty/"
+     },
+     {
+      "value": "Max",
+      "evidence": "Написать в Max",
+      "sourceUrl": "https://kraft-upakovka.ru/kontakty/"
+     }
+    ],
+    "moq": {
+     "value": "от 500 штук",
+     "evidence": "Мы продаем пакеты в количестве от 500 штук, оптом и в розницу.",
+     "sourceUrl": "https://kraft-upakovka.ru/pakety-pod-fast-fud-i-shaurmu/"
+    },
+    "price": {
+     "value": "от 95 копеек за штуку",
+     "evidence": "Пакет по фаст-фуд или шаурму стоит недорого, цены стартуют от 95 копеек за штуку.",
+     "sourceUrl": "https://kraft-upakovka.ru/pakety-pod-fast-fud-i-shaurmu/"
+    },
+    "certificates": [],
+    "deliveryTerms": {
+     "value": "Доставка по всей России",
+     "evidence": "Обращайтесь в компанию «Крафт Упаковка» ведь свою продукцию мы доставляем по всей России.",
+     "sourceUrl": "https://kraft-upakovka.ru/pakety-pod-fast-fud-i-shaurmu/"
+    },
+    "inn": {
+     "value": "6685091494",
+     "evidence": "ООО “КРАФТ УПАКОВКА” , ИНН 6685091494 , ОГРН 1156658022641",
+     "sourceUrl": "https://kraft-upakovka.ru/kontakty/"
+    },
+    "sourceUrls": [
+     "https://kraft-upakovka.ru/pakety-pod-fast-fud-i-shaurmu/",
+     "https://kraft-upakovka.ru/kontakty/"
+    ],
+    "extractedAt": "2026-12-01T08:51:20.229Z",
+    "status": "ok"
+   },
+   "cached": false
+  },
+  {
+   "type": "supplier",
+   "profile": {
+    "domain": "trial-market.ru",
+    "name": "Триал Маркет",
+    "website": "https://trial-market.ru",
+    "sourceType": "supplier_site",
+    "supplierType": {
+     "value": "distributor",
+     "evidence": "Каталог товаров\n Пищевая упаковка\n Бумажные контейнеры\n Крафт контейнеры",
+     "sourceUrl": "https://ekaterinburg.trial-market.ru/pishchevaya-upakovka/bumazhnye-kontejnery/kraft-kontejnery"
+    },
+    "categories": [
+     {
+      "value": "пищевая упаковка",
+      "evidence": "Пищевая упаковка  Пищевая упаковка",
+      "sourceUrl": "https://ekaterinburg.trial-market.ru/pishchevaya-upakovka/bumazhnye-kontejnery/kraft-kontejnery"
+     },
+     {
+      "value": "бумажные контейнеры",
+      "evidence": "Бумажные контейнеры Круглые бумажные контейнеры Прямоугольные бумажные контейнеры Белые контейнеры Крафт контейнеры",
+      "sourceUrl": "https://ekaterinburg.trial-market.ru/pishchevaya-upakovka/bumazhnye-kontejnery/kraft-kontejnery"
+     },
+     {
+      "value": "одноразовая посуда и аксессуары",
+      "evidence": "Одноразовая посуда и аксессуары  Одноразовая посуда и аксессуары",
+      "sourceUrl": "https://ekaterinburg.trial-market.ru/pishchevaya-upakovka/bumazhnye-kontejnery/kraft-kontejnery"
+     },
+     {
+      "value": "кондитерская упаковка",
+      "evidence": "Кондитерская упаковка  Кондитерская упаковка",
+      "sourceUrl": "https://ekaterinburg.trial-market.ru/pishchevaya-upakovka/bumazhnye-kontejnery/kraft-kontejnery"
+     },
+     {
+      "value": "упаковка для фаст-фуда",
+      "evidence": "Упаковка для фаст-фуда  Упаковка для фаст-фуда",
+      "sourceUrl": "https://ekaterinburg.trial-market.ru/pishchevaya-upakovka/bumazhnye-kontejnery/kraft-kontejnery"
+     },
+     {
+      "value": "пакеты",
+      "evidence": "Пакеты  Пакеты",
+      "sourceUrl": "https://ekaterinburg.trial-market.ru/pishchevaya-upakovka/bumazhnye-kontejnery/kraft-kontejnery"
+     }
+    ],
+    "location": null,
+    "deliveryRegions": [
+     {
+      "value": "Екатеринбург",
+      "evidence": "Бесплатная доставка по Екатеринбургу при заказе от 3000 ₽",
+      "sourceUrl": "https://ekaterinburg.trial-market.ru/pishchevaya-upakovka/bumazhnye-kontejnery/kraft-kontejnery"
+     },
+     {
+      "value": "Россия",
+      "evidence": "Обширная сеть филиалов + доставка по всей России",
+      "sourceUrl": "https://ekaterinburg.trial-market.ru/pishchevaya-upakovka/bumazhnye-kontejnery/kraft-kontejnery"
+     }
+    ],
+    "phones": [
+     {
+      "value": "+79263562935",
+      "evidence": "+7 926 356-29-35   phone   8 800 777 23 07 (бесплатно по России)",
+      "sourceUrl": "https://ekaterinburg.trial-market.ru/pishchevaya-upakovka/bumazhnye-kontejnery/kraft-kontejnery"
+     },
+     {
+      "value": "+78007772307",
+      "evidence": "+7 926 356-29-35   phone   8 800 777 23 07 (бесплатно по России)",
+      "sourceUrl": "https://ekaterinburg.trial-market.ru/pishchevaya-upakovka/bumazhnye-kontejnery/kraft-kontejnery"
+     }
+    ],
+    "emails": [],
+    "messengers": [],
+    "moq": null,
+    "price": {
+     "value": "от 4,53 ₽/шт",
+     "evidence": "226,50 ₽\n/ упак\n4,53 ₽\n/ шт\nВ упаковке:  50 шт",
+     "sourceUrl": "https://ekaterinburg.trial-market.ru/pishchevaya-upakovka/bumazhnye-kontejnery/kraft-kontejnery"
+    },
+    "certificates": [],
+    "deliveryTerms": {
+     "value": "Бесплатная доставка по Екатеринбургу при заказе от 3000 ₽; доставка по всей России",
+     "evidence": "Бесплатная доставка по Екатеринбургу при заказе от 3000 ₽\nОбширная сеть филиалов + доставка по всей России",
+     "sourceUrl": "https://ekaterinburg.trial-market.ru/pishchevaya-upakovka/bumazhnye-kontejnery/kraft-kontejnery"
+    },
+    "inn": null,
+    "sourceUrls": [
+     "https://ekaterinburg.trial-market.ru/pishchevaya-upakovka/bumazhnye-kontejnery/kraft-kontejnery"
+    ],
+    "extractedAt": "2026-12-01T08:51:20.643Z",
+    "status": "ok"
+   },
+   "cached": false
+  },
+  {
+   "type": "supplier",
+   "profile": {
+    "domain": "osqgroup.ru",
+    "name": "OSQ Group",
+    "website": "https://osqgroup.ru",
+    "sourceType": "supplier_site",
+    "supplierType": {
+     "value": "manufacturer",
+     "evidence": "OSQ Group – один из крупнейших российских производителей крафтовой упаковки",
+     "sourceUrl": "https://osqgroup.ru/catalog/kraft-konteynery/"
+    },
+    "categories": [
+     {
+      "value": "крафтовая упаковка",
+      "evidence": "OSQ Group – один из крупнейших российских производителей крафтовой упаковки",
+      "sourceUrl": "https://osqgroup.ru/catalog/kraft-konteynery/"
+     },
+     {
+      "value": "контейнеры для салатов и лапши",
+      "evidence": "В продуктовый портфель OSQ GROUP входят контейнеры для салатов и лапши",
+      "sourceUrl": "https://osqgroup.ru/catalog/kraft-konteynery/"
+     },
+     {
+      "value": "одноразовые ланч-боксы",
+      "evidence": "одноразовые ланч-боксы, упаковка для фастфуда и сэндвичей",
+      "sourceUrl": "https://osqgroup.ru/catalog/kraft-konteynery/"
+     },
+     {
+      "value": "упаковка для фастфуда и сэндвичей",
+      "evidence": "одноразовые ланч-боксы, упаковка для фастфуда и сэндвичей",
+      "sourceUrl": "https://osqgroup.ru/catalog/kraft-konteynery/"
+     },
+     {
+      "value": "упаковка для суши и роллов",
+      "evidence": "суши и роллов, а также упаковка для кондитерских изделий",
+      "sourceUrl": "https://osqgroup.ru/catalog/kraft-konteynery/"
+     },
+     {
+      "value": "упаковка для кондитерских изделий",
+      "evidence": "упаковка для кондитерских изделий и многое другое",
+      "sourceUrl": "https://osqgroup.ru/catalog/kraft-konteynery/"
+     },
+     {
+      "value": "крафт-контейнеры",
+      "evidence": "Компания OSQ Group выпускает крафт-контейнеры на собственном производстве в России",
+      "sourceUrl": "https://osqgroup.ru/catalog/kraft-konteynery/"
+     }
+    ],
+    "location": {
+     "value": "Москва",
+     "evidence": "115432, г. Москва, Проектируемый проезд 4062-й, д. 6, стр. 25, помещ. 22",
+     "sourceUrl": "https://osqgroup.ru/contacts/"
+    },
+    "deliveryRegions": [
+     {
+      "value": "Россия и международный рынок",
+      "evidence": "упаковки, которая поставляется на российский и международный рынок",
+      "sourceUrl": "https://osqgroup.ru/catalog/kraft-konteynery/"
+     },
+     {
+      "value": "по всей стране и за ее пределами",
+      "evidence": "Мы сотрудничаем как с крупными Retail-корпорациями, так и с небольшими кафе и фастфудами по всей стране и за ее пределами.",
+      "sourceUrl": "https://osqgroup.ru/catalog/kraft-konteynery/"
+     }
+    ],
+    "phones": [
+     {
+      "value": "+74957738718",
+      "evidence": "+ 7 (495) 773-87-18 +74957738718",
+      "sourceUrl": "https://osqgroup.ru/contacts/"
+     }
+    ],
+    "emails": [
+     {
+      "value": "clients@osqgroup.ru",
+      "evidence": "E-mail:\nclients@osqgroup.ru",
+      "sourceUrl": "https://osqgroup.ru/contacts/"
+     },
+     {
+      "value": "marketing@osqgroup.ru",
+      "evidence": "marketing@osqgroup.ru",
+      "sourceUrl": "https://osqgroup.ru/contacts/"
+     },
+     {
+      "value": "zakupki@osqgroup.ru",
+      "evidence": "zakupki@osqgroup.ru",
+      "sourceUrl": "https://osqgroup.ru/contacts/"
+     },
+     {
+      "value": "pr@osqgroup.ru",
+      "evidence": "По вопросам рекламы: pr@osqgroup.ru",
+      "sourceUrl": "https://osqgroup.ru/contacts/"
+     }
+    ],
+    "messengers": [],
+    "moq": null,
+    "price": {
+     "value": "от 9,97 ₽/шт",
+     "evidence": "9,97 ₽/шт\nВ наличии\nOSQ CASE BOWL 660",
+     "sourceUrl": "https://osqgroup.ru/catalog/kraft-konteynery/"
+    },
+    "certificates": [
+     {
+      "value": "FSSC 22000",
+      "evidence": "производятся согласно стандартам FSSC 22000, ISO и HACCP",
+      "sourceUrl": "https://osqgroup.ru/catalog/kraft-konteynery/"
+     },
+     {
+      "value": "ISO",
+      "evidence": "производятся согласно стандартам FSSC 22000, ISO и HACCP",
+      "sourceUrl": "https://osqgroup.ru/catalog/kraft-konteynery/"
+     },
+     {
+      "value": "HACCP",
+      "evidence": "производятся согласно стандартам FSSC 22000, ISO и HACCP",
+      "sourceUrl": "https://osqgroup.ru/catalog/kraft-konteynery/"
+     }
+    ],
+    "deliveryTerms": null,
+    "inn": {
+     "value": "7734420298",
+     "evidence": "ИНН\n7734420298",
+     "sourceUrl": "https://osqgroup.ru/contacts/"
+    },
+    "sourceUrls": [
+     "https://osqgroup.ru/catalog/kraft-konteynery/",
+     "https://osqgroup.ru/contacts/"
+    ],
+    "extractedAt": "2026-12-01T08:51:20.695Z",
+    "status": "ok"
+   },
+   "cached": false
+  },
+  {
+   "type": "supplier",
+   "profile": {
+    "domain": "xn--80aapbjoboyoy.xn--p1ai",
+    "name": "ИЖПАКМАРКЕТ",
+    "website": "https://xn--80aapbjoboyoy.xn--p1ai",
+    "sourceType": "supplier_site",
+    "supplierType": {
+     "value": "manufacturer",
+     "evidence": "Пищевая эко упаковка для еды оптом от производителя - ИЖПАКМАРКЕТ",
+     "sourceUrl": "https://xn--80aapbjoboyoy.xn--p1ai/city/eko-upakovka-ekaterinburg"
+    },
+    "categories": [
+     {
+      "value": "Эко-упаковка",
+      "evidence": "ЭКО-упаковка",
+      "sourceUrl": "https://xn--80aapbjoboyoy.xn--p1ai/city/eko-upakovka-ekaterinburg"
+     },
+     {
+      "value": "Пищевая упаковка",
+      "evidence": "Пищевая упаковка",
+      "sourceUrl": "https://xn--80aapbjoboyoy.xn--p1ai/city/eko-upakovka-ekaterinburg"
+     },
+     {
+      "value": "Кондитерская упаковка",
+      "evidence": "Кондитерская упаковка",
+      "sourceUrl": "https://xn--80aapbjoboyoy.xn--p1ai/city/eko-upakovka-ekaterinburg"
+     },
+     {
+      "value": "Одноразовая посуда и упаковка из полимеров",
+      "evidence": "Одноразовая посуда и упаковка из полимеров",
+      "sourceUrl": "https://xn--80aapbjoboyoy.xn--p1ai/city/eko-upakovka-ekaterinburg"
+     },
+     {
+      "value": "Изделия из алюминия",
+      "evidence": "Изделия из алюминия",
+      "sourceUrl": "https://xn--80aapbjoboyoy.xn--p1ai/city/eko-upakovka-ekaterinburg"
+     },
+     {
+      "value": "Одноразовая одежда",
+      "evidence": "Одноразовая одежда",
+      "sourceUrl": "https://xn--80aapbjoboyoy.xn--p1ai/city/eko-upakovka-ekaterinburg"
+     },
+     {
+      "value": "Бытовая химия и хозяйственные товары",
+      "evidence": "Бытовая химия и иные хозяйственные товары",
+      "sourceUrl": "https://xn--80aapbjoboyoy.xn--p1ai/city/eko-upakovka-ekaterinburg"
+     },
+     {
+      "value": "Сопутствующие товары",
+      "evidence": "Сопутствующие товары",
+      "sourceUrl": "https://xn--80aapbjoboyoy.xn--p1ai/city/eko-upakovka-ekaterinburg"
+     }
+    ],
+    "location": {
+     "value": "Ижевск",
+     "evidence": "Адреса в Ижевске:",
+     "sourceUrl": "https://xn--80aapbjoboyoy.xn--p1ai/city/eko-upakovka-ekaterinburg"
+    },
+    "deliveryRegions": [
+     {
+      "value": "Россия",
+      "evidence": "Доставка по РФ",
+      "sourceUrl": "https://xn--80aapbjoboyoy.xn--p1ai/city/eko-upakovka-ekaterinburg"
+     },
+     {
+      "value": "Екатеринбург",
+      "evidence": "Эко упаковка купить с доставкой в Екатеринбург",
+      "sourceUrl": "https://xn--80aapbjoboyoy.xn--p1ai/city/eko-upakovka-ekaterinburg"
+     },
+     {
+      "value": "Все регионы России",
+      "evidence": "Мы активно ищем партнеров для реализации нашей продукции во всех регионах России.",
+      "sourceUrl": "https://xn--80aapbjoboyoy.xn--p1ai/city/eko-upakovka-ekaterinburg"
+     }
+    ],
+    "phones": [
+     {
+      "value": "+73412791711",
+      "evidence": "Позвонить +7 (3412) 79-17-11 +73412791711",
+      "sourceUrl": "https://xn--80aapbjoboyoy.xn--p1ai/city/eko-upakovka-ekaterinburg"
+     },
+     {
+      "value": "+79225201514",
+      "evidence": "Позвонить +79225201514",
+      "sourceUrl": "https://xn--80aapbjoboyoy.xn--p1ai/city/eko-upakovka-ekaterinburg"
+     },
+     {
+      "value": "+79821255505",
+      "evidence": "Позвонить +79821255505",
+      "sourceUrl": "https://xn--80aapbjoboyoy.xn--p1ai/city/eko-upakovka-ekaterinburg"
+     }
+    ],
+    "emails": [
+     {
+      "value": "izhpackmarket@gmail.com",
+      "evidence": "Почта izhpackmarket@gmail.com",
+      "sourceUrl": "https://xn--80aapbjoboyoy.xn--p1ai/city/eko-upakovka-ekaterinburg"
+     },
+     {
+      "value": "ipmsnab18@gmail.com",
+      "evidence": "Почта для поставщиков ipmsnab18@gmail.com",
+      "sourceUrl": "https://xn--80aapbjoboyoy.xn--p1ai/city/eko-upakovka-ekaterinburg"
+     }
+    ],
+    "messengers": [
+     {
+      "value": "MAX",
+      "evidence": "Написать в MAX",
+      "sourceUrl": "https://xn--80aapbjoboyoy.xn--p1ai/city/eko-upakovka-ekaterinburg"
+     },
+     {
+      "value": "Telegram",
+      "evidence": "Написать в Telegram",
+      "sourceUrl": "https://xn--80aapbjoboyoy.xn--p1ai/city/eko-upakovka-ekaterinburg"
+     }
+    ],
+    "moq": null,
+    "price": null,
+    "certificates": [
+     {
+      "value": "Сертификаты",
+      "evidence": "Наша эко упаковка имеет все необходимые сертификаты и соответствия требованиям ГОСТ.",
+      "sourceUrl": "https://xn--80aapbjoboyoy.xn--p1ai/city/eko-upakovka-ekaterinburg"
+     },
+     {
+      "value": "ГОСТ",
+      "evidence": "Наша эко упаковка имеет все необходимые сертификаты и соответствия требованиям ГОСТ.",
+      "sourceUrl": "https://xn--80aapbjoboyoy.xn--p1ai/city/eko-upakovka-ekaterinburg"
+     }
+    ],
+    "deliveryTerms": {
+     "value": "Пункты получения заказов в городах РФ; доставка по РФ",
+     "evidence": "Пункты получения заказов в городах РФ",
+     "sourceUrl": "https://xn--80aapbjoboyoy.xn--p1ai/city/"
+    },
+    "inn": null,
+    "sourceUrls": [
+     "https://xn--80aapbjoboyoy.xn--p1ai/city/eko-upakovka-ekaterinburg",
+     "https://xn--80aapbjoboyoy.xn--p1ai/city/"
+    ],
+    "extractedAt": "2026-12-01T08:51:22.010Z",
+    "status": "ok"
+   },
+   "cached": false
+  },
+  {
+   "type": "supplier",
+   "profile": {
+    "domain": "groster.me",
+    "name": "Гростер",
+    "website": "https://groster.me",
+    "sourceType": "supplier_site",
+    "supplierType": {
+     "value": "distributor",
+     "evidence": "Найдено 193 товара",
+     "sourceUrl": "https://yekaterinburg.groster.me/catalog/eco-upakovka"
+    },
+    "categories": [
+     {
+      "value": "Эко упаковка",
+      "evidence": "Эко упаковка\nНайдено 193 товара",
+      "sourceUrl": "https://yekaterinburg.groster.me/catalog/eco-upakovka"
+     },
+     {
+      "value": "Бумажная упаковка для фастфуда, кафе и кондитерских",
+      "evidence": "Бумажная упаковка для Фастфуда / Кафе / Кондитерск",
+      "sourceUrl": "https://yekaterinburg.groster.me/catalog/eco-upakovka"
+     },
+     {
+      "value": "Одноразовая посуда и приборы",
+      "evidence": "Одноразовая Посуда / Приборы",
+      "sourceUrl": "https://yekaterinburg.groster.me/catalog/eco-upakovka"
+     },
+     {
+      "value": "Пакеты, мешки и сумки",
+      "evidence": "Пакеты, мешки и сумки",
+      "sourceUrl": "https://yekaterinburg.groster.me/catalog/eco-upakovka"
+     },
+     {
+      "value": "Товары для хранения и приготовления пищи",
+      "evidence": "Товары для хранения и приготовления пищи",
+      "sourceUrl": "https://yekaterinburg.groster.me/catalog/eco-upakovka"
+     },
+     {
+      "value": "Продукты питания",
+      "evidence": "Продукты питанияБакалеяСоусы",
+      "sourceUrl": "https://yekaterinburg.groster.me/catalog/eco-upakovka"
+     }
+    ],
+    "location": {
+     "value": "Волгоград, ул. И. Морозова, д. 7/36",
+     "evidence": "Волгоград, ул. И. Морозова, д. 7/36",
+     "sourceUrl": "https://yekaterinburg.groster.me/contacts"
+    },
+    "deliveryRegions": [
+     {
+      "value": "Волгоград",
+      "evidence": "Доставка курьером в Волгоград, Волжский, Краснослободск, а также, Городищенский и Среднеахтубинский районы.",
+      "sourceUrl": "https://yekaterinburg.groster.me/catalog/eco-upakovka"
+     },
+     {
+      "value": "Волжский",
+      "evidence": "Доставка курьером в Волгоград, Волжский, Краснослободск, а также, Городищенский и Среднеахтубинский районы.",
+      "sourceUrl": "https://yekaterinburg.groster.me/catalog/eco-upakovka"
+     },
+     {
+      "value": "Краснослободск",
+      "evidence": "Доставка курьером в Волгоград, Волжский, Краснослободск, а также, Городищенский и Среднеахтубинский районы.",
+      "sourceUrl": "https://yekaterinburg.groster.me/catalog/eco-upakovka"
+     },
+     {
+      "value": "Городищенский район",
+      "evidence": "Доставка курьером в Волгоград, Волжский, Краснослободск, а также, Городищенский и Среднеахтубинский районы.",
+      "sourceUrl": "https://yekaterinburg.groster.me/catalog/eco-upakovka"
+     },
+     {
+      "value": "Среднеахтубинский район",
+      "evidence": "Доставка курьером в Волгоград, Волжский, Краснослободск, а также, Городищенский и Среднеахтубинский районы.",
+      "sourceUrl": "https://yekaterinburg.groster.me/catalog/eco-upakovka"
+     },
+     {
+      "value": "Астрахань",
+      "evidence": "Доставка в ПВЗ в Астрахань, Ростовскую и Саратовскую область.",
+      "sourceUrl": "https://yekaterinburg.groster.me/catalog/eco-upakovka"
+     },
+     {
+      "value": "Ростовская область",
+      "evidence": "Доставка в ПВЗ в Астрахань, Ростовскую и Саратовскую область.",
+      "sourceUrl": "https://yekaterinburg.groster.me/catalog/eco-upakovka"
+     },
+     {
+      "value": "Саратовская область",
+      "evidence": "Доставка в ПВЗ в Астрахань, Ростовскую и Саратовскую область.",
+      "sourceUrl": "https://yekaterinburg.groster.me/catalog/eco-upakovka"
+     }
+    ],
+    "phones": [
+     {
+      "value": "+78003303635",
+      "evidence": "8 (800) 330-36-35 88003303635",
+      "sourceUrl": "https://yekaterinburg.groster.me/contacts"
+     }
+    ],
+    "emails": [
+     {
+      "value": "zakaz@groster.me",
+      "evidence": "zakaz@groster.me - Отдел продаж, любые вопросы по вашим заказам",
+      "sourceUrl": "https://yekaterinburg.groster.me/contacts"
+     },
+     {
+      "value": "zakupki@groster.me",
+      "evidence": "zakupki@groster.me - Отдел закупок, для предложений от поставщиков",
+      "sourceUrl": "https://yekaterinburg.groster.me/contacts"
+     },
+     {
+      "value": "development@groster.me",
+      "evidence": "development@groster.me - Отдел развития, для предложений по аренде площадей",
+      "sourceUrl": "https://yekaterinburg.groster.me/contacts"
+     },
+     {
+      "value": "info@groster.me",
+      "evidence": "info@groster.me - Претензии, жалобы и предложения",
+      "sourceUrl": "https://yekaterinburg.groster.me/contacts"
+     }
+    ],
+    "messengers": [
+     {
+      "value": "Viber",
+      "evidence": "Viber\nWhatsApp\nTelegram",
+      "sourceUrl": "https://yekaterinburg.groster.me/contacts"
+     },
+     {
+      "value": "WhatsApp",
+      "evidence": "Viber\nWhatsApp\nTelegram",
+      "sourceUrl": "https://yekaterinburg.groster.me/contacts"
+     },
+     {
+      "value": "Telegram",
+      "evidence": "Viber\nWhatsApp\nTelegram",
+      "sourceUrl": "https://yekaterinburg.groster.me/contacts"
+     }
+    ],
+    "moq": null,
+    "price": {
+     "value": "от 0.97 руб.",
+     "evidence": "🔥 цена: от 0.97 руб.",
+     "sourceUrl": "https://yekaterinburg.groster.me/catalog/eco-upakovka"
+    },
+    "certificates": [],
+    "deliveryTerms": {
+     "value": "Бесплатная доставка от 5000 руб.; доставка товаров с 8 до 23",
+     "evidence": "⚡️ Бесплатная доставка от 5000 руб.",
+     "sourceUrl": "https://yekaterinburg.groster.me/catalog/eco-upakovka"
+    },
+    "inn": {
+     "value": "344303673503",
+     "evidence": "Индивидуальный предприниматель Вязникова Светлана Викторовна, ИНН 344303673503",
+     "sourceUrl": "https://yekaterinburg.groster.me/contacts"
+    },
+    "sourceUrls": [
+     "https://yekaterinburg.groster.me/catalog/eco-upakovka",
+     "https://yekaterinburg.groster.me/contacts"
+    ],
+    "extractedAt": "2026-12-01T08:51:22.796Z",
+    "status": "ok"
+   },
+   "cached": false
+  },
+  {
+   "type": "supplier",
+   "profile": {
+    "domain": "u2b.ru",
+    "name": "U2B «Упаковка для бизнеса»",
+    "website": "https://u2b.ru",
+    "sourceType": "supplier_site",
+    "supplierType": {
+     "value": "distributor",
+     "evidence": "Упаковка для фаст-фуда в Екатеринбурге оптом | Заказать одноразовую упаковку fast-food",
+     "sourceUrl": "https://ekburg.u2b.ru/catalog/upakovka_dlya_fast_fuda/"
+    },
+    "categories": [
+     {
+      "value": "упаковочные материалы для пищевой отрасли",
+      "evidence": "Упаковочные материалы\nдля пищевой отрасли",
+      "sourceUrl": "https://ekburg.u2b.ru/catalog/upakovka_dlya_fast_fuda/"
+     },
+     {
+      "value": "упаковка для HoReCa и Delivery",
+      "evidence": "Упаковка для HoReCa и Delivery",
+      "sourceUrl": "https://ekburg.u2b.ru/catalog/upakovka_dlya_fast_fuda/"
+     },
+     {
+      "value": "бумажная упаковка",
+      "evidence": "Бумажная упаковка\nКруглые контейнеры\nПрямоугольные контейнеры",
+      "sourceUrl": "https://ekburg.u2b.ru/catalog/upakovka_dlya_fast_fuda/"
+     },
+     {
+      "value": "упаковка для кондитерских изделий",
+      "evidence": "Упаковка для кондитерских изделий",
+      "sourceUrl": "https://ekburg.u2b.ru/catalog/upakovka_dlya_fast_fuda/"
+     },
+     {
+      "value": "упаковка для фаст-фуда",
+      "evidence": "Упаковка для фаст-фуда\nБумажные супники",
+      "sourceUrl": "https://ekburg.u2b.ru/catalog/upakovka_dlya_fast_fuda/"
+     },
+     {
+      "value": "одноразовая посуда и аксессуары",
+      "evidence": "Одноразовая посуда и аксессуары\nПластиковая посуда",
+      "sourceUrl": "https://ekburg.u2b.ru/catalog/upakovka_dlya_fast_fuda/"
+     },
+     {
+      "value": "пленки",
+      "evidence": "Пленки\nПленка пищевая ПВХ\nПленка пищевая ПЭ",
+      "sourceUrl": "https://ekburg.u2b.ru/catalog/upakovka_dlya_fast_fuda/"
+     },
+     {
+      "value": "пакеты",
+      "evidence": "Пакеты\nБумажные пакеты\nПакеты с прямоугольным дном без ручек",
+      "sourceUrl": "https://ekburg.u2b.ru/catalog/upakovka_dlya_fast_fuda/"
+     },
+     {
+      "value": "бытовая химия",
+      "evidence": "Бытовая химия\nМыло (жидкое, туалетное)",
+      "sourceUrl": "https://ekburg.u2b.ru/catalog/upakovka_dlya_fast_fuda/"
+     }
+    ],
+    "location": null,
+    "deliveryRegions": [
+     {
+      "value": "Россия",
+      "evidence": "Офисы продаж и точки самовывоза находятся по всей России.",
+      "sourceUrl": "https://ekburg.u2b.ru/contacts/"
+     }
+    ],
+    "phones": [
+     {
+      "value": "+73432260936",
+      "evidence": "+7 (343) 226-09-36 +73432260936",
+      "sourceUrl": "https://ekburg.u2b.ru/contacts/"
+     }
+    ],
+    "emails": [
+     {
+      "value": "66@u2b.ru",
+      "evidence": "E-mail\n66@u2b.ru",
+      "sourceUrl": "https://ekburg.u2b.ru/contacts/"
+     },
+     {
+      "value": "info@u2b.ru",
+      "evidence": "info@u2b.ru",
+      "sourceUrl": "https://ekburg.u2b.ru/contacts/"
+     }
+    ],
+    "messengers": [],
+    "moq": {
+     "value": "минимальная партия: 50 шт",
+     "evidence": "Минимальная партия: 50 шт",
+     "sourceUrl": "https://ekburg.u2b.ru/catalog/upakovka_dlya_fast_fuda/"
+    },
+    "price": {
+     "value": "2.83 ₽ за штуку",
+     "evidence": "2.83 ₽\nКонверт для столовых приборов 180х60 крафт/белый POCKET E",
+     "sourceUrl": "https://ekburg.u2b.ru/catalog/upakovka_dlya_fast_fuda/"
+    },
+    "certificates": [],
+    "deliveryTerms": {
+     "value": "офисы продаж и точки самовывоза по всей России; заказ с выбором удобного адреса",
+     "evidence": "Офисы продаж и точки самовывоза находятся по всей России. Оформляйте заказ, выбирайте удобный адрес",
+     "sourceUrl": "https://ekburg.u2b.ru/contacts/"
+    },
+    "inn": null,
+    "sourceUrls": [
+     "https://ekburg.u2b.ru/catalog/upakovka_dlya_fast_fuda/",
+     "https://ekburg.u2b.ru/contacts/"
+    ],
+    "extractedAt": "2026-12-01T08:51:29.393Z",
+    "status": "ok"
+   },
+   "cached": false
+  },
+  {
+   "type": "unavailable",
+   "domain": "cataloxy.ru",
+   "url": "https://ekaterinburg.cataloxy.ru/firms/kw/%D1%83%D0%BF%D0%B0%D0%BA%D0%BE%D0%B2%D0%BA%D0%B0%20%D0%B4%D0%BB%D1%8F%20%D0%BF%D0%B8%D1%89%D0%B5%D0%B2%D1%8B%D1%85%20%D0%BF%D1%80%D0%BE%D0%B4%D1%83%D0%BA%D1%82%D0%BE%D0%B2.htm",
+   "reason": "no_data"
+  },
+  {
+   "type": "assessment",
+   "assessments": {
+    "po-karton.com": {
+     "relevance": "high",
+     "reasons": [
+      "Есть пищевая упаковка из картона и бумаги",
+      "Есть коробки для продуктов, пиццы и фаст-фуда",
+      "Производство и офис в Екатеринбурге"
+     ],
+     "risks": [
+      "Уточнить ассортимент именно крафт-упаковки",
+      "Уточнить цену и минимальный заказ",
+      "Самовывоз только с производства в Дегтярске"
+     ]
+    },
+    "kraft-upakovka.ru": {
+     "relevance": "high",
+     "reasons": [
+      "Есть бумажные крафт-пакеты",
+      "Есть пакеты для фаст-фуда и шаурмы",
+      "Доставка по всей России, есть в Екатеринбурге"
+     ],
+     "risks": [
+      "Уточнить весь ассортимент под вашу задачу",
+      "Уточнить наличие нужных размеров и форматов",
+      "Уточнить условия оплаты и отгрузки"
+     ]
+    },
+    "trial-market.ru": {
+     "relevance": "high",
+     "reasons": [
+      "Есть пищевая упаковка и бумажные контейнеры",
+      "Есть упаковка для фаст-фуда",
+      "Есть доставка по Екатеринбургу"
+     ],
+     "risks": [
+      "Уточнить, есть ли именно крафт-упаковка",
+      "Уточнить ассортимент и материалы",
+      "Уточнить сроки и условия заказа"
+     ]
+    },
+    "osqgroup.ru": {
+     "relevance": "high",
+     "reasons": [
+      "Есть крафтовая упаковка",
+      "Есть крафт-контейнеры и упаковка для фастфуда",
+      "Есть доставка по России"
+     ],
+     "risks": [
+      "Офис в Москве, не в Екатеринбурге",
+      "Уточнить сроки и стоимость доставки",
+      "Уточнить минимальный заказ"
+     ]
+    },
+    "xn--80aapbjoboyoy.xn--p1ai": {
+     "relevance": "medium",
+     "reasons": [
+      "Есть эко-упаковка и пищевая упаковка",
+      "Есть доставка в Екатеринбург",
+      "Есть сертификаты и ГОСТ"
+     ],
+     "risks": [
+      "Не указана именно крафт-упаковка",
+      "Уточнить ассортимент по нужным позициям",
+      "Уточнить цену и минимальный заказ"
+     ]
+    },
+    "groster.me": {
+     "relevance": "high",
+     "reasons": [
+      "Есть эко упаковка",
+      "Есть бумажная упаковка для фастфуда, кафе и кондитерских",
+      "Есть доставка и бесплатная от 5000 ₽"
+     ],
+     "risks": [
+      "Зона доставки не включает Екатеринбург",
+      "Уточнить возможность доставки в ваш регион",
+      "Уточнить ассортимент именно крафт-упаковки"
+     ]
+    },
+    "u2b.ru": {
+     "relevance": "high",
+     "reasons": [
+      "Есть бумажная упаковка",
+      "Есть упаковка для HoReCa и Delivery",
+      "Есть доставка по России и самовывоз"
+     ],
+     "risks": [
+      "Уточнить, есть ли именно крафт-упаковка",
+      "Уточнить наличие в Екатеринбурге",
+      "Уточнить цену за вашу партию"
+     ]
+    }
+   }
+  },
+  {
+   "type": "usage",
+   "usage": {
+    "llm": {
+     "fast": {
+      "inputTokens": 2169,
+      "outputTokens": 824
+     },
+     "extract": {
+      "inputTokens": 60033,
+      "outputTokens": 9064
+     }
+    },
+    "searchCalls": 5,
+    "extractCalls": 2,
+    "costRub": null
+   }
+  }
+ ]
+}

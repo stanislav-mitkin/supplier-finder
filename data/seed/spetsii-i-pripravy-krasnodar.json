@@ -1,0 +1,1037 @@
+{
+ "version": 1,
+ "query": {
+  "category": "специи и приправы",
+  "region": "Краснодар"
+ },
+ "normalizedKey": "специи и приправы|краснодар",
+ "completedAt": "2026-12-01T08:53:15.873Z",
+ "events": [
+  {
+   "type": "phrasings",
+   "phrasings": [
+    "Краснодар специи и приправы оптом",
+    "Краснодар поставщик специй, приправ и пряностей для общепита",
+    "Краснодар производитель специй, пряностей и приправ",
+    "Краснодар оптовые поставщики специй и пряных смесей",
+    "Краснодар специи, пряности, приправы для ресторанов и кафе"
+   ],
+   "usedFallback": false
+  },
+  {
+   "type": "unavailable",
+   "domain": "cataloxy.ru",
+   "url": "https://krasnodar.cataloxy.ru/firms/pryanosti-pripravy-pischevye-dobavki-1088.htm",
+   "reason": "no_data"
+  },
+  {
+   "type": "unavailable",
+   "domain": "optlist.ru",
+   "url": "https://optlist.ru/company/sekretnyi-ingredient",
+   "reason": "empty"
+  },
+  {
+   "type": "supplier",
+   "profile": {
+    "domain": "standart-specis.ru",
+    "name": "ООО «Стандарт»",
+    "website": "https://standart-specis.ru",
+    "sourceType": "supplier_site",
+    "supplierType": {
+     "value": "manufacturer",
+     "evidence": "Производитель пряностей, специй, приправ",
+     "sourceUrl": "https://standart-specis.ru/"
+    },
+    "categories": [
+     {
+      "value": "пряности",
+      "evidence": "Производитель пряностей, специй, приправ",
+      "sourceUrl": "https://standart-specis.ru/"
+     },
+     {
+      "value": "специи",
+      "evidence": "Производитель пряностей, специй, приправ",
+      "sourceUrl": "https://standart-specis.ru/"
+     },
+     {
+      "value": "приправы",
+      "evidence": "Производитель пряностей, специй, приправ",
+      "sourceUrl": "https://standart-specis.ru/"
+     },
+     {
+      "value": "продукты бакалейной группы",
+      "evidence": "производителя пряностей, специй, приправ и других продуктов бакалейной группы.",
+      "sourceUrl": "https://standart-specis.ru/"
+     }
+    ],
+    "location": {
+     "value": "Краснодар, ул. Петра Метальникова, 42, офис 130",
+     "evidence": "г. Краснодар,\nул. Петра Метальникова, 42,\nофис 130",
+     "sourceUrl": "https://standart-specis.ru/"
+    },
+    "deliveryRegions": [],
+    "phones": [
+     {
+      "value": "+78006005313",
+      "evidence": "8 (800) 600-53-13",
+      "sourceUrl": "https://standart-specis.ru/"
+     }
+    ],
+    "emails": [
+     {
+      "value": "standart.1@mail.ru",
+      "evidence": "E-mail:\nstandart.1@mail.ru",
+      "sourceUrl": "https://standart-specis.ru/"
+     }
+    ],
+    "messengers": [],
+    "moq": null,
+    "price": null,
+    "certificates": [],
+    "deliveryTerms": null,
+    "inn": null,
+    "sourceUrls": [
+     "https://standart-specis.ru/",
+     "https://standart-specis.ru/aboutcompany"
+    ],
+    "extractedAt": "2026-12-01T08:52:55.774Z",
+    "status": "ok"
+   },
+   "cached": false
+  },
+  {
+   "type": "supplier",
+   "profile": {
+    "domain": "ugagro.com",
+    "name": "ООО «ЮгАгро»",
+    "website": "https://ugagro.com",
+    "sourceType": "supplier_site",
+    "supplierType": {
+     "value": "distributor",
+     "evidence": "Прямые поставки со всего мира. Доставка в любую точку РФ",
+     "sourceUrl": "https://ugagro.com/"
+    },
+    "categories": [
+     {
+      "value": "специи и ингредиенты",
+      "evidence": "Специи и ингредиенты оптом для вашего производства",
+      "sourceUrl": "https://ugagro.com/"
+     },
+     {
+      "value": "пищевая химия",
+      "evidence": "Специи и ингредиентыПищевая химия",
+      "sourceUrl": "https://ugagro.com/"
+     },
+     {
+      "value": "пряности и специи",
+      "evidence": "Пряности и специи",
+      "sourceUrl": "https://ugagro.com/"
+     },
+     {
+      "value": "кондитерское сырье",
+      "evidence": "Кондитерское сырье",
+      "sourceUrl": "https://ugagro.com/"
+     },
+     {
+      "value": "сушеные овощи",
+      "evidence": "Сушеные овощи",
+      "sourceUrl": "https://ugagro.com/"
+     },
+     {
+      "value": "смеси специй",
+      "evidence": "Смеси специй",
+      "sourceUrl": "https://ugagro.com/"
+     },
+     {
+      "value": "ингредиенты для пивоварения",
+      "evidence": "Сухие специи и ингредиенты для пивоварения в Краснодаре и по России",
+      "sourceUrl": "https://ugagro.com/"
+     },
+     {
+      "value": "солод",
+      "evidence": "Пивоварение\nСолод",
+      "sourceUrl": "https://ugagro.com/"
+     },
+     {
+      "value": "хмель",
+      "evidence": "Хмель",
+      "sourceUrl": "https://ugagro.com/"
+     },
+     {
+      "value": "дрожжи",
+      "evidence": "Дрожжи",
+      "sourceUrl": "https://ugagro.com/"
+     }
+    ],
+    "location": {
+     "value": "Краснодар",
+     "evidence": "Офис\nКраснодар,\nул. Сормовская 7, литер \"Г\"",
+     "sourceUrl": "https://ugagro.com/kontakty/"
+    },
+    "deliveryRegions": [
+     {
+      "value": "Россия",
+      "evidence": "Доставка в любую точку РФ",
+      "sourceUrl": "https://ugagro.com/"
+     }
+    ],
+    "phones": [
+     {
+      "value": "+78612139139",
+      "evidence": "+7 (861) 2 139 139",
+      "sourceUrl": "https://ugagro.com/kontakty/"
+     },
+     {
+      "value": "+79385352244",
+      "evidence": "+7 (938) 535 22 44",
+      "sourceUrl": "https://ugagro.com/kontakty/"
+     }
+    ],
+    "emails": [
+     {
+      "value": "info@ugagro.com",
+      "evidence": "info@ugagro.com",
+      "sourceUrl": "https://ugagro.com/kontakty/"
+     }
+    ],
+    "messengers": [],
+    "moq": {
+     "value": "от 1 мешка",
+     "evidence": "Минимальная партия -\nот 1 мешка",
+     "sourceUrl": "https://ugagro.com/"
+    },
+    "price": null,
+    "certificates": [],
+    "deliveryTerms": {
+     "value": "доставка в любую точку РФ",
+     "evidence": "Доставка в любую точку РФ",
+     "sourceUrl": "https://ugagro.com/"
+    },
+    "inn": null,
+    "sourceUrls": [
+     "https://ugagro.com/",
+     "https://ugagro.com/kontakty/"
+    ],
+    "extractedAt": "2026-12-01T08:52:57.603Z",
+    "status": "ok"
+   },
+   "cached": false
+  },
+  {
+   "type": "supplier",
+   "profile": {
+    "domain": "dolina-pryanostej.ru",
+    "name": "ООО «Бибар»",
+    "website": "https://dolina-pryanostej.ru",
+    "sourceType": "supplier_site",
+    "supplierType": {
+     "value": "manufacturer",
+     "evidence": "Вы получаете самые свежие специи от производителя с бесплатной доставкой и гарантией качества.",
+     "sourceUrl": "https://dolina-pryanostej.ru/"
+    },
+    "categories": [
+     {
+      "value": "пряности, специи и приправы",
+      "evidence": "Купить пряности, специи и приправы оптом в Краснодаре и Краснодарском крае!",
+      "sourceUrl": "https://dolina-pryanostej.ru/"
+     },
+     {
+      "value": "перец",
+      "evidence": "перец",
+      "sourceUrl": "https://dolina-pryanostej.ru/"
+     },
+     {
+      "value": "паприка",
+      "evidence": "паприка",
+      "sourceUrl": "https://dolina-pryanostej.ru/"
+     },
+     {
+      "value": "корица",
+      "evidence": "корица",
+      "sourceUrl": "https://dolina-pryanostej.ru/"
+     },
+     {
+      "value": "куркума",
+      "evidence": "куркума",
+      "sourceUrl": "https://dolina-pryanostej.ru/"
+     },
+     {
+      "value": "гвоздика",
+      "evidence": "гвоздика",
+      "sourceUrl": "https://dolina-pryanostej.ru/"
+     },
+     {
+      "value": "ванилин",
+      "evidence": "ванилин",
+      "sourceUrl": "https://dolina-pryanostej.ru/"
+     },
+     {
+      "value": "смеси перцев",
+      "evidence": "смеси перцев",
+      "sourceUrl": "https://dolina-pryanostej.ru/"
+     },
+     {
+      "value": "порошок чеснока",
+      "evidence": "порошок чеснока",
+      "sourceUrl": "https://dolina-pryanostej.ru/"
+     },
+     {
+      "value": "универсальные специи",
+      "evidence": "универсальные специи",
+      "sourceUrl": "https://dolina-pryanostej.ru/"
+     },
+     {
+      "value": "имбирь",
+      "evidence": "имбирь",
+      "sourceUrl": "https://dolina-pryanostej.ru/"
+     },
+     {
+      "value": "специи для шашлыка",
+      "evidence": "специи для шашлыка",
+      "sourceUrl": "https://dolina-pryanostej.ru/"
+     },
+     {
+      "value": "специи для курицы",
+      "evidence": "cпеции для курицы",
+      "sourceUrl": "https://dolina-pryanostej.ru/"
+     },
+     {
+      "value": "специи для рыбы",
+      "evidence": "специи для рыбы",
+      "sourceUrl": "https://dolina-pryanostej.ru/"
+     }
+    ],
+    "location": {
+     "value": "Краснодар, Краснодарский край",
+     "evidence": "Краснодар, Краснодарский край 350012",
+     "sourceUrl": "https://dolina-pryanostej.ru/"
+    },
+    "deliveryRegions": [
+     {
+      "value": "Краснодар",
+      "evidence": "Доставка только по Краснодару и Краснодарскому Краю",
+      "sourceUrl": "https://dolina-pryanostej.ru/"
+     },
+     {
+      "value": "Краснодарский край",
+      "evidence": "Доставка только по Краснодару и Краснодарскому Краю",
+      "sourceUrl": "https://dolina-pryanostej.ru/"
+     }
+    ],
+    "phones": [
+     {
+      "value": "+78612186486",
+      "evidence": "8(861)2186486",
+      "sourceUrl": "https://dolina-pryanostej.ru/"
+     },
+     {
+      "value": "+79002521919",
+      "evidence": "+7(900)2521919",
+      "sourceUrl": "https://dolina-pryanostej.ru/"
+     }
+    ],
+    "emails": [
+     {
+      "value": "bibarspec@gmail.com",
+      "evidence": "BibarSpec@gmail.com",
+      "sourceUrl": "https://dolina-pryanostej.ru/"
+     }
+    ],
+    "messengers": [],
+    "moq": {
+     "value": "от 10 000 ₽",
+     "evidence": "Дисконтная система: при заказе от 10.000₽ скидка 3%.",
+     "sourceUrl": "https://dolina-pryanostej.ru/"
+    },
+    "price": null,
+    "certificates": [],
+    "deliveryTerms": {
+     "value": "бесплатная доставка по Краснодару и Краснодарскому краю",
+     "evidence": "Бесплатно и быстро доставим продукцию к Вашему магазину по городу Краснодар и Краснодарскому краю!",
+     "sourceUrl": "https://dolina-pryanostej.ru/"
+    },
+    "inn": {
+     "value": "2311320367",
+     "evidence": "ИНН: 2311320367",
+     "sourceUrl": "https://dolina-pryanostej.ru/"
+    },
+    "sourceUrls": [
+     "https://dolina-pryanostej.ru/"
+    ],
+    "extractedAt": "2026-12-01T08:52:59.338Z",
+    "status": "ok"
+   },
+   "cached": false
+  },
+  {
+   "type": "supplier",
+   "profile": {
+    "domain": "mukomoloff.ru",
+    "name": "Мукомолофф",
+    "website": "https://mukomoloff.ru",
+    "sourceType": "supplier_site",
+    "supplierType": {
+     "value": "distributor",
+     "evidence": "Мы работаем напрямую с товаропроизводителями, а это значит, что вы всегда можете рассчитывать на низкую цену и высокое качество.",
+     "sourceUrl": "https://krd.mukomoloff.ru/catalog/spetsii-optom/"
+    },
+    "categories": [
+     {
+      "value": "специи и пряности",
+      "evidence": "Специи и пряности\nПерец\nЧерный перец\nЧили перец",
+      "sourceUrl": "https://krd.mukomoloff.ru/catalog/spetsii-optom/"
+     },
+     {
+      "value": "мука",
+      "evidence": "Мука пшеничная\nМука высший сорт\nМука пшеничная 1 сорт",
+      "sourceUrl": "https://krd.mukomoloff.ru/catalog/spetsii-optom/"
+     },
+     {
+      "value": "отруби",
+      "evidence": "Отруби\nОтруби овсяные\nОтруби пшеничные\nОтруби ржаные",
+      "sourceUrl": "https://krd.mukomoloff.ru/catalog/spetsii-optom/"
+     },
+     {
+      "value": "орехи и семена",
+      "evidence": "Орехи и семена\nПодсолнечник\nАрахис\nГрецкий орех",
+      "sourceUrl": "https://krd.mukomoloff.ru/catalog/spetsii-optom/"
+     },
+     {
+      "value": "сушеные овощи, фрукты, травы, грибы",
+      "evidence": "Сушеные овощи, фрукты, травы, грибы\nСухофрукты\nЦедра",
+      "sourceUrl": "https://krd.mukomoloff.ru/catalog/spetsii-optom/"
+     },
+     {
+      "value": "сахар",
+      "evidence": "Сахар\nСахар ТС2 стандарт\nСахар ТС3 2-ой сорт",
+      "sourceUrl": "https://krd.mukomoloff.ru/catalog/spetsii-optom/"
+     },
+     {
+      "value": "солод",
+      "evidence": "Солод\nСолод ржаной неферментированный\nСолод ржаной ферментированный",
+      "sourceUrl": "https://krd.mukomoloff.ru/catalog/spetsii-optom/"
+     },
+     {
+      "value": "крахмал",
+      "evidence": "Крахмал\nКартофельный крахмал\nКукурузный крахмал\nПшеничный крахмал",
+      "sourceUrl": "https://krd.mukomoloff.ru/catalog/spetsii-optom/"
+     },
+     {
+      "value": "глютен",
+      "evidence": "Глютен\nГлютен кукурузный\nГлютен пшеничный",
+      "sourceUrl": "https://krd.mukomoloff.ru/catalog/spetsii-optom/"
+     },
+     {
+      "value": "патока",
+      "evidence": "Патока\nПатока карамельная\nПатока крахмальная\nПатока свекловичная",
+      "sourceUrl": "https://krd.mukomoloff.ru/catalog/spetsii-optom/"
+     },
+     {
+      "value": "масло пищевое",
+      "evidence": "Масло пищевое\nМасло подсолнечное (растительное)",
+      "sourceUrl": "https://krd.mukomoloff.ru/catalog/spetsii-optom/"
+     },
+     {
+      "value": "макароны",
+      "evidence": "Макароны\nЗерно\nПшеница\nРожь",
+      "sourceUrl": "https://krd.mukomoloff.ru/catalog/spetsii-optom/"
+     },
+     {
+      "value": "зерно",
+      "evidence": "Зерно\nПшеница\nРожь\nМолочно-яичные продукты",
+      "sourceUrl": "https://krd.mukomoloff.ru/catalog/spetsii-optom/"
+     },
+     {
+      "value": "молочно-яичные продукты",
+      "evidence": "Молочно-яичные продукты\nМолочная продукция\nСухое молоко",
+      "sourceUrl": "https://krd.mukomoloff.ru/catalog/spetsii-optom/"
+     },
+     {
+      "value": "пищевые добавки",
+      "evidence": "Пищевые добавки\nСоль пищевая\nСоль пищевая экстра",
+      "sourceUrl": "https://krd.mukomoloff.ru/catalog/spetsii-optom/"
+     },
+     {
+      "value": "какао продукция",
+      "evidence": "Какао продукция\nШоколад\nШоколад темный",
+      "sourceUrl": "https://krd.mukomoloff.ru/catalog/spetsii-optom/"
+     }
+    ],
+    "location": {
+     "value": "Краснодар, улица Почтовое отделение № 27, 1Б",
+     "evidence": "Центральный офис\nКраснодар, улица Почтовое отделение № 27, 1Б",
+     "sourceUrl": "https://krd.mukomoloff.ru/contact/"
+    },
+    "deliveryRegions": [
+     {
+      "value": "Краснодар",
+      "evidence": "Доставка осуществляется в Краснодаре и в других городах страны.",
+      "sourceUrl": "https://krd.mukomoloff.ru/catalog/spetsii-optom/"
+     },
+     {
+      "value": "другие города страны",
+      "evidence": "Доставка осуществляется в Краснодаре и в других городах страны.",
+      "sourceUrl": "https://krd.mukomoloff.ru/catalog/spetsii-optom/"
+     }
+    ],
+    "phones": [
+     {
+      "value": "+78612040270",
+      "evidence": "Телефон\n+7 (861) 204-02-70 +78612040270",
+      "sourceUrl": "https://krd.mukomoloff.ru/contact/"
+     },
+     {
+      "value": "+79265332177",
+      "evidence": "Уточнить сроки отправки заказов, а также прочие вопросы можно по телефону +7 (926) 533-21-77",
+      "sourceUrl": "https://krd.mukomoloff.ru/catalog/spetsii-optom/"
+     }
+    ],
+    "emails": [
+     {
+      "value": "krd@mukomoloff.ru",
+      "evidence": "E-mail\nkrd@mukomoloff.ru",
+      "sourceUrl": "https://krd.mukomoloff.ru/contact/"
+     }
+    ],
+    "messengers": [],
+    "moq": null,
+    "price": {
+     "value": "от 159 руб. /кг",
+     "evidence": "Корица молотая (Вьетнам), оптом 30кг\nВ наличии\nот 159* руб. /кг",
+     "sourceUrl": "https://krd.mukomoloff.ru/catalog/spetsii-optom/"
+    },
+    "certificates": [
+     {
+      "value": "сертификаты соответствия",
+      "evidence": "Предоставляем полный набор документов - сертификаты соответствия, накладные.",
+      "sourceUrl": "https://krd.mukomoloff.ru/catalog/spetsii-optom/"
+     }
+    ],
+    "deliveryTerms": {
+     "value": "доставка в Краснодаре и других городах страны",
+     "evidence": "Доставка осуществляется в Краснодаре и в других городах страны.",
+     "sourceUrl": "https://krd.mukomoloff.ru/catalog/spetsii-optom/"
+    },
+    "inn": null,
+    "sourceUrls": [
+     "https://krd.mukomoloff.ru/catalog/spetsii-optom/",
+     "https://krd.mukomoloff.ru/contact/"
+    ],
+    "extractedAt": "2026-12-01T08:53:03.123Z",
+    "status": "ok"
+   },
+   "cached": false
+  },
+  {
+   "type": "supplier",
+   "profile": {
+    "domain": "sun-isle.ru",
+    "name": "ООО \"Стандарт\"",
+    "website": "https://sun-isle.ru",
+    "sourceType": "supplier_site",
+    "supplierType": {
+     "value": "manufacturer",
+     "evidence": "ООО \"Стандарт\" является ведущим прозводителем и поставщиком незаменимых спутников нашей кухни - специй, приправ и пряностей.",
+     "sourceUrl": "https://sun-isle.ru/"
+    },
+    "categories": [
+     {
+      "value": "Специи, приправы и пряности",
+      "evidence": "ООО \"Стандарт\" является ведущим прозводителем и поставщиком незаменимых спутников нашей кухни - специй, приправ и пряностей.",
+      "sourceUrl": "https://sun-isle.ru/"
+     },
+     {
+      "value": "Сублимированные продукты",
+      "evidence": "ООО \"Стандарт\" предлагает вам широкий ассортимент сублимированных продуктов, сухих пищевых концентратов, продуктов быстрого приготовления.",
+      "sourceUrl": "https://sun-isle.ru/"
+     },
+     {
+      "value": "Сухие пищевые концентраты",
+      "evidence": "ООО \"Стандарт\" предлагает вам широкий ассортимент сублимированных продуктов, сухих пищевых концентратов, продуктов быстрого приготовления.",
+      "sourceUrl": "https://sun-isle.ru/"
+     },
+     {
+      "value": "Продукты быстрого приготовления",
+      "evidence": "ООО \"Стандарт\" предлагает вам широкий ассортимент сублимированных продуктов, сухих пищевых концентратов, продуктов быстрого приготовления.",
+      "sourceUrl": "https://sun-isle.ru/"
+     },
+     {
+      "value": "Перец",
+      "evidence": "Перец\nПриправы\nКисели\nЖеле\nСпеции, пряности",
+      "sourceUrl": "https://sun-isle.ru/"
+     },
+     {
+      "value": "Кисели",
+      "evidence": "Приправы\nКисели\nЖеле\nСпеции, пряности\nСоль",
+      "sourceUrl": "https://sun-isle.ru/"
+     },
+     {
+      "value": "Желе",
+      "evidence": "Приправы\nКисели\nЖеле\nСпеции, пряности\nСоль",
+      "sourceUrl": "https://sun-isle.ru/"
+     },
+     {
+      "value": "Соль",
+      "evidence": "Специи, пряности\nСоль\nКондитерские добавки\nКонсерванты",
+      "sourceUrl": "https://sun-isle.ru/"
+     },
+     {
+      "value": "Кондитерские добавки",
+      "evidence": "Соль\nКондитерские добавки\nКонсерванты\nКофе, чай",
+      "sourceUrl": "https://sun-isle.ru/"
+     },
+     {
+      "value": "Консерванты",
+      "evidence": "Кондитерские добавки\nКонсерванты\nКофе, чай\nКаши",
+      "sourceUrl": "https://sun-isle.ru/"
+     },
+     {
+      "value": "Кофе, чай",
+      "evidence": "Консерванты\nКофе, чай\nКаши\nДой-паки оZip-lock",
+      "sourceUrl": "https://sun-isle.ru/"
+     },
+     {
+      "value": "Каши",
+      "evidence": "Кофе, чай\nКаши\nДой-паки оZip-lock",
+      "sourceUrl": "https://sun-isle.ru/"
+     }
+    ],
+    "location": {
+     "value": "г. Краснодар",
+     "evidence": "ООО \"Стандарт\" г. Краснодар",
+     "sourceUrl": "https://sun-isle.ru/gOlSmxV/kontaktyi"
+    },
+    "deliveryRegions": [
+     {
+      "value": "Москва",
+      "evidence": "Москва, Ставрополь, Кабардино-Балкария, Краснодарский и Ставропольский края, Ростовская область - вот далеко не полный перечень регионов России",
+      "sourceUrl": "https://sun-isle.ru/"
+     },
+     {
+      "value": "Ставрополь",
+      "evidence": "Москва, Ставрополь, Кабардино-Балкария, Краснодарский и Ставропольский края, Ростовская область - вот далеко не полный перечень регионов России",
+      "sourceUrl": "https://sun-isle.ru/"
+     },
+     {
+      "value": "Кабардино-Балкария",
+      "evidence": "Москва, Ставрополь, Кабардино-Балкария, Краснодарский и Ставропольский края, Ростовская область - вот далеко не полный перечень регионов России",
+      "sourceUrl": "https://sun-isle.ru/"
+     },
+     {
+      "value": "Краснодарский край",
+      "evidence": "Москва, Ставрополь, Кабардино-Балкария, Краснодарский и Ставропольский края, Ростовская область - вот далеко не полный перечень регионов России",
+      "sourceUrl": "https://sun-isle.ru/"
+     },
+     {
+      "value": "Ставропольский край",
+      "evidence": "Москва, Ставрополь, Кабардино-Балкария, Краснодарский и Ставропольский края, Ростовская область - вот далеко не полный перечень регионов России",
+      "sourceUrl": "https://sun-isle.ru/"
+     },
+     {
+      "value": "Ростовская область",
+      "evidence": "Москва, Ставрополь, Кабардино-Балкария, Краснодарский и Ставропольский края, Ростовская область - вот далеко не полный перечень регионов России",
+      "sourceUrl": "https://sun-isle.ru/"
+     },
+     {
+      "value": "Абхазия",
+      "evidence": "Такие искушенные в специях и пряностях потребители, как Абхазия и Грузия отдают должное предпочтение продукции ООО \"Стандарт\"",
+      "sourceUrl": "https://sun-isle.ru/"
+     },
+     {
+      "value": "Грузия",
+      "evidence": "Такие искушенные в специях и пряностях потребители, как Абхазия и Грузия отдают должное предпочтение продукции ООО \"Стандарт\"",
+      "sourceUrl": "https://sun-isle.ru/"
+     }
+    ],
+    "phones": [
+     {
+      "value": "+79184448871",
+      "evidence": "тел.: +7 918 444-88-71,",
+      "sourceUrl": "https://sun-isle.ru/gOlSmxV/kontaktyi"
+     },
+     {
+      "value": "+78612289153",
+      "evidence": "тел./факс: (861) 228-91-53",
+      "sourceUrl": "https://sun-isle.ru/gOlSmxV/kontaktyi"
+     }
+    ],
+    "emails": [
+     {
+      "value": "standart.1@mail.ru",
+      "evidence": "e-mail: standart.1@mail.ru",
+      "sourceUrl": "https://sun-isle.ru/gOlSmxV/kontaktyi"
+     }
+    ],
+    "messengers": [],
+    "moq": null,
+    "price": null,
+    "certificates": [
+     {
+      "value": "Сертификаты",
+      "evidence": "Вся продукция, бренда \"Солнечный остров\" имеет требуемые сертификаты.",
+      "sourceUrl": "https://sun-isle.ru/"
+     }
+    ],
+    "deliveryTerms": {
+     "value": "Срочные поставки собственным автопарком",
+     "evidence": "Наличие собственного автопарка позволяет организовать срочные поставки нашей продукции потребителям.",
+     "sourceUrl": "https://sun-isle.ru/"
+    },
+    "inn": null,
+    "sourceUrls": [
+     "https://sun-isle.ru/",
+     "https://sun-isle.ru/gOlSmxV/kontaktyi"
+    ],
+    "extractedAt": "2026-12-01T08:53:03.623Z",
+    "status": "ok"
+   },
+   "cached": false
+  },
+  {
+   "type": "supplier",
+   "profile": {
+    "domain": "russhoreca23.ru",
+    "name": "РуссХорека",
+    "website": "https://russhoreca23.ru",
+    "sourceType": "supplier_site",
+    "supplierType": {
+     "value": "distributor",
+     "evidence": "Продукты по оптовым ценам",
+     "sourceUrl": "https://russhoreca23.ru/specii-pripravy"
+    },
+    "categories": [
+     {
+      "value": "бакалея",
+      "evidence": "Бакалея",
+      "sourceUrl": "https://russhoreca23.ru/specii-pripravy"
+     },
+     {
+      "value": "баранина",
+      "evidence": "Баранина",
+      "sourceUrl": "https://russhoreca23.ru/specii-pripravy"
+     },
+     {
+      "value": "быстрого приготовления",
+      "evidence": "Быстрого приготовления",
+      "sourceUrl": "https://russhoreca23.ru/specii-pripravy"
+     },
+     {
+      "value": "говядина",
+      "evidence": "Говядина",
+      "sourceUrl": "https://russhoreca23.ru/specii-pripravy"
+     },
+     {
+      "value": "готовая продукция",
+      "evidence": "Готовая продукция",
+      "sourceUrl": "https://russhoreca23.ru/specii-pripravy"
+     },
+     {
+      "value": "грибы",
+      "evidence": "Грибы",
+      "sourceUrl": "https://russhoreca23.ru/specii-pripravy"
+     },
+     {
+      "value": "икра",
+      "evidence": "Икра",
+      "sourceUrl": "https://russhoreca23.ru/specii-pripravy"
+     },
+     {
+      "value": "индейка",
+      "evidence": "Индейка",
+      "sourceUrl": "https://russhoreca23.ru/specii-pripravy"
+     },
+     {
+      "value": "кондитерские изделия",
+      "evidence": "Кондитерские изделия",
+      "sourceUrl": "https://russhoreca23.ru/specii-pripravy"
+     },
+     {
+      "value": "консервация",
+      "evidence": "Консервация",
+      "sourceUrl": "https://russhoreca23.ru/specii-pripravy"
+     },
+     {
+      "value": "копчености, колбасы",
+      "evidence": "Копчености, Колбасы",
+      "sourceUrl": "https://russhoreca23.ru/specii-pripravy"
+     },
+     {
+      "value": "масло растительное",
+      "evidence": "Масло растительное",
+      "sourceUrl": "https://russhoreca23.ru/specii-pripravy"
+     },
+     {
+      "value": "молочная продукция",
+      "evidence": "Молочная продукция",
+      "sourceUrl": "https://russhoreca23.ru/specii-pripravy"
+     },
+     {
+      "value": "морепродукты",
+      "evidence": "Морепродукты",
+      "sourceUrl": "https://russhoreca23.ru/specii-pripravy"
+     },
+     {
+      "value": "мороженое",
+      "evidence": "Мороженое",
+      "sourceUrl": "https://russhoreca23.ru/specii-pripravy"
+     },
+     {
+      "value": "напитки",
+      "evidence": "Напитки",
+      "sourceUrl": "https://russhoreca23.ru/specii-pripravy"
+     },
+     {
+      "value": "овощи",
+      "evidence": "Овощи",
+      "sourceUrl": "https://russhoreca23.ru/specii-pripravy"
+     },
+     {
+      "value": "паштеты",
+      "evidence": "Паштеты",
+      "sourceUrl": "https://russhoreca23.ru/specii-pripravy"
+     },
+     {
+      "value": "полуфабрикаты",
+      "evidence": "Полуфабрикаты",
+      "sourceUrl": "https://russhoreca23.ru/specii-pripravy"
+     },
+     {
+      "value": "рыба",
+      "evidence": "Рыба",
+      "sourceUrl": "https://russhoreca23.ru/specii-pripravy"
+     },
+     {
+      "value": "сиропы, морсы, топпинги",
+      "evidence": "Сиропы, Морсы, Топпинги",
+      "sourceUrl": "https://russhoreca23.ru/specii-pripravy"
+     },
+     {
+      "value": "снеки",
+      "evidence": "Снеки",
+      "sourceUrl": "https://russhoreca23.ru/specii-pripravy"
+     },
+     {
+      "value": "соусы, паста, кетчуп, уксус, майонез",
+      "evidence": "Соусы, Паста, Кетчуп, Уксус, Майонез",
+      "sourceUrl": "https://russhoreca23.ru/specii-pripravy"
+     },
+     {
+      "value": "специи, приправы",
+      "evidence": "Специи, Приправы",
+      "sourceUrl": "https://russhoreca23.ru/specii-pripravy"
+     },
+     {
+      "value": "субпродукты",
+      "evidence": "Субпродукты говяжьи",
+      "sourceUrl": "https://russhoreca23.ru/specii-pripravy"
+     },
+     {
+      "value": "сыры",
+      "evidence": "Сыры",
+      "sourceUrl": "https://russhoreca23.ru/specii-pripravy"
+     },
+     {
+      "value": "упаковка и хозяйственные товары",
+      "evidence": "Упаковка и хозяйственные товары",
+      "sourceUrl": "https://russhoreca23.ru/specii-pripravy"
+     },
+     {
+      "value": "утка, перепелка",
+      "evidence": "Утка, Перепелка",
+      "sourceUrl": "https://russhoreca23.ru/specii-pripravy"
+     },
+     {
+      "value": "фрукты, ягоды",
+      "evidence": "Фрукты, Ягоды",
+      "sourceUrl": "https://russhoreca23.ru/specii-pripravy"
+     },
+     {
+      "value": "хлебобулочные изделия",
+      "evidence": "Хлебобулочные изделия",
+      "sourceUrl": "https://russhoreca23.ru/specii-pripravy"
+     },
+     {
+      "value": "японская кухня",
+      "evidence": "Японская кухня",
+      "sourceUrl": "https://russhoreca23.ru/specii-pripravy"
+     }
+    ],
+    "location": {
+     "value": "Краснодар, ул. Уральская 220/1",
+     "evidence": "Адрес: Краснодар, ул. Уральская 220/1",
+     "sourceUrl": "https://russhoreca23.ru/specii-pripravy"
+    },
+    "deliveryRegions": [],
+    "phones": [
+     {
+      "value": "+79183879662",
+      "evidence": "Тел: 8(918)387-96-62",
+      "sourceUrl": "https://russhoreca23.ru/specii-pripravy"
+     },
+     {
+      "value": "+79042135322",
+      "evidence": "Тел: 8(904)213-53-22 +79042135322 Заместитель Руководителя - Кривопускова Ирина Владимировна",
+      "sourceUrl": "https://russhoreca23.ru/kontakty"
+     },
+     {
+      "value": "+79191881846",
+      "evidence": "8(919)188-18-46 +79191881846 Руководитель - Яцков Денис Викторович",
+      "sourceUrl": "https://russhoreca23.ru/kontakty"
+     },
+     {
+      "value": "+79610780330",
+      "evidence": "Тел: 8(961)078-03-30 +79610780330 Руководитель Филиала -",
+      "sourceUrl": "https://russhoreca23.ru/kontakty"
+     }
+    ],
+    "emails": [
+     {
+      "value": "89183879662@russhoreca.ru",
+      "evidence": "Почта: 89183879662@russhoreca.ru",
+      "sourceUrl": "https://russhoreca23.ru/specii-pripravy"
+     },
+     {
+      "value": "89610780330@russhoreca.ru",
+      "evidence": "Email: 89610780330@russhoreca.ru",
+      "sourceUrl": "https://russhoreca23.ru/kontakty"
+     },
+     {
+      "value": "restservis@list.ru",
+      "evidence": "Email: restservis@list.ru",
+      "sourceUrl": "https://russhoreca23.ru/kontakty"
+     }
+    ],
+    "messengers": [],
+    "moq": null,
+    "price": null,
+    "certificates": [],
+    "deliveryTerms": {
+     "value": "самовывоз",
+     "evidence": "ВАРИАНТЫ ДОСТАВКИ\nСамовывоз",
+     "sourceUrl": "https://russhoreca23.ru/specii-pripravy"
+    },
+    "inn": null,
+    "sourceUrls": [
+     "https://russhoreca23.ru/specii-pripravy",
+     "https://russhoreca23.ru/kontakty"
+    ],
+    "extractedAt": "2026-12-01T08:53:05.613Z",
+    "status": "ok"
+   },
+   "cached": false
+  },
+  {
+   "type": "unavailable",
+   "domain": "postavshikov.net",
+   "url": "https://postavshikov.net/krasnodar/spetsii-prianosti-sousy",
+   "reason": "empty"
+  },
+  {
+   "type": "unavailable",
+   "domain": "yopt.org",
+   "url": "https://yopt.org/postavshiki/category/pishchevye-dobavki-i-specii/region/krasnodar",
+   "reason": "empty"
+  },
+  {
+   "type": "assessment",
+   "assessments": {
+    "standart-specis.ru": {
+     "relevance": "high",
+     "reasons": [
+      "Есть специи, пряности и приправы",
+      "Производитель в Краснодаре",
+      "Есть телефон и email"
+     ],
+     "risks": [
+      "Уточнить минимальный заказ",
+      "Уточнить цены и ассортимент",
+      "Уточнить документы на продукцию"
+     ]
+    },
+    "ugagro.com": {
+     "relevance": "high",
+     "reasons": [
+      "Есть специи, пряности и смеси специй",
+      "Работает из Краснодара",
+      "Доставка по всей России"
+     ],
+     "risks": [
+      "Уточнить минимальный заказ",
+      "Уточнить цены",
+      "Уточнить наличие нужных позиций"
+     ]
+    },
+    "dolina-pryanostej.ru": {
+     "relevance": "high",
+     "reasons": [
+      "Прямо заявлены специи, приправы и пряности",
+      "Есть нужные товарные группы: перец, паприка, куркума",
+      "Есть доставка по Краснодару и краю"
+     ],
+     "risks": [
+      "Минимальный заказ от 10 000 ₽",
+      "Уточнить цены по позициям",
+      "Уточнить документы и упаковку"
+     ]
+    },
+    "mukomoloff.ru": {
+     "relevance": "high",
+     "reasons": [
+      "Есть специи и пряности в ассортименте",
+      "Доставка по Краснодару",
+      "Есть сертификаты соответствия"
+     ],
+     "risks": [
+      "Уточнить минимальный заказ",
+      "Уточнить, какие именно специи доступны",
+      "Уточнить актуальные цены"
+     ]
+    },
+    "sun-isle.ru": {
+     "relevance": "high",
+     "reasons": [
+      "Есть специи, приправы и пряности",
+      "Производитель в Краснодаре",
+      "Есть сертификаты и срочные поставки"
+     ],
+     "risks": [
+      "Уточнить, доставляют ли в Краснодар",
+      "Уточнить минимальный заказ",
+      "Уточнить цены и ассортимент"
+     ]
+    },
+    "russhoreca23.ru": {
+     "relevance": "high",
+     "reasons": [
+      "Есть раздел со специями и приправами",
+      "Поставщик в Краснодаре",
+      "Есть телефон и email"
+     ],
+     "risks": [
+      "Доступен только самовывоз",
+      "Уточнить ассортимент специй",
+      "Уточнить цены и минимальный заказ"
+     ]
+    }
+   }
+  },
+  {
+   "type": "usage",
+   "usage": {
+    "llm": {
+     "fast": {
+      "inputTokens": 2048,
+      "outputTokens": 604
+     },
+     "extract": {
+      "inputTokens": 32741,
+      "outputTokens": 7324
+     }
+    },
+    "searchCalls": 5,
+    "extractCalls": 1,
+    "costRub": null
+   }
+  }
+ ]
+}

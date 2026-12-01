@@ -13,16 +13,10 @@ import { useShortlist } from "@/components/shortlist/use-shortlist";
 import { RfqDialog } from "@/components/rfq/rfq-dialog";
 import { SearchProgress } from "./search-progress";
 import { SnapshotBanner } from "./snapshot-banner";
+import { EXAMPLES } from "@/lib/snapshots/examples";
 import { ResultsView } from "./results-view";
 import { useSearchStream } from "./use-search-stream";
 import { formatUsage } from "./format-usage";
-
-const EXAMPLES: SearchQuery[] = [
-  { category: "сыр моцарелла", region: "Казань" },
-  { category: "крафт-упаковка для еды", region: "Екатеринбург" },
-  { category: "замороженные овощи", region: "Москва" },
-  { category: "специи и приправы", region: "Краснодар" },
-];
 
 const UNAVAILABLE_REASON: Record<string, string> = {
   no_data: "сайт не открылся",

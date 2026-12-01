@@ -1,0 +1,929 @@
+{
+ "version": 1,
+ "query": {
+  "category": "одноразовая посуда для кафе",
+  "region": "Нижний Новгород"
+ },
+ "normalizedKey": "одноразовая посуда для кафе|нижний новгород",
+ "completedAt": "2026-12-01T08:53:56.322Z",
+ "events": [
+  {
+   "type": "phrasings",
+   "phrasings": [
+    "одноразовая посуда для кафе Нижний Новгород оптом",
+    "поставщик одноразовой посуды для общепита Нижний Новгород",
+    "одноразовая посуда и упаковка для кафе ресторанов Нижний Новгород",
+    "одноразовая посуда для фастфуда и кофейни Нижний Новгород производитель",
+    "посуда одноразовая для HoReCa Нижний Новгород купить"
+   ],
+   "usedFallback": false
+  },
+  {
+   "type": "unavailable",
+   "domain": "tara.ru",
+   "url": "https://nn.tara.ru/catalog/horeca",
+   "reason": "no_data"
+  },
+  {
+   "type": "unavailable",
+   "domain": "complexbar.ru",
+   "url": "https://nn.complexbar.ru",
+   "reason": "no_data"
+  },
+  {
+   "type": "unavailable",
+   "domain": "epolymer.ru",
+   "url": "https://epolymer.ru/suppliers/odnorazovaya-posuda-lozhki-i-vilki/nizhegorodskaya-oblast",
+   "reason": "no_data"
+  },
+  {
+   "type": "supplier",
+   "profile": {
+    "domain": "artplast.ru",
+    "name": "Артпласт",
+    "website": "https://artplast.ru",
+    "sourceType": "supplier_site",
+    "supplierType": {
+     "value": "manufacturer",
+     "evidence": "Собственное производство",
+     "sourceUrl": "https://nizhniy-novgorod.artplast.ru/"
+    },
+    "categories": [
+     {
+      "value": "одноразовые контейнеры",
+      "evidence": "Одноразовые контейнеры",
+      "sourceUrl": "https://nizhniy-novgorod.artplast.ru/"
+     },
+     {
+      "value": "пластиковая одноразовая посуда",
+      "evidence": "Пластиковая одноразовая посуда",
+      "sourceUrl": "https://nizhniy-novgorod.artplast.ru/"
+     },
+     {
+      "value": "бумажная одноразовая посуда",
+      "evidence": "Бумажная одноразовая посуда",
+      "sourceUrl": "https://nizhniy-novgorod.artplast.ru/"
+     },
+     {
+      "value": "бумажные пакеты",
+      "evidence": "Бумажные пакеты",
+      "sourceUrl": "https://nizhniy-novgorod.artplast.ru/"
+     },
+     {
+      "value": "бумажная упаковка",
+      "evidence": "Бумажная упаковка",
+      "sourceUrl": "https://nizhniy-novgorod.artplast.ru/"
+     },
+     {
+      "value": "кондитерская упаковка",
+      "evidence": "Кондитерская упаковка",
+      "sourceUrl": "https://nizhniy-novgorod.artplast.ru/"
+     },
+     {
+      "value": "коробки для пиццы",
+      "evidence": "Коробки для пиццы",
+      "sourceUrl": "https://nizhniy-novgorod.artplast.ru/"
+     },
+     {
+      "value": "ланчбоксы",
+      "evidence": "Ланчбоксы",
+      "sourceUrl": "https://nizhniy-novgorod.artplast.ru/"
+     },
+     {
+      "value": "лотки и подложки",
+      "evidence": "Лотки и подложки",
+      "sourceUrl": "https://nizhniy-novgorod.artplast.ru/"
+     },
+     {
+      "value": "БИО посуда и упаковка",
+      "evidence": "БИО посуда и упаковка",
+      "sourceUrl": "https://nizhniy-novgorod.artplast.ru/"
+     },
+     {
+      "value": "пакеты",
+      "evidence": "Пакеты",
+      "sourceUrl": "https://nizhniy-novgorod.artplast.ru/"
+     },
+     {
+      "value": "товары для хранения и приготовления продуктов",
+      "evidence": "Товары для хранения и приготовления продуктов",
+      "sourceUrl": "https://nizhniy-novgorod.artplast.ru/"
+     },
+     {
+      "value": "пленки пищевые и хозяйственные",
+      "evidence": "Пленки пищевые и хозяйственные",
+      "sourceUrl": "https://nizhniy-novgorod.artplast.ru/"
+     },
+     {
+      "value": "гибкая упаковка",
+      "evidence": "Гибкая упаковка",
+      "sourceUrl": "https://nizhniy-novgorod.artplast.ru/"
+     },
+     {
+      "value": "продукты питания",
+      "evidence": "Продукты питания Сахар порционный\nСоль порционная\nПерец порционный",
+      "sourceUrl": "https://nizhniy-novgorod.artplast.ru/"
+     }
+    ],
+    "location": {
+     "value": "Нижний Новгород",
+     "evidence": "Контактная информация компании «Артпласт» в Нижнем Новгороде",
+     "sourceUrl": "https://nizhniy-novgorod.artplast.ru/kontakty/"
+    },
+    "deliveryRegions": [],
+    "phones": [
+     {
+      "value": "+78007700929",
+      "evidence": "8 (800) 770 09 29 88007700929",
+      "sourceUrl": "https://nizhniy-novgorod.artplast.ru/"
+     }
+    ],
+    "emails": [],
+    "messengers": [],
+    "moq": null,
+    "price": null,
+    "certificates": [],
+    "deliveryTerms": null,
+    "inn": null,
+    "sourceUrls": [
+     "https://nizhniy-novgorod.artplast.ru/",
+     "https://nizhniy-novgorod.artplast.ru/kontakty/"
+    ],
+    "extractedAt": "2026-12-01T08:53:35.224Z",
+    "status": "ok"
+   },
+   "cached": false
+  },
+  {
+   "type": "supplier",
+   "profile": {
+    "domain": "trial-market.ru",
+    "name": "Триал Маркет",
+    "website": "https://trial-market.ru",
+    "sourceType": "supplier_site",
+    "supplierType": {
+     "value": "distributor",
+     "evidence": "Надёжный поставщик одноразовой посуды в Москве и МО",
+     "sourceUrl": "https://nijniy-novgorod.trial-market.ru/odnorazovaya-posuda"
+    },
+    "categories": [
+     {
+      "value": "одноразовая посуда и аксессуары",
+      "evidence": "Одноразовая посуда и аксессуары в Нижнем Новгороде",
+      "sourceUrl": "https://nijniy-novgorod.trial-market.ru/odnorazovaya-posuda"
+     },
+     {
+      "value": "пластиковая одноразовая посуда",
+      "evidence": "Пластиковая одноразовая посуда оптом",
+      "sourceUrl": "https://nijniy-novgorod.trial-market.ru/odnorazovaya-posuda"
+     },
+     {
+      "value": "бумажная одноразовая посуда",
+      "evidence": "Бумажная одноразовая посуда оптом в Москве и Московской области",
+      "sourceUrl": "https://nijniy-novgorod.trial-market.ru/odnorazovaya-posuda"
+     },
+     {
+      "value": "эко и биоразлагаемая посуда",
+      "evidence": "Эко и биоразлагаемая посуда оптом",
+      "sourceUrl": "https://nijniy-novgorod.trial-market.ru/odnorazovaya-posuda"
+     },
+     {
+      "value": "пищевая упаковка",
+      "evidence": "Пищевая упаковка  Пищевая упаковка",
+      "sourceUrl": "https://nijniy-novgorod.trial-market.ru/odnorazovaya-posuda"
+     },
+     {
+      "value": "кондитерская упаковка",
+      "evidence": "Кондитерская упаковка  Кондитерская упаковка",
+      "sourceUrl": "https://nijniy-novgorod.trial-market.ru/odnorazovaya-posuda"
+     }
+    ],
+    "location": {
+     "value": "Нижний Новгород",
+     "evidence": "Нижний Новгород",
+     "sourceUrl": "https://nijniy-novgorod.trial-market.ru/odnorazovaya-posuda"
+    },
+    "deliveryRegions": [
+     {
+      "value": "Нижний Новгород",
+      "evidence": "Бесплатная доставка по Нижнему Новгороду при заказе от 5000 ₽",
+      "sourceUrl": "https://nijniy-novgorod.trial-market.ru/odnorazovaya-posuda"
+     },
+     {
+      "value": "Россия",
+      "evidence": "Обширная сеть филиалов + доставка по всей России",
+      "sourceUrl": "https://nijniy-novgorod.trial-market.ru/odnorazovaya-posuda"
+     },
+     {
+      "value": "Москва и Московская область",
+      "evidence": "Компания Триал Маркет предлагает купить одноразовую посуду оптом в Москве и Московской области",
+      "sourceUrl": "https://nijniy-novgorod.trial-market.ru/odnorazovaya-posuda"
+     }
+    ],
+    "phones": [
+     {
+      "value": "+78312601134",
+      "evidence": "8 831 260-11-34   phone   8 800 777 23 07",
+      "sourceUrl": "https://nijniy-novgorod.trial-market.ru/odnorazovaya-posuda"
+     },
+     {
+      "value": "+78007772307",
+      "evidence": "8 800 777 23 07 (бесплатно по России)",
+      "sourceUrl": "https://nijniy-novgorod.trial-market.ru/odnorazovaya-posuda"
+     }
+    ],
+    "emails": [],
+    "messengers": [],
+    "moq": null,
+    "price": {
+     "value": "от 8,55 ₽/шт",
+     "evidence": "8,55 ₽\n/ шт",
+     "sourceUrl": "https://nijniy-novgorod.trial-market.ru/odnorazovaya-posuda"
+    },
+    "certificates": [],
+    "deliveryTerms": {
+     "value": "бесплатная доставка по Нижнему Новгороду при заказе от 5000 ₽",
+     "evidence": "Бесплатная доставка по Нижнему Новгороду при заказе от 5000 ₽",
+     "sourceUrl": "https://nijniy-novgorod.trial-market.ru/odnorazovaya-posuda"
+    },
+    "inn": null,
+    "sourceUrls": [
+     "https://nijniy-novgorod.trial-market.ru/odnorazovaya-posuda"
+    ],
+    "extractedAt": "2026-12-01T08:53:36.008Z",
+    "status": "ok"
+   },
+   "cached": false
+  },
+  {
+   "type": "supplier",
+   "profile": {
+    "domain": "trapeza.ru",
+    "name": "ООО «Деловая Русь»",
+    "website": "https://trapeza.ru",
+    "sourceType": "supplier_site",
+    "supplierType": {
+     "value": "distributor",
+     "evidence": "Выберите ближайший к вам город с нашим складом",
+     "sourceUrl": "https://nn.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+    },
+    "categories": [
+     {
+      "value": "одноразовая посуда и упаковка",
+      "evidence": "Одноразовая посуда и упаковка в Нижнем Новгороде",
+      "sourceUrl": "https://nn.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+     },
+     {
+      "value": "профессиональное оборудование",
+      "evidence": "Весь спектр\nпрофессионального\nоборудования",
+      "sourceUrl": "https://nn.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+     },
+     {
+      "value": "стаканы и аксессуары",
+      "evidence": "Стаканы и аксессуары253 товара",
+      "sourceUrl": "https://nn.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+     },
+     {
+      "value": "пищевые контейнеры",
+      "evidence": "Пищевые контейнеры331 товар",
+      "sourceUrl": "https://nn.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+     },
+     {
+      "value": "упаковка для фаст фуда",
+      "evidence": "Упаковка для фаст фуда85 товаров",
+      "sourceUrl": "https://nn.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+     },
+     {
+      "value": "упаковка для суши и роллов",
+      "evidence": "Упаковка для суши и роллов43 товара",
+      "sourceUrl": "https://nn.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+     }
+    ],
+    "location": {
+     "value": "Москва, ул. Черняховского, д. 5, корп. 1",
+     "evidence": "Центральный офис125319 Москва Черняховского, д.5 корп.1",
+     "sourceUrl": "https://nn.trapeza.ru/contacts/"
+    },
+    "deliveryRegions": [
+     {
+      "value": "Нижний Новгород",
+      "evidence": "Одноразовая посуда и упаковка в Нижнем Новгороде",
+      "sourceUrl": "https://nn.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+     },
+     {
+      "value": "Россия",
+      "evidence": "Одноразовая посуда и упаковка для общепита: цены, доставка по Нижнему Новгороду и всей России",
+      "sourceUrl": "https://nn.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+     }
+    ],
+    "phones": [
+     {
+      "value": "+78312389194",
+      "evidence": "+7 (831) 238-91-94 +78312389194",
+      "sourceUrl": "https://nn.trapeza.ru/contacts/"
+     },
+     {
+      "value": "+78002004000",
+      "evidence": "Россия8 800 200-40-00 88002004000 Бесплатно",
+      "sourceUrl": "https://nn.trapeza.ru/contacts/"
+     }
+    ],
+    "emails": [
+     {
+      "value": "info@nn.trapeza.ru",
+      "evidence": "info@nn.trapeza.ruЭл.почта",
+      "sourceUrl": "https://nn.trapeza.ru/contacts/"
+     }
+    ],
+    "messengers": [
+     {
+      "value": "Telegram",
+      "evidence": "DzenYoutubeTelegramVKRutube",
+      "sourceUrl": "https://nn.trapeza.ru/contacts/"
+     }
+    ],
+    "moq": {
+     "value": "от 100 шт.",
+     "evidence": "Продаётся упаковкой от 100 шт.",
+     "sourceUrl": "https://nn.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+    },
+    "price": {
+     "value": "0,54 ₽/шт",
+     "evidence": "0,54 ₽/шт",
+     "sourceUrl": "https://nn.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+    },
+    "certificates": [
+     {
+      "value": "сертифицированная тара",
+      "evidence": "Это сертифицированная тара для предприятий сферы общественного питания",
+      "sourceUrl": "https://nn.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+     },
+     {
+      "value": "ГОСТ",
+      "evidence": "Все изделия произведены в соответствии с нормативами пищевой промышленности и ГОСТ.",
+      "sourceUrl": "https://nn.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+     }
+    ],
+    "deliveryTerms": {
+     "value": "быстрая доставка",
+     "evidence": "Высокое качество, доступные цены, быстрая доставка",
+     "sourceUrl": "https://nn.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+    },
+    "inn": null,
+    "sourceUrls": [
+     "https://nn.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/",
+     "https://nn.trapeza.ru/contacts/"
+    ],
+    "extractedAt": "2026-12-01T08:53:36.010Z",
+    "status": "ok"
+   },
+   "cached": false
+  },
+  {
+   "type": "supplier",
+   "profile": {
+    "domain": "atlas-nn.ru",
+    "name": "Компания Атлас",
+    "website": "https://atlas-nn.ru",
+    "sourceType": "supplier_site",
+    "supplierType": {
+     "value": "manufacturer",
+     "evidence": "За 27 лет работы компания АТЛАС сумела стать одним из крупнейших в России производителем и продавцом крышек для бумажных стаканов, одноразовой пластиковой посуды и материалов для упаковки продуктов питания",
+     "sourceUrl": "https://www.atlas-nn.ru/"
+    },
+    "categories": [
+     {
+      "value": "одноразовая посуда и упаковка",
+      "evidence": "Производство одноразовой\nпосуды и упаковки в Нижнем Новгороде",
+      "sourceUrl": "https://www.atlas-nn.ru/"
+     },
+     {
+      "value": "крышки для бумажных стаканов",
+      "evidence": "КРЫШКИ ДЛЯ БУМАЖНЫХ СТАКАНОВ",
+      "sourceUrl": "https://www.atlas-nn.ru/"
+     },
+     {
+      "value": "одноразовая пластиковая посуда",
+      "evidence": "одноразовой пластиковой посуды и материалов для упаковки продуктов питания",
+      "sourceUrl": "https://www.atlas-nn.ru/"
+     },
+     {
+      "value": "материалы для упаковки продуктов питания",
+      "evidence": "материалов для упаковки продуктов питания",
+      "sourceUrl": "https://www.atlas-nn.ru/"
+     },
+     {
+      "value": "одноразовые лотки и контейнеры",
+      "evidence": "одноразовые лотки и контейнеры",
+      "sourceUrl": "https://www.atlas-nn.ru/"
+     },
+     {
+      "value": "полистирольная лента",
+      "evidence": "мы предлагаем ПОЛИСТИРОЛЬНУЮ ЛЕНТУ",
+      "sourceUrl": "https://www.atlas-nn.ru/"
+     },
+     {
+      "value": "наборы одноразовой посуды",
+      "evidence": "производство и продажу наборов одноразовой посуды под частной маркой Заказчика",
+      "sourceUrl": "https://www.atlas-nn.ru/"
+     }
+    ],
+    "location": {
+     "value": "Нижний Новгород, ул. Зайцева, д. 31",
+     "evidence": "Адрес: г. Нижний Новгород, ул. Зайцева, д. 31",
+     "sourceUrl": "https://www.atlas-nn.ru/kontakty/"
+    },
+    "deliveryRegions": [
+     {
+      "value": "Россия и страны СНГ",
+      "evidence": "Для клиентов компании организована доставка любым видом транспорта в любую точку России и стран СНГ.",
+      "sourceUrl": "https://www.atlas-nn.ru/"
+     }
+    ],
+    "phones": [
+     {
+      "value": "+78314351352",
+      "evidence": "+7 (831) 435-13-52 +7(910) 797-94-45 +78314351352",
+      "sourceUrl": "https://www.atlas-nn.ru/kontakty/"
+     },
+     {
+      "value": "+79107979445",
+      "evidence": "+7 (831) 435-13-52 +7(910) 797-94-45 +78314351352",
+      "sourceUrl": "https://www.atlas-nn.ru/kontakty/"
+     },
+     {
+      "value": "+79103870101",
+      "evidence": "+7 (910) 387-01-01",
+      "sourceUrl": "https://www.atlas-nn.ru/kontakty/"
+     },
+     {
+      "value": "+79107979386",
+      "evidence": "+7-910-797-93-86 +79107979386",
+      "sourceUrl": "https://www.atlas-nn.ru/kontakty/"
+     },
+     {
+      "value": "+78314338343",
+      "evidence": "+7 (831) 433-83-43 +78314338343",
+      "sourceUrl": "https://www.atlas-nn.ru/kontakty/"
+     },
+     {
+      "value": "+78314282468",
+      "evidence": "+7 (831) 428-24-68 +78314282468",
+      "sourceUrl": "https://www.atlas-nn.ru/kontakty/"
+     }
+    ],
+    "emails": [
+     {
+      "value": "atlas@atlas-nn.ru",
+      "evidence": "atlas@atlas-nn.ru / atlasn@kis.ru",
+      "sourceUrl": "https://www.atlas-nn.ru/"
+     },
+     {
+      "value": "atlasn@kis.ru",
+      "evidence": "atlas@atlas-nn.ru / atlasn@kis.ru",
+      "sourceUrl": "https://www.atlas-nn.ru/"
+     },
+     {
+      "value": "mve1806@mail.ru",
+      "evidence": "atlasn@kis.ru mve1806@mail.ru",
+      "sourceUrl": "https://www.atlas-nn.ru/"
+     }
+    ],
+    "messengers": [],
+    "moq": null,
+    "price": null,
+    "certificates": [
+     {
+      "value": "сертифицированная продукция",
+      "evidence": "Вся продукция сертифицирована и изготавливается только из экологически чистых материалов",
+      "sourceUrl": "https://www.atlas-nn.ru/"
+     }
+    ],
+    "deliveryTerms": {
+     "value": "доставка любым видом транспорта в любую точку России и стран СНГ",
+     "evidence": "Для клиентов компании организована доставка любым видом транспорта в любую точку России и стран СНГ.",
+     "sourceUrl": "https://www.atlas-nn.ru/"
+    },
+    "inn": null,
+    "sourceUrls": [
+     "https://www.atlas-nn.ru/",
+     "https://www.atlas-nn.ru/kontakty/"
+    ],
+    "extractedAt": "2026-12-01T08:53:36.983Z",
+    "status": "ok"
+   },
+   "cached": false
+  },
+  {
+   "type": "supplier",
+   "profile": {
+    "domain": "mystery.ru",
+    "name": "Мистерия",
+    "website": "https://mystery.ru",
+    "sourceType": "supplier_site",
+    "supplierType": {
+     "value": "manufacturer",
+     "evidence": "Многопрофильный холдинг «МИСТЕРИЯ» выпускает и реализует широкий ассортимент пластиковой посуды и упаковки в Нижнем Новгороде.",
+     "sourceUrl": "https://nn.mystery.ru/"
+    },
+    "categories": [
+     {
+      "value": "одноразовая посуда",
+      "evidence": "Одноразовая посуда предназначена для использования в быту, торговых сетях, сегменте HoReCa.",
+      "sourceUrl": "https://nn.mystery.ru/"
+     },
+     {
+      "value": "пластиковая посуда и упаковка",
+      "evidence": "Многопрофильный холдинг «МИСТЕРИЯ» выпускает и реализует широкий ассортимент пластиковой посуды и упаковки в Нижнем Новгороде.",
+      "sourceUrl": "https://nn.mystery.ru/"
+     },
+     {
+      "value": "контейнеры для пищевых продуктов",
+      "evidence": "контейнеры для пищевых продуктов;",
+      "sourceUrl": "https://nn.mystery.ru/"
+     },
+     {
+      "value": "полиэтиленовые пакеты",
+      "evidence": "полиэтиленовые пакеты;",
+      "sourceUrl": "https://nn.mystery.ru/"
+     },
+     {
+      "value": "мешки для мусора",
+      "evidence": "мешки для мусора;",
+      "sourceUrl": "https://nn.mystery.ru/"
+     },
+     {
+      "value": "бумажные полотенца",
+      "evidence": "бумажные полотенца;",
+      "sourceUrl": "https://nn.mystery.ru/"
+     },
+     {
+      "value": "бытовая и профессиональная химия для уборки",
+      "evidence": "бытовую и профессиональную химию для уборки.",
+      "sourceUrl": "https://nn.mystery.ru/"
+     },
+     {
+      "value": "упаковка пищевая",
+      "evidence": "Упаковка пищевая",
+      "sourceUrl": "https://nn.mystery.ru/"
+     }
+    ],
+    "location": {
+     "value": "Нижний Новгород",
+     "evidence": "Адрес: 603057, г. Нижний Новгород, проспект Гагарина, дом № 50, корпус 15, оф.201",
+     "sourceUrl": "https://nn.mystery.ru/contacts/"
+    },
+    "deliveryRegions": [
+     {
+      "value": "Нижний Новгород и область",
+      "evidence": "Заказы по Нижнем Новгороду и области доставляются собственной службой.",
+      "sourceUrl": "https://nn.mystery.ru/"
+     },
+     {
+      "value": "Россия и страны СНГ",
+      "evidence": "Продукция бренда «МИСТЕРИЯ» представлена на рынках России и стран СНГ.",
+      "sourceUrl": "https://nn.mystery.ru/"
+     }
+    ],
+    "phones": [
+     {
+      "value": "+78314351814",
+      "evidence": "Интернет-магазин Нижний Новгород:\n8 831 435-18-14 +78314351814",
+      "sourceUrl": "https://nn.mystery.ru/"
+     },
+     {
+      "value": "+78005501750",
+      "evidence": "Контакт-центр по России:\n8 800 550-17-50 +78005501750 (бесплатно)",
+      "sourceUrl": "https://nn.mystery.ru/"
+     },
+     {
+      "value": "+79200776010",
+      "evidence": "Телефон: 8-920-077-60-10",
+      "sourceUrl": "https://nn.mystery.ru/contacts/"
+     },
+     {
+      "value": "+79200776020",
+      "evidence": "Телефон: 8-920-077-60-20",
+      "sourceUrl": "https://nn.mystery.ru/contacts/"
+     },
+     {
+      "value": "+78312180006",
+      "evidence": "Телефон: 8 (831) 218-00-06",
+      "sourceUrl": "https://nn.mystery.ru/contacts/"
+     }
+    ],
+    "emails": [
+     {
+      "value": "info@mystery.ru",
+      "evidence": "info@mystery.ru (для заказов)",
+      "sourceUrl": "https://nn.mystery.ru/"
+     },
+     {
+      "value": "mystery@mystery.ru",
+      "evidence": "mystery@mystery.ru",
+      "sourceUrl": "https://nn.mystery.ru/"
+     },
+     {
+      "value": "nn1@mystery.ru",
+      "evidence": "E-mail: nn1@mystery.ru",
+      "sourceUrl": "https://nn.mystery.ru/contacts/"
+     },
+     {
+      "value": "nn4@mystery.ru",
+      "evidence": "E-mail: nn4@mystery.ru",
+      "sourceUrl": "https://nn.mystery.ru/contacts/"
+     }
+    ],
+    "messengers": [],
+    "moq": {
+     "value": "продается кратно коробкам / упаковке",
+     "evidence": "за штуку (продается кратно коробкам)",
+     "sourceUrl": "https://nn.mystery.ru/"
+    },
+    "price": {
+     "value": "от 1,28 ₽ за штуку",
+     "evidence": "Стакан одноразовый 200 мл, прозр., ПП, 12 шт/упак 540 шт/кор РОССИЯ\nВ наличии\nАрт: 119795\n1,28 ₽\n−\n+\nза штуку",
+     "sourceUrl": "https://nn.mystery.ru/"
+    },
+    "certificates": [],
+    "deliveryTerms": {
+     "value": "доставка собственной службой по Нижнему Новгороду и области",
+     "evidence": "Заказы по Нижнем Новгороду и области доставляются собственной службой.",
+     "sourceUrl": "https://nn.mystery.ru/"
+    },
+    "inn": null,
+    "sourceUrls": [
+     "https://nn.mystery.ru/",
+     "https://nn.mystery.ru/contacts/"
+    ],
+    "extractedAt": "2026-12-01T08:53:37.854Z",
+    "status": "ok"
+   },
+   "cached": false
+  },
+  {
+   "type": "unavailable",
+   "domain": "yp.ru",
+   "url": "https://nnovgorod.yp.ru/list/posuda_odnorazovaya_proizvodstvo_prodazha",
+   "reason": "empty"
+  },
+  {
+   "type": "supplier",
+   "profile": {
+    "domain": "nnov.ru",
+    "name": "Полимерснаб",
+    "website": "https://polymer.nnov.ru/catalog/posuda/posuda_odnorazovaya",
+    "sourceType": "aggregator",
+    "supplierType": {
+     "value": "distributor",
+     "evidence": "продажи юридическим лицам:",
+     "sourceUrl": "https://polymer.nnov.ru/contacts/"
+    },
+    "categories": [
+     {
+      "value": "Одноразовая посуда",
+      "evidence": "Посуда одноразовая",
+      "sourceUrl": "https://polymer.nnov.ru/catalog/posuda/posuda_odnorazovaya/"
+     },
+     {
+      "value": "Пищевая пленка",
+      "evidence": "Пленка пищевая",
+      "sourceUrl": "https://polymer.nnov.ru/catalog/posuda/posuda_odnorazovaya/"
+     },
+     {
+      "value": "ПЭТ тара",
+      "evidence": "ПЭТ тара",
+      "sourceUrl": "https://polymer.nnov.ru/catalog/posuda/posuda_odnorazovaya/"
+     },
+     {
+      "value": "Упаковочные материалы и оборудование",
+      "evidence": "Упаковочные материалы и оборудование",
+      "sourceUrl": "https://polymer.nnov.ru/catalog/posuda/posuda_odnorazovaya/"
+     },
+     {
+      "value": "Пакеты",
+      "evidence": "Пакеты и мешки",
+      "sourceUrl": "https://polymer.nnov.ru/catalog/posuda/posuda_odnorazovaya/"
+     }
+    ],
+    "location": {
+     "value": "Нижний Новгород, ул. Генкиной, д. 41а",
+     "evidence": "г.Нижний Новгород, ул. Генкиной, д.41а",
+     "sourceUrl": "https://polymer.nnov.ru/contacts/"
+    },
+    "deliveryRegions": [],
+    "phones": [
+     {
+      "value": "+78314348424",
+      "evidence": "+7 (831) 434-84-24 +78314348424",
+      "sourceUrl": "https://polymer.nnov.ru/contacts/"
+     },
+     {
+      "value": "+78314348414",
+      "evidence": "+7 (831) 434-84-14 +78314348414",
+      "sourceUrl": "https://polymer.nnov.ru/contacts/"
+     },
+     {
+      "value": "+78314348404",
+      "evidence": "+7 (831) 434-84-04 +78314348404",
+      "sourceUrl": "https://polymer.nnov.ru/contacts/"
+     },
+     {
+      "value": "+78314369490",
+      "evidence": "(831) 436-94-90 +8314369490",
+      "sourceUrl": "https://polymer.nnov.ru/contacts/"
+     },
+     {
+      "value": "+78312778722",
+      "evidence": "(831) 277-87-22 +8312778722",
+      "sourceUrl": "https://polymer.nnov.ru/contacts/"
+     }
+    ],
+    "emails": [
+     {
+      "value": "polymernn@yandex.ru",
+      "evidence": "polymernn@yandex.ru",
+      "sourceUrl": "https://polymer.nnov.ru/contacts/"
+     }
+    ],
+    "messengers": [],
+    "moq": null,
+    "price": {
+     "value": "одноразовая посуда: от 2.50 руб./шт; от 29 руб./упак",
+     "evidence": "101 Лоток одноразовый 175мм*85мм*10мм вспенка I-1 /1000шт\n6000 шт\nАртикул: 5467\n2.50 руб./шт",
+     "sourceUrl": "https://polymer.nnov.ru/catalog/posuda/posuda_odnorazovaya/"
+    },
+    "certificates": [],
+    "deliveryTerms": null,
+    "inn": null,
+    "sourceUrls": [
+     "https://polymer.nnov.ru/catalog/posuda/posuda_odnorazovaya/",
+     "https://polymer.nnov.ru/contacts/"
+    ],
+    "extractedAt": "2026-12-01T08:53:48.300Z",
+    "status": "ok"
+   },
+   "cached": false
+  },
+  {
+   "type": "supplier",
+   "profile": {
+    "domain": "okolo.market",
+    "name": "ОКОЛО Маркет",
+    "website": "https://okolo.market/nizhnij-novgorod/catalog/tovary-dlya-doma/tovary-dlya-kukhni/kukhonnye-aksessuary/odnorazovaya-posuda",
+    "sourceType": "aggregator",
+    "supplierType": {
+     "value": "unknown",
+     "evidence": "ОКОЛО Маркет – это B2B-классифайд в секторе FMCG.",
+     "sourceUrl": "https://okolo.market/kontakty/"
+    },
+    "categories": [],
+    "location": null,
+    "deliveryRegions": [],
+    "phones": [
+     {
+      "value": "+78003014733",
+      "evidence": "+7 800 301-47-33 +78003014733",
+      "sourceUrl": "https://okolo.market/kontakty/"
+     }
+    ],
+    "emails": [
+     {
+      "value": "info@okolo.market",
+      "evidence": "info@okolo.market",
+      "sourceUrl": "https://okolo.market/kontakty/"
+     }
+    ],
+    "messengers": [],
+    "moq": null,
+    "price": null,
+    "certificates": [],
+    "deliveryTerms": {
+     "value": "Поставщики доставляют заказы самостоятельно",
+     "evidence": "Поставщики доставляют заказы самостоятельно.",
+     "sourceUrl": "https://okolo.market/kontakty/"
+    },
+    "inn": null,
+    "sourceUrls": [
+     "https://okolo.market/nizhnij-novgorod/catalog/tovary-dlya-doma/tovary-dlya-kukhni/kukhonnye-aksessuary/odnorazovaya-posuda/",
+     "https://okolo.market/kontakty/"
+    ],
+    "extractedAt": "2026-12-01T08:53:49.927Z",
+    "status": "ok"
+   },
+   "cached": false
+  },
+  {
+   "type": "assessment",
+   "assessments": {
+    "artplast.ru": {
+     "relevance": "high",
+     "reasons": [
+      "Есть одноразовая пластиковая и бумажная посуда",
+      "Есть ланчбоксы и одноразовые контейнеры",
+      "Поставщик находится в Нижнем Новгороде"
+     ],
+     "risks": [
+      "Уточнить цену и минимальный заказ",
+      "Уточнить доставку и сроки",
+      "Уточнить документы на продукцию"
+     ]
+    },
+    "trial-market.ru": {
+     "relevance": "high",
+     "reasons": [
+      "Есть одноразовая посуда и аксессуары",
+      "Есть пластиковая, бумажная и био посуда",
+      "Есть доставка по Нижнему Новгороду"
+     ],
+     "risks": [
+      "Уточнить минимальный заказ",
+      "Уточнить наличие нужных позиций",
+      "Бесплатная доставка только от 5000 ₽"
+     ]
+    },
+    "trapeza.ru": {
+     "relevance": "high",
+     "reasons": [
+      "Есть одноразовая посуда и упаковка",
+      "Есть стаканы и аксессуары",
+      "Есть доставка в Нижний Новгород"
+     ],
+     "risks": [
+      "Уточнить ассортимент для кафе",
+      "Уточнить сроки и условия доставки",
+      "Нужны ли сертификация и ГОСТ для вашего заказа"
+     ]
+    },
+    "atlas-nn.ru": {
+     "relevance": "high",
+     "reasons": [
+      "Есть одноразовая посуда и упаковка",
+      "Есть наборы одноразовой посуды",
+      "Поставщик в Нижнем Новгороде"
+     ],
+     "risks": [
+      "Уточнить цену и минимальный заказ",
+      "Уточнить наличие нужных позиций",
+      "Уточнить условия доставки"
+     ]
+    },
+    "mystery.ru": {
+     "relevance": "high",
+     "reasons": [
+      "Есть одноразовая посуда",
+      "Есть пластиковая посуда и упаковка",
+      "Есть доставка по Нижнему Новгороду и области"
+     ],
+     "risks": [
+      "Продается кратно коробкам/упаковке",
+      "Уточнить цену на нужные позиции",
+      "Уточнить наличие и ассортимент для кафе"
+     ]
+    },
+    "nnov.ru": {
+     "relevance": "high",
+     "reasons": [
+      "Есть одноразовая посуда",
+      "Есть позиция по цене от 2.50 руб./шт",
+      "Поставщик в Нижнем Новгороде"
+     ],
+     "risks": [
+      "Уточнить точный ассортимент",
+      "Уточнить доставку и сроки",
+      "Уточнить минимальный заказ"
+     ]
+    },
+    "okolo.market": {
+     "relevance": "low",
+     "reasons": [
+      "Есть доставка заказов силами поставщиков"
+     ],
+     "risks": [
+      "Нет подтвержденного ассортимента одноразовой посуды",
+      "Не указаны цены и склад",
+      "Нужно уточнить, кто именно поставляет товар"
+     ]
+    }
+   }
+  },
+  {
+   "type": "usage",
+   "usage": {
+    "llm": {
+     "fast": {
+      "inputTokens": 1968,
+      "outputTokens": 727
+     },
+     "extract": {
+      "inputTokens": 51509,
+      "outputTokens": 6603
+     }
+    },
+    "searchCalls": 5,
+    "extractCalls": 1,
+    "costRub": null
+   }
+  }
+ ]
+}

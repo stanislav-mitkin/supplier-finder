@@ -11,7 +11,9 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "db:generate": "drizzle-kit generate",
-    "db:migrate": "drizzle-kit migrate"
+    "db:migrate": "drizzle-kit migrate",
+    "warm": "node --conditions=react-server --import tsx scripts/warm.mts",
+    "eval": "node --conditions=react-server --import tsx scripts/eval.mts"
   },
   "dependencies": {
     "@ai-sdk/anthropic": "^4.0.112",

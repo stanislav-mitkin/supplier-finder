@@ -5,6 +5,8 @@ import type { SearchQuery } from "@/lib/pipeline/query";
 import { runSearch } from "@/lib/pipeline/run";
 import type { ServeDeps } from "./serve";
 import { findDbSnapshot, saveSnapshot } from "./store";
+import { findSeedSnapshot, newest } from "./seed";
+import type { Snapshot } from "./snapshot";
 import { checkAndConsume } from "@/lib/limits/store";
 
 const HOUR_MS = 60 * 60 * 1000;
@@ -25,9 +27,18 @@ export function createServeDeps(query: SearchQuery, signal: AbortSignal, ip: str
     snapshotTtlMs: ttlHours * HOUR_MS,
     consume: hasDb ? () => checkAndConsume("search", ip) : undefined,
     findSnapshot: async (key, maxAgeMs) => {
-      if (!hasDb) return null;
-      const snapshot = await findDbSnapshot(key, maxAgeMs);
-      return snapshot ? { snapshot, source: "cache" } : null;
+      const seed = findSeedSnapshot(key);
+      let db: Snapshot | null = null;
+      try {
+        db = hasDb ? await findDbSnapshot(key, maxAgeMs) : null;
+      } catch (err) {
+        console.error(`[search] snapshot lookup failed: ${String(err)}`);
+      }
+      // Recent lookups: a fresh DB result wins, curated seeds are replayed at any age.
+      // Any-age lookups (fallback/limited): the newer of the two.
+      const chosen = maxAgeMs === null ? newest(db, seed) : (db ?? seed);
+      if (!chosen) return null;
+      return { snapshot: chosen, source: chosen === seed ? "seed" : "cache" };
     },
     saveSnapshot: async (runId, snapshot) => {
       if (hasDb) await saveSnapshot(runId, snapshot);

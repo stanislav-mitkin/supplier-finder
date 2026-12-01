@@ -61,7 +61,16 @@ function reduce(state: SearchState, event: SearchEvent): SearchState {
     case "run":
       return state;
     case "snapshot":
-      return { ...state, snapshot: { source: event.source, reason: event.reason, completedAt: event.completedAt } };
+      // A fallback replay may follow a failed live run: clear its error and results.
+      return {
+        ...state,
+        phase: "running",
+        error: null,
+        errorCode: null,
+        suppliers: [],
+        unavailable: [],
+        snapshot: { source: event.source, reason: event.reason, completedAt: event.completedAt },
+      };
     case "stage":
       return { ...state, stage: event.stage };
     case "phrasings":
