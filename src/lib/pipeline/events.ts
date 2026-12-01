@@ -2,8 +2,9 @@ import type { SearchRunStatus } from "@/lib/db/schema";
 import type { SupplierProfile } from "@/lib/profile/types";
 import type { SourceType } from "./domains";
 import type { UsageReport } from "./usage";
+import type { Assessment } from "@/lib/ranking/assessment";
 
-export type Stage = "expanding" | "searching" | "fetching" | "extracting" | "done";
+export type Stage = "expanding" | "searching" | "fetching" | "extracting" | "assessing" | "done";
 
 export interface CandidateInfo {
   domain: string;
@@ -22,6 +23,7 @@ export type SearchEvent =
   | { type: "unavailable"; domain: string; url: string; reason: "no_data" | "empty" | "extraction_failed" }
   | { type: "warning"; message: string }
   | { type: "usage"; usage: UsageReport }
+  | { type: "assessment"; assessments: Record<string, Assessment> }
   | { type: "done"; status: SearchRunStatus; suppliers: number; durationMs: number }
   | { type: "error"; code: "config" | "provider" | "no_results" | "internal"; message: string };
 

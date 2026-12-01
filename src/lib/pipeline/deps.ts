@@ -10,6 +10,7 @@ import { EXPANSION_SYSTEM, expansionPrompt, expansionSchema } from "./expand";
 import type { PipelineDeps } from "./run";
 import { createRun, finishRun } from "./runs-store";
 import { pricesFromEnv, UsageMeter } from "./usage";
+import { ASSESSMENT_SYSTEM, assessmentPrompt, assessmentSchema, sanitizeAssessments } from "@/lib/ranking/assessment";
 
 /** Wires the pipeline to real providers, the database and env configuration. */
 export function createPipelineDeps(signal?: AbortSignal): PipelineDeps {
@@ -57,6 +58,17 @@ export function createPipelineDeps(signal?: AbortSignal): PipelineDeps {
           return tavilyExtract(tavilyKey, urls, signal);
         }
       : undefined,
+    assess: async (query, profiles) => {
+      const { output, usage } = await generateStructured({
+        tier: "fast",
+        schema: assessmentSchema,
+        system: ASSESSMENT_SYSTEM,
+        prompt: assessmentPrompt(query, profiles),
+        abortSignal: signal,
+      });
+      meter.addLlm("fast", usage);
+      return sanitizeAssessments(output, profiles);
+    },
     usage: { report: () => meter.report(prices) },
     cache: hasDb ? { get: getCachedProfiles, save: saveProfile } : undefined,
     runs: hasDb ? { create: createRun, finish: finishRun } : undefined,

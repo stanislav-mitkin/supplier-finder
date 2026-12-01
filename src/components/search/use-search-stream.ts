@@ -5,6 +5,7 @@ import type { SearchRunStatus } from "@/lib/db/schema";
 import type { CandidateInfo, SearchEvent, Stage } from "@/lib/pipeline/events";
 import type { FieldErrors, SearchQuery } from "@/lib/pipeline/query";
 import type { UsageReport } from "@/lib/pipeline/usage";
+import type { Assessment } from "@/lib/ranking/assessment";
 import type { SupplierProfile } from "@/lib/profile/types";
 
 export interface SupplierEntry {
@@ -27,6 +28,7 @@ export interface SearchState {
   interrupted: boolean;
   durationMs: number | null;
   usage: UsageReport | null;
+  assessments: Record<string, Assessment> | null;
 }
 
 const initial: SearchState = {
@@ -43,6 +45,7 @@ const initial: SearchState = {
   interrupted: false,
   durationMs: null,
   usage: null,
+  assessments: null,
 };
 
 function reduce(state: SearchState, event: SearchEvent): SearchState {
@@ -59,6 +62,8 @@ function reduce(state: SearchState, event: SearchEvent): SearchState {
       return { ...state, suppliers: [...state.suppliers, { profile: event.profile, cached: event.cached }] };
     case "unavailable":
       return { ...state, unavailable: [...state.unavailable, { domain: event.domain, url: event.url, reason: event.reason }] };
+    case "assessment":
+      return { ...state, assessments: event.assessments };
     case "usage":
       return { ...state, usage: event.usage };
     case "warning":

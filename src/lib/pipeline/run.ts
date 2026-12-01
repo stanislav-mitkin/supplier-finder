@@ -12,6 +12,7 @@ import { expandQuery, type ExpansionGenerator } from "./expand";
 import { loadCandidatePages, type ExtractFallback } from "./pages";
 import { normalizeQueryKey, type SearchQuery } from "./query";
 import type { UsageReport } from "./usage";
+import type { Assessment } from "@/lib/ranking/assessment";
 
 const DEFAULT_TIME_BUDGET_MS = 240_000;
 /** Reserves are processed only if at least this much time is left. */
@@ -40,6 +41,8 @@ export interface PipelineDeps {
     finish: (runId: string, record: RunRecord) => Promise<void>;
   };
   now?: () => number;
+  /** Batch LLM assessment of all shown suppliers (relevance, reasons, risks). */
+  assess?: (query: SearchQuery, profiles: SupplierProfile[]) => Promise<Record<string, Assessment>>;
   /** Resource accounting; its report is emitted before "done". */
   usage?: { report: () => UsageReport };
   /** Total time budget of the run; used to decide whether reserves fit. */
@@ -73,6 +76,7 @@ export async function runSearch(
     emit({ type: "warning", message });
   };
   let suppliers = 0;
+  const shown: SupplierProfile[] = [];
 
   let runId: string | null = null;
   try {
@@ -138,6 +142,7 @@ export async function runSearch(
       if (!profile) continue;
       suppliers++;
       record.candidates.push({ domain: c.domain, sourceType: c.sourceType, outcome: "cached" });
+      shown.push(profile);
       emit({ type: "supplier", profile, cached: true });
     }
 
@@ -155,11 +160,22 @@ export async function runSearch(
         if (!profile || suppliers >= MAX_CANDIDATES) continue;
         suppliers++;
         record.candidates.push({ domain: c.domain, sourceType: c.sourceType, outcome: "cached" });
+        shown.push(profile);
         emit({ type: "supplier", profile, cached: true });
       }
       await processWave(reserves.filter((c) => !cached.has(c.domain)), false);
     } else if (reserves.length > 0) {
       for (const c of reserves) skip(c, "reserve_no_time");
+    }
+
+    if (deps.assess && shown.length > 0 && !signal?.aborted) {
+      stage("assessing");
+      try {
+        emit({ type: "assessment", assessments: await deps.assess(query, shown) });
+      } catch (err) {
+        log("error", { assessment: err instanceof Error ? err.message : String(err) });
+        if (!signal?.aborted) warn("Оценка ИИ недоступна — показан балл по проверенным данным");
+      }
     }
 
     if (signal?.aborted) {
@@ -199,6 +215,7 @@ export async function runSearch(
         if (suppliers >= MAX_CANDIDATES) return skip(candidate, "card_limit");
         suppliers++;
         record.candidates.push({ domain: candidate.domain, sourceType: candidate.sourceType, outcome: "ok" });
+        shown.push(result.profile);
         emit({ type: "supplier", profile: result.profile, cached: false });
         if (deps.cache) {
           await deps.cache.save(result.profile).catch((err) => log("error", `cache save: ${String(err)}`));

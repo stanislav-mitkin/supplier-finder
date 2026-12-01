@@ -172,4 +172,15 @@ describe("runSearch", () => {
     expect(extract).toHaveBeenCalledTimes(8);
     expect(record.candidates.filter((c) => c.outcome === "skipped:reserve_no_time")).toHaveLength(4);
   });
+
+  it("emits the assessment after suppliers and survives its failure", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => page()));
+    const ok = await collect(deps({ assess: async (_q, profiles) => Object.fromEntries(profiles.map((p) => [p.domain, { relevance: "high", reasons: [], risks: [] }])) }));
+    const types = ok.events.map((e) => e.type);
+    expect(types.indexOf("assessment")).toBeGreaterThan(types.lastIndexOf("supplier"));
+
+    const failed = await collect(deps({ assess: async () => { throw new Error("LLM down"); } }));
+    expect(failed.record.status).toBe("completed");
+    expect(failed.events).toContainEqual(expect.objectContaining({ type: "warning", message: expect.stringContaining("Оценка ИИ недоступна") }));
+  });
 });
