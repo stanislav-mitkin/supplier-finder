@@ -1,0 +1,575 @@
+{
+ "vercel_fra1": [
+  {
+   "url": "https://100ing.ru/",
+   "ok": true,
+   "chars": 12000
+  },
+  {
+   "url": "https://abri-kos.ru/",
+   "ok": false,
+   "reason": "timeout",
+   "detail": "The operation was aborted due to timeout"
+  },
+  {
+   "url": "https://agromics.ru/",
+   "ok": true,
+   "chars": 7843
+  },
+  {
+   "url": "https://agroparkspb.ru/",
+   "ok": true,
+   "chars": 9022
+  },
+  {
+   "url": "https://agroru.com/",
+   "ok": true,
+   "chars": 12000
+  },
+  {
+   "url": "https://alligator.market/",
+   "ok": false,
+   "reason": "timeout"
+  },
+  {
+   "url": "https://art-holod.com/",
+   "ok": true,
+   "chars": 2721
+  },
+  {
+   "url": "https://artplast.ru/",
+   "ok": false,
+   "reason": "timeout",
+   "detail": "The operation was aborted due to timeout"
+  },
+  {
+   "url": "https://complexbar.ru/",
+   "ok": false,
+   "reason": "too_large"
+  },
+  {
+   "url": "https://dolina-pryanostej.ru/",
+   "ok": true,
+   "chars": 4129
+  },
+  {
+   "url": "https://foodface.ru/",
+   "ok": false,
+   "reason": "timeout",
+   "detail": "The operation was aborted due to timeout"
+  },
+  {
+   "url": "https://foodretail.ru/",
+   "ok": true,
+   "chars": 7944
+  },
+  {
+   "url": "https://gde.ru/",
+   "ok": true,
+   "chars": 12000
+  },
+  {
+   "url": "https://gostpp.ru/",
+   "ok": false,
+   "reason": "timeout",
+   "detail": "The operation was aborted due to timeout"
+  },
+  {
+   "url": "https://grainboard.ru/",
+   "ok": true,
+   "chars": 8714
+  },
+  {
+   "url": "https://grossfood.ru/",
+   "ok": true,
+   "chars": 12000
+  },
+  {
+   "url": "https://impice.ru/",
+   "ok": false,
+   "reason": "timeout",
+   "detail": "The operation was aborted due to timeout"
+  },
+  {
+   "url": "https://instagram.com/",
+   "ok": false,
+   "reason": "empty"
+  },
+  {
+   "url": "https://interfoodgroup.ru/",
+   "ok": true,
+   "chars": 5843
+  },
+  {
+   "url": "https://kraft-upakovka.ru/",
+   "ok": true,
+   "chars": 12000
+  },
+  {
+   "url": "https://kuntsevo.ru/",
+   "ok": true,
+   "chars": 9830
+  },
+  {
+   "url": "https://meatinfo.ru/",
+   "ok": true,
+   "chars": 11538
+  },
+  {
+   "url": "https://mf-torg.ru/",
+   "ok": true,
+   "chars": 5424
+  },
+  {
+   "url": "https://milco.group/",
+   "ok": true,
+   "chars": 3746
+  },
+  {
+   "url": "https://milknet.biz/",
+   "ok": true,
+   "chars": 9593
+  },
+  {
+   "url": "https://mukomoloff.ru/",
+   "ok": true,
+   "chars": 6821
+  },
+  {
+   "url": "https://mystery.ru/",
+   "ok": true,
+   "chars": 12000
+  },
+  {
+   "url": "https://nevelvend.ru/",
+   "ok": true,
+   "chars": 6090
+  },
+  {
+   "url": "https://nnov.ru/",
+   "ok": true,
+   "chars": 12000
+  },
+  {
+   "url": "https://nuts24.ru/",
+   "ok": true,
+   "chars": 10679
+  },
+  {
+   "url": "https://okolo.market/",
+   "ok": true,
+   "chars": 6022
+  },
+  {
+   "url": "https://opt23.ru/",
+   "ok": true,
+   "chars": 12000
+  },
+  {
+   "url": "https://opti-com.ru/",
+   "ok": false,
+   "reason": "timeout",
+   "detail": "The operation was aborted due to timeout"
+  },
+  {
+   "url": "https://opttorg-nsk.ru/",
+   "ok": false,
+   "reason": "timeout",
+   "detail": "The operation was aborted due to timeout"
+  },
+  {
+   "url": "https://packy.ru/",
+   "ok": false,
+   "reason": "network",
+   "detail": "fetch failed"
+  },
+  {
+   "url": "https://pfpk.ru/",
+   "ok": true,
+   "chars": 12000
+  },
+  {
+   "url": "https://pk39.ru/",
+   "ok": true,
+   "chars": 10973
+  },
+  {
+   "url": "https://regtorg.ru/",
+   "ok": true,
+   "chars": 7902
+  },
+  {
+   "url": "https://rm-pack.ru/",
+   "ok": true,
+   "chars": 10748
+  },
+  {
+   "url": "https://rostov-kovsh.ru/",
+   "ok": true,
+   "chars": 3928
+  },
+  {
+   "url": "https://shafran23.ru/",
+   "ok": false,
+   "reason": "timeout",
+   "detail": "The operation was aborted due to timeout"
+  },
+  {
+   "url": "https://sib-myaso.ru/",
+   "ok": true,
+   "chars": 9777
+  },
+  {
+   "url": "https://skice.ru/",
+   "ok": true,
+   "chars": 11622
+  },
+  {
+   "url": "https://supl.biz/",
+   "ok": false,
+   "reason": "timeout",
+   "detail": "The operation was aborted due to timeout"
+  },
+  {
+   "url": "https://syrnaya-produkciya.ru/",
+   "ok": false,
+   "reason": "timeout",
+   "detail": "The operation was aborted due to timeout"
+  },
+  {
+   "url": "https://tara-tovara.ru/",
+   "ok": true,
+   "chars": 4988
+  },
+  {
+   "url": "https://tara.ru/",
+   "ok": false,
+   "reason": "http",
+   "detail": "401"
+  },
+  {
+   "url": "https://td-zarya.ru/",
+   "ok": true,
+   "chars": 4393
+  },
+  {
+   "url": "https://tradedir.ru/",
+   "ok": true,
+   "chars": 12000
+  },
+  {
+   "url": "https://trial-market.ru/",
+   "ok": false,
+   "reason": "http",
+   "detail": "403"
+  },
+  {
+   "url": "https://u2b.ru/",
+   "ok": false,
+   "reason": "timeout",
+   "detail": "The operation was aborted due to timeout"
+  },
+  {
+   "url": "https://ugagro.com/",
+   "ok": true,
+   "chars": 4988
+  },
+  {
+   "url": "https://upakovkatorg.ru/",
+   "ok": true,
+   "chars": 11112
+  },
+  {
+   "url": "https://uralpack.org/",
+   "ok": false,
+   "reason": "timeout",
+   "detail": "The operation was aborted due to timeout"
+  },
+  {
+   "url": "https://xn----9sbmtacuto8j.xn--p1ai/",
+   "ok": false,
+   "reason": "http",
+   "detail": "403"
+  },
+  {
+   "url": "https://xn--80aapbjoboyoy.xn--p1ai/",
+   "ok": true,
+   "chars": 7443
+  },
+  {
+   "url": "https://xn--80aewhmamjje.xn--p1ai/",
+   "ok": false,
+   "reason": "network",
+   "detail": "fetch failed"
+  },
+  {
+   "url": "https://yagodypv.ru/",
+   "ok": false,
+   "reason": "timeout",
+   "detail": "The operation was aborted due to timeout"
+  },
+  {
+   "url": "https://yopt.org/",
+   "ok": true,
+   "chars": 4876
+  },
+  {
+   "url": "https://zamorozka.ru/",
+   "ok": false,
+   "reason": "timeout",
+   "detail": "The operation was aborted due to timeout"
+  }
+ ],
+ "local": [
+  {
+   "url": "https://100ing.ru/",
+   "ok": true
+  },
+  {
+   "url": "https://abri-kos.ru/",
+   "ok": true
+  },
+  {
+   "url": "https://agromics.ru/",
+   "ok": true
+  },
+  {
+   "url": "https://agroparkspb.ru/",
+   "ok": true
+  },
+  {
+   "url": "https://agroru.com/",
+   "ok": true
+  },
+  {
+   "url": "https://alligator.market/",
+   "ok": false,
+   "reason": "timeout"
+  },
+  {
+   "url": "https://art-holod.com/",
+   "ok": true
+  },
+  {
+   "url": "https://artplast.ru/",
+   "ok": true
+  },
+  {
+   "url": "https://complexbar.ru/",
+   "ok": false,
+   "reason": "too_large"
+  },
+  {
+   "url": "https://dolina-pryanostej.ru/",
+   "ok": true
+  },
+  {
+   "url": "https://foodface.ru/",
+   "ok": true
+  },
+  {
+   "url": "https://foodretail.ru/",
+   "ok": true
+  },
+  {
+   "url": "https://gde.ru/",
+   "ok": true
+  },
+  {
+   "url": "https://gostpp.ru/",
+   "ok": true
+  },
+  {
+   "url": "https://grainboard.ru/",
+   "ok": true
+  },
+  {
+   "url": "https://grossfood.ru/",
+   "ok": true
+  },
+  {
+   "url": "https://impice.ru/",
+   "ok": false,
+   "reason": "timeout"
+  },
+  {
+   "url": "https://instagram.com/",
+   "ok": false,
+   "reason": "empty"
+  },
+  {
+   "url": "https://interfoodgroup.ru/",
+   "ok": true
+  },
+  {
+   "url": "https://kraft-upakovka.ru/",
+   "ok": true
+  },
+  {
+   "url": "https://kuntsevo.ru/",
+   "ok": true
+  },
+  {
+   "url": "https://meatinfo.ru/",
+   "ok": true
+  },
+  {
+   "url": "https://mf-torg.ru/",
+   "ok": true
+  },
+  {
+   "url": "https://milco.group/",
+   "ok": true
+  },
+  {
+   "url": "https://milknet.biz/",
+   "ok": true
+  },
+  {
+   "url": "https://mukomoloff.ru/",
+   "ok": true
+  },
+  {
+   "url": "https://mystery.ru/",
+   "ok": true
+  },
+  {
+   "url": "https://nevelvend.ru/",
+   "ok": true
+  },
+  {
+   "url": "https://nnov.ru/",
+   "ok": true
+  },
+  {
+   "url": "https://nuts24.ru/",
+   "ok": true
+  },
+  {
+   "url": "https://okolo.market/",
+   "ok": true
+  },
+  {
+   "url": "https://opt23.ru/",
+   "ok": true
+  },
+  {
+   "url": "https://opti-com.ru/",
+   "ok": true
+  },
+  {
+   "url": "https://opttorg-nsk.ru/",
+   "ok": false,
+   "reason": "http"
+  },
+  {
+   "url": "https://packy.ru/",
+   "ok": true
+  },
+  {
+   "url": "https://pfpk.ru/",
+   "ok": true
+  },
+  {
+   "url": "https://pk39.ru/",
+   "ok": true
+  },
+  {
+   "url": "https://regtorg.ru/",
+   "ok": true
+  },
+  {
+   "url": "https://rm-pack.ru/",
+   "ok": true
+  },
+  {
+   "url": "https://rostov-kovsh.ru/",
+   "ok": true
+  },
+  {
+   "url": "https://shafran23.ru/",
+   "ok": true
+  },
+  {
+   "url": "https://sib-myaso.ru/",
+   "ok": true
+  },
+  {
+   "url": "https://skice.ru/",
+   "ok": true
+  },
+  {
+   "url": "https://supl.biz/",
+   "ok": false,
+   "reason": "network"
+  },
+  {
+   "url": "https://syrnaya-produkciya.ru/",
+   "ok": false,
+   "reason": "http"
+  },
+  {
+   "url": "https://tara-tovara.ru/",
+   "ok": true
+  },
+  {
+   "url": "https://tara.ru/",
+   "ok": false,
+   "reason": "http"
+  },
+  {
+   "url": "https://td-zarya.ru/",
+   "ok": true
+  },
+  {
+   "url": "https://tradedir.ru/",
+   "ok": true
+  },
+  {
+   "url": "https://trial-market.ru/",
+   "ok": false,
+   "reason": "empty"
+  },
+  {
+   "url": "https://u2b.ru/",
+   "ok": true
+  },
+  {
+   "url": "https://ugagro.com/",
+   "ok": true
+  },
+  {
+   "url": "https://upakovkatorg.ru/",
+   "ok": true
+  },
+  {
+   "url": "https://uralpack.org/",
+   "ok": true
+  },
+  {
+   "url": "https://xn----9sbmtacuto8j.xn--p1ai/",
+   "ok": true
+  },
+  {
+   "url": "https://xn--80aapbjoboyoy.xn--p1ai/",
+   "ok": true
+  },
+  {
+   "url": "https://xn--80aewhmamjje.xn--p1ai/",
+   "ok": false,
+   "reason": "network"
+  },
+  {
+   "url": "https://yagodypv.ru/",
+   "ok": true
+  },
+  {
+   "url": "https://yopt.org/",
+   "ok": true
+  },
+  {
+   "url": "https://zamorozka.ru/",
+   "ok": true
+  }
+ ]
+}

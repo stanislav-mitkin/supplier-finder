@@ -1,0 +1,1969 @@
+{
+  "runAt": "2026-12-01T07:40:24.367Z",
+  "summary": [
+    {
+      "provider": "tavily",
+      "queries": 8,
+      "errors": 0,
+      "candidates": 63,
+      "supplierSites": 53,
+      "aggregators": 10,
+      "fetchOk": "76%",
+      "textAvailable": "79%",
+      "phone": "66%",
+      "email": "48%",
+      "moq": "30%",
+      "price": "66%",
+      "certificate": "70%",
+      "region": "92%",
+      "avgSearchMs": 1524
+    },
+    {
+      "provider": "serper",
+      "queries": 8,
+      "errors": 0,
+      "candidates": 63,
+      "supplierSites": 50,
+      "aggregators": 13,
+      "fetchOk": "73%",
+      "textAvailable": "73%",
+      "phone": "70%",
+      "email": "59%",
+      "moq": "26%",
+      "price": "54%",
+      "certificate": "59%",
+      "region": "76%",
+      "avgSearchMs": 1729
+    }
+  ],
+  "raw": {
+    "tavily": [
+      {
+        "category": "сыр моцарелла",
+        "region": "Казань",
+        "rawHits": 9,
+        "searchMs": 2850,
+        "candidates": [
+          {
+            "domain": "avito.ru",
+            "sourceType": "aggregator",
+            "fetched": false,
+            "fetchFailure": "http:429",
+            "usedProviderContent": false,
+            "signals": {
+              "phone": false,
+              "email": false,
+              "moq": false,
+              "price": false,
+              "certificate": false
+            },
+            "regionMentioned": false
+          },
+          {
+            "domain": "gostpp.ru",
+            "sourceType": "supplier_site",
+            "fetched": true,
+            "usedProviderContent": false,
+            "signals": {
+              "phone": true,
+              "email": false,
+              "moq": false,
+              "price": true,
+              "certificate": true
+            },
+            "regionMentioned": true
+          },
+          {
+            "domain": "regtorg.ru",
+            "sourceType": "supplier_site",
+            "fetched": true,
+            "usedProviderContent": false,
+            "signals": {
+              "phone": false,
+              "email": false,
+              "moq": false,
+              "price": true,
+              "certificate": true
+            },
+            "regionMentioned": true
+          },
+          {
+            "domain": "alligator.market",
+            "sourceType": "supplier_site",
+            "fetched": true,
+            "usedProviderContent": false,
+            "signals": {
+              "phone": false,
+              "email": true,
+              "moq": false,
+              "price": true,
+              "certificate": true
+            },
+            "regionMentioned": true
+          },
+          {
+            "domain": "tradedir.ru",
+            "sourceType": "supplier_site",
+            "fetched": true,
+            "usedProviderContent": false,
+            "signals": {
+              "phone": false,
+              "email": false,
+              "moq": false,
+              "price": true,
+              "certificate": true
+            },
+            "regionMentioned": true
+          },
+          {
+            "domain": "syrnaya-produkciya.ru",
+            "sourceType": "supplier_site",
+            "fetched": false,
+            "fetchFailure": "http:403",
+            "usedProviderContent": false,
+            "signals": {
+              "phone": false,
+              "email": false,
+              "moq": false,
+              "price": false,
+              "certificate": false
+            },
+            "regionMentioned": false
+          },
+          {
+            "domain": "milknet.biz",
+            "sourceType": "supplier_site",
+            "fetched": true,
+            "usedProviderContent": false,
+            "signals": {
+              "phone": false,
+              "email": false,
+              "moq": true,
+              "price": true,
+              "certificate": true
+            },
+            "regionMentioned": true
+          }
+        ]
+      },
+      {
+        "category": "мясо говядина полутуши",
+        "region": "Новосибирск",
+        "rawHits": 9,
+        "searchMs": 1292,
+        "candidates": [
+          {
+            "domain": "regtorg.ru",
+            "sourceType": "supplier_site",
+            "fetched": true,
+            "usedProviderContent": false,
+            "signals": {
+              "phone": false,
+              "email": false,
+              "moq": true,
+              "price": true,
+              "certificate": true
+            },
+            "regionMentioned": true
+          },
+          {
+            "domain": "meatinfo.ru",
+            "sourceType": "supplier_site",
+            "fetched": true,
+            "usedProviderContent": false,
+            "signals": {
+              "phone": true,
+              "email": false,
+              "moq": false,
+              "price": true,
+              "certificate": true
+            },
+            "regionMentioned": true
+          },
+          {
+            "domain": "avito.ru",
+            "sourceType": "aggregator",
+            "fetched": false,
+            "fetchFailure": "http:429",
+            "usedProviderContent": false,
+            "signals": {
+              "phone": false,
+              "email": false,
+              "moq": false,
+              "price": false,
+              "certificate": false
+            },
+            "regionMentioned": false
+          },
+          {
+            "domain": "agroserver.ru",
+            "sourceType": "aggregator",
+            "fetched": true,
+            "usedProviderContent": false,
+            "signals": {
+              "phone": true,
+              "email": true,
+              "moq": true,
+              "price": true,
+              "certificate": true
+            },
+            "regionMentioned": true
+          },
+          {
+            "domain": "foodretail.ru",
+            "sourceType": "supplier_site",
+            "fetched": true,
+            "usedProviderContent": false,
+            "signals": {
+              "phone": true,
+              "email": false,
+              "moq": true,
+              "price": true,
+              "certificate": true
+            },
+            "regionMentioned": true
+          },
+          {
+            "domain": "sib-myaso.ru",
+            "sourceType": "supplier_site",
+            "fetched": true,
+            "usedProviderContent": false,
+            "signals": {
+              "phone": true,
+              "email": true,
+              "moq": true,
+              "price": true,
+              "certificate": true
+            },
+            "regionMentioned": true
+          },
+          {
+            "domain": "opttorg-nsk.ru",
+            "sourceType": "supplier_site",
+            "fetched": false,
+            "fetchFailure": "http:403",
+            "usedProviderContent": false,
+            "signals": {
+              "phone": false,
+              "email": false,
+              "moq": false,
+              "price": false,
+              "certificate": false
+            },
+            "regionMentioned": false
+          },
+          {
+            "domain": "grossfood.ru",
+            "sourceType": "supplier_site",
+            "fetched": true,
+            "usedProviderContent": false,
+            "signals": {
+              "phone": true,
+              "email": false,
+              "moq": false,
+              "price": true,
+              "certificate": true
+            },
+            "regionMentioned": true
+          }
+        ]
+      },
+      {
+        "category": "крафт-упаковка для еды",
+        "region": "Екатеринбург",
+        "rawHits": 9,
+        "searchMs": 1881,
+        "candidates": [
+          {
+            "domain": "trial-market.ru",
+            "sourceType": "supplier_site",
+            "fetched": false,
+            "fetchFailure": "empty",
+            "usedProviderContent": true,
+            "signals": {
+              "phone": true,
+              "email": false,
+              "moq": false,
+              "price": true,
+              "certificate": true
+            },
+            "regionMentioned": true
+          },
+          {
+            "domain": "kraft-upakovka.ru",
+            "sourceType": "supplier_site",
+            "fetched": true,
+            "usedProviderContent": false,
+            "signals": {
+              "phone": true,
+              "email": true,
+              "moq": true,
+              "price": false,
+              "certificate": false
+            },
+            "regionMentioned": true
+          },
+          {
+            "domain": "2gis.ru",
+            "sourceType": "aggregator",
+            "fetched": true,
+            "usedProviderContent": false,
+            "signals": {
+              "phone": false,
+              "email": false,
+              "moq": false,
+              "price": false,
+              "certificate": false
+            },
+            "regionMentioned": false
+          },
+          {
+            "domain": "u2b.ru",
+            "sourceType": "supplier_site",
+            "fetched": true,
+            "usedProviderContent": false,
+            "signals": {
+              "phone": true,
+              "email": true,
+              "moq": false,
+              "price": true,
+              "certificate": true
+            },
+            "regionMentioned": true
+          },
+          {
+            "domain": "foodface.ru",
+            "sourceType": "supplier_site",
+            "fetched": true,
+            "usedProviderContent": false,
+            "signals": {
+              "phone": true,
+              "email": true,
+              "moq": false,
+              "price": true,
+              "certificate": false
+            },
+            "regionMentioned": true
+          },
+          {
+            "domain": "rm-pack.ru",
+            "sourceType": "supplier_site",
+            "fetched": true,
+            "usedProviderContent": false,
+            "signals": {
+              "phone": true,
+              "email": true,
+              "moq": false,
+              "price": true,
+              "certificate": true
+            },
+            "regionMentioned": true
+          },
+          {
+            "domain": "uralpack.org",
+            "sourceType": "supplier_site",
+            "fetched": false,
+            "fetchFailure": "timeout:The operation was aborted due to timeout",
+            "usedProviderContent": false,
+            "signals": {
+              "phone": false,
+              "email": false,
+              "moq": false,
+              "price": false,
+              "certificate": false
+            },
+            "regionMentioned": false
+          },
+          {
+            "domain": "xn--80aapbjoboyoy.xn--p1ai",
+            "sourceType": "supplier_site",
+            "fetched": true,
+            "usedProviderContent": false,
+            "signals": {
+              "phone": true,
+              "email": true,
+              "moq": false,
+              "price": true,
+              "certificate": true
+            },
+            "regionMentioned": true
+          }
+        ]
+      },
+      {
+        "category": "замороженные овощи",
+        "region": "Москва",
+        "rawHits": 9,
+        "searchMs": 1937,
+        "candidates": [
+          {
+            "domain": "skice.ru",
+            "sourceType": "supplier_site",
+            "fetched": false,
+            "fetchFailure": "http:404",
+            "usedProviderContent": false,
+            "signals": {
+              "phone": false,
+              "email": false,
+              "moq": false,
+              "price": false,
+              "certificate": false
+            },
+            "regionMentioned": false
+          },
+          {
+            "domain": "agromics.ru",
+            "sourceType": "supplier_site",
+            "fetched": true,
+            "usedProviderContent": false,
+            "signals": {
+              "phone": true,
+              "email": true,
+              "moq": false,
+              "price": true,
+              "certificate": false
+            },
+            "regionMentioned": true
+          },
+          {
+            "domain": "mf-torg.ru",
+            "sourceType": "supplier_site",
+            "fetched": true,
+            "usedProviderContent": false,
+            "signals": {
+              "phone": true,
+              "email": true,
+              "moq": false,
+              "price": true,
+              "certificate": true
+            },
+            "regionMentioned": true
+          },
+          {
+            "domain": "kuntsevo.ru",
+            "sourceType": "supplier_site",
+            "fetched": true,
+            "usedProviderContent": false,
+            "signals": {
+              "phone": true,
+              "email": true,
+              "moq": false,
+              "price": false,
+              "certificate": true
+            },
+            "regionMentioned": true
+          },
+          {
+            "domain": "zamorozka.ru",
+            "sourceType": "supplier_site",
+            "fetched": true,
+            "usedProviderContent": false,
+            "signals": {
+              "phone": true,
+              "email": false,
+              "moq": true,
+              "price": false,
+              "certificate": false
+            },
+            "regionMentioned": true
+          },
+          {
+            "domain": "art-holod.com",
+            "sourceType": "supplier_site",
+            "fetched": true,
+            "usedProviderContent": false,
+            "signals": {
+              "phone": true,
+              "email": true,
+              "moq": false,
+              "price": false,
+              "certificate": false
+            },
+            "regionMentioned": true
+          },
+          {
+            "domain": "abri-kos.ru",
+            "sourceType": "supplier_site",
+            "fetched": true,
+            "usedProviderContent": false,
+            "signals": {
+              "phone": false,
+              "email": false,
+              "moq": true,
+              "price": true,
+              "certificate": true
+            },
+            "regionMentioned": true
+          },
+          {
+            "domain": "alligator.market",
+            "sourceType": "supplier_site",
+            "fetched": true,
+            "usedProviderContent": false,
+            "signals": {
+              "phone": false,
+              "email": true,
+              "moq": false,
+              "price": true,
+              "certificate": true
+            },
+            "regionMentioned": true
+          }
+        ]
+      },
+      {
+        "category": "специи и приправы",
+        "region": "Краснодар",
+        "rawHits": 9,
+        "searchMs": 979,
+        "candidates": [
+          {
+            "domain": "mukomoloff.ru",
+            "sourceType": "supplier_site",
+            "fetched": true,
+            "usedProviderContent": false,
+            "signals": {
+              "phone": true,
+              "email": true,
+              "moq": false,
+              "price": false,
+              "certificate": true
+            },
+            "regionMentioned": true
+          },
+          {
+            "domain": "pulscen.ru",
+            "sourceType": "aggregator",
+            "fetched": false,
+            "fetchFailure": "http:403",
+            "usedProviderContent": false,
+            "signals": {
+              "phone": false,
+              "email": false,
+              "moq": false,
+              "price": false,
+              "certificate": false
+            },
+            "regionMentioned": false
+          },
+          {
+            "domain": "yopt.org",
+            "sourceType": "supplier_site",
+            "fetched": true,
+            "usedProviderContent": false,
+            "signals": {
+              "phone": false,
+              "email": false,
+              "moq": false,
+              "price": false,
+              "certificate": false
+            },
+            "regionMentioned": true
+          },
+          {
+            "domain": "shafran23.ru",
+            "sourceType": "supplier_site",
+            "fetched": true,
+            "usedProviderContent": false,
+            "signals": {
+              "phone": true,
+              "email": true,
+              "moq": false,
+              "price": false,
+              "certificate": false
+            },
+            "regionMentioned": true
+          },
+          {
+            "domain": "ugagro.com",
+            "sourceType": "supplier_site",
+            "fetched": false,
+            "fetchFailure": "http:404",
+            "usedProviderContent": false,
+            "signals": {
+              "phone": false,
+              "email": false,
+              "moq": false,
+              "price": false,
+              "certificate": false
+            },
+            "regionMentioned": false
+          },
+          {
+            "domain": "opt23.ru",
+            "sourceType": "supplier_site",
+            "fetched": false,
+            "fetchFailure": "empty",
+            "usedProviderContent": false,
+            "signals": {
+              "phone": false,
+              "email": false,
+              "moq": false,
+              "price": false,
+              "certificate": false
+            },
+            "regionMentioned": false
+          },
+          {
+            "domain": "nuts24.ru",
+            "sourceType": "supplier_site",
+            "fetched": true,
+            "usedProviderContent": false,
+            "signals": {
+              "phone": true,
+              "email": false,
+              "moq": false,
+              "price": true,
+              "certificate": false
+            },
+            "regionMentioned": true
+          },
+          {
+            "domain": "2gis.ru",
+            "sourceType": "aggregator",
+            "fetched": true,
+            "usedProviderContent": false,
+            "signals": {
+              "phone": false,
+              "email": false,
+              "moq": false,
+              "price": false,
+              "certificate": false
+            },
+            "regionMentioned": false
+          }
+        ]
+      },
+      {
+        "category": "мука пшеничная высший сорт",
+        "region": "Ростов-на-Дону",
+        "rawHits": 9,
+        "searchMs": 1003,
+        "candidates": [
+          {
+            "domain": "regtorg.ru",
+            "sourceType": "supplier_site",
+            "fetched": true,
+            "usedProviderContent": false,
+            "signals": {
+              "phone": false,
+              "email": false,
+              "moq": false,
+              "price": true,
+              "certificate": true
+            },
+            "regionMentioned": true
+          },
+          {
+            "domain": "pulscen.ru",
+            "sourceType": "aggregator",
+            "fetched": false,
+            "fetchFailure": "http:403",
+            "usedProviderContent": false,
+            "signals": {
+              "phone": false,
+              "email": false,
+              "moq": false,
+              "price": false,
+              "certificate": false
+            },
+            "regionMentioned": false
+          },
+          {
+            "domain": "grainboard.ru",
+            "sourceType": "supplier_site",
+            "fetched": true,
+            "usedProviderContent": false,
+            "signals": {
+              "phone": false,
+              "email": false,
+              "moq": true,
+              "price": true,
+              "certificate": true
+            },
+            "regionMentioned": true
+          },
+          {
+            "domain": "agroserver.ru",
+            "sourceType": "aggregator",
+            "fetched": true,
+            "usedProviderContent": false,
+            "signals": {
+              "phone": true,
+              "email": false,
+              "moq": true,
+              "price": true,
+              "certificate": true
+            },
+            "regionMentioned": true
+          },
+          {
+            "domain": "rostov-kovsh.ru",
+            "sourceType": "supplier_site",
+            "fetched": true,
+            "usedProviderContent": false,
+            "signals": {
+              "phone": true,
+              "email": true,
+              "moq": false,
+              "price": false,
+              "certificate": true
+            },
+            "regionMentioned": true
+          },
+          {
+            "domain": "mukomoloff.ru",
+            "sourceType": "supplier_site",
+            "fetched": true,
+            "usedProviderContent": false,
+            "signals": {
+              "phone": true,
+              "email": true,
+              "moq": false,
+              "price": false,
+              "certificate": true
+            },
+            "regionMentioned": true
+          },
+          {
+            "domain": "okolo.market",
+            "sourceType": "supplier_site",
+            "fetched": true,
+            "usedProviderContent": false,
+            "signals": {
+              "phone": true,
+              "email": true,
+              "moq": false,
+              "price": false,
+              "certificate": false
+            },
+            "regionMentioned": true
+          },
+          {
+            "domain": "xn--80aewhmamjje.xn--p1ai",
+            "sourceType": "supplier_site",
+            "fetched": true,
+            "usedProviderContent": false,
+            "signals": {
+              "phone": true,
+              "email": true,
+              "moq": false,
+              "price": false,
+              "certificate": true
+            },
+            "regionMentioned": true
+          }
+        ]
+      },
+      {
+        "category": "молоко сухое",
+        "region": "Санкт-Петербург",
+        "rawHits": 9,
+        "searchMs": 1040,
+        "candidates": [
+          {
+            "domain": "milknet.biz",
+            "sourceType": "supplier_site",
+            "fetched": true,
+            "usedProviderContent": false,
+            "signals": {
+              "phone": false,
+              "email": false,
+              "moq": true,
+              "price": true,
+              "certificate": true
+            },
+            "regionMentioned": true
+          },
+          {
+            "domain": "agroru.com",
+            "sourceType": "supplier_site",
+            "fetched": true,
+            "usedProviderContent": false,
+            "signals": {
+              "phone": false,
+              "email": false,
+              "moq": false,
+              "price": true,
+              "certificate": true
+            },
+            "regionMentioned": true
+          },
+          {
+            "domain": "tradedir.ru",
+            "sourceType": "supplier_site",
+            "fetched": true,
+            "usedProviderContent": false,
+            "signals": {
+              "phone": true,
+              "email": false,
+              "moq": true,
+              "price": true,
+              "certificate": true
+            },
+            "regionMentioned": true
+          },
+          {
+            "domain": "agroserver.ru",
+            "sourceType": "aggregator",
+            "fetched": true,
+            "usedProviderContent": false,
+            "signals": {
+              "phone": true,
+              "email": false,
+              "moq": true,
+              "price": true,
+              "certificate": true
+            },
+            "regionMentioned": true
+          },
+          {
+            "domain": "supl.biz",
+            "sourceType": "supplier_site",
+            "fetched": false,
+            "fetchFailure": "network:fetch failed",
+            "usedProviderContent": false,
+            "signals": {
+              "phone": false,
+              "email": false,
+              "moq": false,
+              "price": false,
+              "certificate": false
+            },
+            "regionMentioned": false
+          },
+          {
+            "domain": "mukomoloff.ru",
+            "sourceType": "supplier_site",
+            "fetched": true,
+            "usedProviderContent": false,
+            "signals": {
+              "phone": true,
+              "email": true,
+              "moq": false,
+              "price": false,
+              "certificate": true
+            },
+            "regionMentioned": true
+          },
+          {
+            "domain": "alligator.market",
+            "sourceType": "supplier_site",
+            "fetched": true,
+            "usedProviderContent": false,
+            "signals": {
+              "phone": false,
+              "email": true,
+              "moq": false,
+              "price": true,
+              "certificate": false
+            },
+            "regionMentioned": true
+          },
+          {
+            "domain": "regtorg.ru",
+            "sourceType": "supplier_site",
+            "fetched": true,
+            "usedProviderContent": false,
+            "signals": {
+              "phone": false,
+              "email": false,
+              "moq": true,
+              "price": true,
+              "certificate": true
+            },
+            "regionMentioned": true
+          }
+        ]
+      },
+      {
+        "category": "одноразовая посуда для кафе",
+        "region": "Нижний Новгород",
+        "rawHits": 9,
+        "searchMs": 1211,
+        "candidates": [
+          {
+            "domain": "mystery.ru",
+            "sourceType": "supplier_site",
+            "fetched": true,
+            "usedProviderContent": false,
+            "signals": {
+              "phone": true,
+              "email": true,
+              "moq": false,
+              "price": true,
+              "certificate": true
+            },
+            "regionMentioned": true
+          },
+          {
+            "domain": "trial-market.ru",
+            "sourceType": "supplier_site",
+            "fetched": false,
+            "fetchFailure": "empty",
+            "usedProviderContent": true,
+            "signals": {
+              "phone": true,
+              "email": false,
+              "moq": false,
+              "price": true,
+              "certificate": true
+            },
+            "regionMentioned": true
+          },
+          {
+            "domain": "tara.ru",
+            "sourceType": "supplier_site",
+            "fetched": false,
+            "fetchFailure": "http:401",
+            "usedProviderContent": false,
+            "signals": {
+              "phone": false,
+              "email": false,
+              "moq": false,
+              "price": false,
+              "certificate": false
+            },
+            "regionMentioned": false
+          },
+          {
+            "domain": "2gis.ru",
+            "sourceType": "aggregator",
+            "fetched": true,
+            "usedProviderContent": false,
+            "signals": {
+              "phone": false,
+              "email": false,
+              "moq": false,
+              "price": false,
+              "certificate": false
+            },
+            "regionMentioned": false
+          },
+          {
+            "domain": "nnov.ru",
+            "sourceType": "supplier_site",
+            "fetched": true,
+            "usedProviderContent": false,
+            "signals": {
+              "phone": true,
+              "email": true,
+              "moq": false,
+              "price": true,
+              "certificate": false
+            },
+            "regionMentioned": true
+          },
+          {
+            "domain": "complexbar.ru",
+            "sourceType": "supplier_site",
+            "fetched": false,
+            "fetchFailure": "http:503",
+            "usedProviderContent": false,
+            "signals": {
+              "phone": false,
+              "email": false,
+              "moq": false,
+              "price": false,
+              "certificate": false
+            },
+            "regionMentioned": false
+          },
+          {
+            "domain": "artplast.ru",
+            "sourceType": "supplier_site",
+            "fetched": true,
+            "usedProviderContent": false,
+            "signals": {
+              "phone": true,
+              "email": false,
+              "moq": false,
+              "price": false,
+              "certificate": true
+            },
+            "regionMentioned": false
+          },
+          {
+            "domain": "upakovkatorg.ru",
+            "sourceType": "supplier_site",
+            "fetched": true,
+            "usedProviderContent": false,
+            "signals": {
+              "phone": true,
+              "email": true,
+              "moq": true,
+              "price": false,
+              "certificate": false
+            },
+            "regionMentioned": true
+          }
+        ]
+      }
+    ],
+    "serper": [
+      {
+        "category": "сыр моцарелла",
+        "region": "Казань",
+        "rawHits": 9,
+        "searchMs": 2033,
+        "candidates": [
+          {
+            "domain": "milknet.biz",
+            "sourceType": "supplier_site",
+            "fetched": true,
+            "usedProviderContent": false,
+            "signals": {
+              "phone": false,
+              "email": false,
+              "moq": true,
+              "price": true,
+              "certificate": true
+            },
+            "regionMentioned": true
+          },
+          {
+            "domain": "agroserver.ru",
+            "sourceType": "aggregator",
+            "fetched": true,
+            "usedProviderContent": false,
+            "signals": {
+              "phone": false,
+              "email": false,
+              "moq": false,
+              "price": false,
+              "certificate": true
+            },
+            "regionMentioned": true
+          },
+          {
+            "domain": "alligator.market",
+            "sourceType": "supplier_site",
+            "fetched": true,
+            "usedProviderContent": false,
+            "signals": {
+              "phone": false,
+              "email": true,
+              "moq": false,
+              "price": true,
+              "certificate": false
+            },
+            "regionMentioned": true
+          },
+          {
+            "domain": "supl.biz",
+            "sourceType": "supplier_site",
+            "fetched": false,
+            "fetchFailure": "network:fetch failed",
+            "usedProviderContent": false,
+            "signals": {
+              "phone": false,
+              "email": false,
+              "moq": false,
+              "price": false,
+              "certificate": false
+            },
+            "regionMentioned": false
+          },
+          {
+            "domain": "instagram.com",
+            "sourceType": "supplier_site",
+            "fetched": false,
+            "fetchFailure": "empty",
+            "usedProviderContent": false,
+            "signals": {
+              "phone": false,
+              "email": false,
+              "moq": false,
+              "price": false,
+              "certificate": false
+            },
+            "regionMentioned": false
+          },
+          {
+            "domain": "interfoodgroup.ru",
+            "sourceType": "supplier_site",
+            "fetched": true,
+            "usedProviderContent": false,
+            "signals": {
+              "phone": true,
+              "email": true,
+              "moq": true,
+              "price": true,
+              "certificate": false
+            },
+            "regionMentioned": false
+          },
+          {
+            "domain": "xn----9sbmtacuto8j.xn--p1ai",
+            "sourceType": "supplier_site",
+            "fetched": true,
+            "usedProviderContent": false,
+            "signals": {
+              "phone": true,
+              "email": true,
+              "moq": false,
+              "price": true,
+              "certificate": true
+            },
+            "regionMentioned": false
+          },
+          {
+            "domain": "milco.group",
+            "sourceType": "supplier_site",
+            "fetched": true,
+            "usedProviderContent": false,
+            "signals": {
+              "phone": true,
+              "email": false,
+              "moq": true,
+              "price": false,
+              "certificate": true
+            },
+            "regionMentioned": true
+          }
+        ]
+      },
+      {
+        "category": "мясо говядина полутуши",
+        "region": "Новосибирск",
+        "rawHits": 9,
+        "searchMs": 1157,
+        "candidates": [
+          {
+            "domain": "meatinfo.ru",
+            "sourceType": "supplier_site",
+            "fetched": true,
+            "usedProviderContent": false,
+            "signals": {
+              "phone": false,
+              "email": false,
+              "moq": true,
+              "price": true,
+              "certificate": true
+            },
+            "regionMentioned": true
+          },
+          {
+            "domain": "opttorg-nsk.ru",
+            "sourceType": "supplier_site",
+            "fetched": false,
+            "fetchFailure": "http:403",
+            "usedProviderContent": false,
+            "signals": {
+              "phone": false,
+              "email": false,
+              "moq": false,
+              "price": false,
+              "certificate": false
+            },
+            "regionMentioned": false
+          },
+          {
+            "domain": "regtorg.ru",
+            "sourceType": "supplier_site",
+            "fetched": true,
+            "usedProviderContent": false,
+            "signals": {
+              "phone": false,
+              "email": false,
+              "moq": true,
+              "price": true,
+              "certificate": true
+            },
+            "regionMentioned": true
+          },
+          {
+            "domain": "sib-myaso.ru",
+            "sourceType": "supplier_site",
+            "fetched": true,
+            "usedProviderContent": false,
+            "signals": {
+              "phone": true,
+              "email": true,
+              "moq": true,
+              "price": true,
+              "certificate": true
+            },
+            "regionMentioned": true
+          },
+          {
+            "domain": "pulscen.ru",
+            "sourceType": "aggregator",
+            "fetched": false,
+            "fetchFailure": "http:403",
+            "usedProviderContent": false,
+            "signals": {
+              "phone": false,
+              "email": false,
+              "moq": false,
+              "price": false,
+              "certificate": false
+            },
+            "regionMentioned": false
+          },
+          {
+            "domain": "grossfood.ru",
+            "sourceType": "supplier_site",
+            "fetched": true,
+            "usedProviderContent": false,
+            "signals": {
+              "phone": true,
+              "email": false,
+              "moq": false,
+              "price": true,
+              "certificate": true
+            },
+            "regionMentioned": true
+          },
+          {
+            "domain": "agroserver.ru",
+            "sourceType": "aggregator",
+            "fetched": true,
+            "usedProviderContent": false,
+            "signals": {
+              "phone": false,
+              "email": false,
+              "moq": false,
+              "price": false,
+              "certificate": true
+            },
+            "regionMentioned": false
+          },
+          {
+            "domain": "avito.ru",
+            "sourceType": "aggregator",
+            "fetched": false,
+            "fetchFailure": "http:429",
+            "usedProviderContent": false,
+            "signals": {
+              "phone": false,
+              "email": false,
+              "moq": false,
+              "price": false,
+              "certificate": false
+            },
+            "regionMentioned": false
+          }
+        ]
+      },
+      {
+        "category": "крафт-упаковка для еды",
+        "region": "Екатеринбург",
+        "rawHits": 9,
+        "searchMs": 1841,
+        "candidates": [
+          {
+            "domain": "kraft-upakovka.ru",
+            "sourceType": "supplier_site",
+            "fetched": true,
+            "usedProviderContent": false,
+            "signals": {
+              "phone": true,
+              "email": true,
+              "moq": true,
+              "price": false,
+              "certificate": false
+            },
+            "regionMentioned": true
+          },
+          {
+            "domain": "trial-market.ru",
+            "sourceType": "supplier_site",
+            "fetched": false,
+            "fetchFailure": "empty",
+            "usedProviderContent": false,
+            "signals": {
+              "phone": false,
+              "email": false,
+              "moq": false,
+              "price": false,
+              "certificate": false
+            },
+            "regionMentioned": false
+          },
+          {
+            "domain": "u2b.ru",
+            "sourceType": "supplier_site",
+            "fetched": true,
+            "usedProviderContent": false,
+            "signals": {
+              "phone": true,
+              "email": true,
+              "moq": false,
+              "price": true,
+              "certificate": false
+            },
+            "regionMentioned": true
+          },
+          {
+            "domain": "packy.ru",
+            "sourceType": "supplier_site",
+            "fetched": false,
+            "fetchFailure": "network:fetch failed",
+            "usedProviderContent": false,
+            "signals": {
+              "phone": false,
+              "email": false,
+              "moq": false,
+              "price": false,
+              "certificate": false
+            },
+            "regionMentioned": false
+          },
+          {
+            "domain": "tara-tovara.ru",
+            "sourceType": "supplier_site",
+            "fetched": true,
+            "usedProviderContent": false,
+            "signals": {
+              "phone": true,
+              "email": true,
+              "moq": false,
+              "price": true,
+              "certificate": false
+            },
+            "regionMentioned": true
+          },
+          {
+            "domain": "uralpack.org",
+            "sourceType": "supplier_site",
+            "fetched": false,
+            "fetchFailure": "timeout:The operation was aborted due to timeout",
+            "usedProviderContent": false,
+            "signals": {
+              "phone": false,
+              "email": false,
+              "moq": false,
+              "price": false,
+              "certificate": false
+            },
+            "regionMentioned": false
+          },
+          {
+            "domain": "artplast.ru",
+            "sourceType": "supplier_site",
+            "fetched": true,
+            "usedProviderContent": false,
+            "signals": {
+              "phone": true,
+              "email": false,
+              "moq": false,
+              "price": false,
+              "certificate": true
+            },
+            "regionMentioned": true
+          },
+          {
+            "domain": "foodface.ru",
+            "sourceType": "supplier_site",
+            "fetched": true,
+            "usedProviderContent": false,
+            "signals": {
+              "phone": true,
+              "email": true,
+              "moq": false,
+              "price": false,
+              "certificate": false
+            },
+            "regionMentioned": true
+          }
+        ]
+      },
+      {
+        "category": "замороженные овощи",
+        "region": "Москва",
+        "rawHits": 9,
+        "searchMs": 2525,
+        "candidates": [
+          {
+            "domain": "pk39.ru",
+            "sourceType": "supplier_site",
+            "fetched": true,
+            "usedProviderContent": false,
+            "signals": {
+              "phone": true,
+              "email": true,
+              "moq": false,
+              "price": false,
+              "certificate": false
+            },
+            "regionMentioned": false
+          },
+          {
+            "domain": "skice.ru",
+            "sourceType": "supplier_site",
+            "fetched": true,
+            "usedProviderContent": false,
+            "signals": {
+              "phone": true,
+              "email": true,
+              "moq": false,
+              "price": false,
+              "certificate": true
+            },
+            "regionMentioned": true
+          },
+          {
+            "domain": "okolo.market",
+            "sourceType": "supplier_site",
+            "fetched": true,
+            "usedProviderContent": false,
+            "signals": {
+              "phone": true,
+              "email": true,
+              "moq": false,
+              "price": false,
+              "certificate": false
+            },
+            "regionMentioned": true
+          },
+          {
+            "domain": "agroserver.ru",
+            "sourceType": "aggregator",
+            "fetched": false,
+            "fetchFailure": "http:503",
+            "usedProviderContent": false,
+            "signals": {
+              "phone": false,
+              "email": false,
+              "moq": false,
+              "price": false,
+              "certificate": false
+            },
+            "regionMentioned": false
+          },
+          {
+            "domain": "yagodypv.ru",
+            "sourceType": "supplier_site",
+            "fetched": true,
+            "usedProviderContent": false,
+            "signals": {
+              "phone": true,
+              "email": true,
+              "moq": false,
+              "price": false,
+              "certificate": true
+            },
+            "regionMentioned": false
+          },
+          {
+            "domain": "agroparkspb.ru",
+            "sourceType": "supplier_site",
+            "fetched": true,
+            "usedProviderContent": false,
+            "signals": {
+              "phone": true,
+              "email": true,
+              "moq": false,
+              "price": true,
+              "certificate": true
+            },
+            "regionMentioned": false
+          },
+          {
+            "domain": "optlist.ru",
+            "sourceType": "aggregator",
+            "fetched": true,
+            "usedProviderContent": false,
+            "signals": {
+              "phone": false,
+              "email": false,
+              "moq": false,
+              "price": false,
+              "certificate": false
+            },
+            "regionMentioned": false
+          },
+          {
+            "domain": "impice.ru",
+            "sourceType": "supplier_site",
+            "fetched": false,
+            "fetchFailure": "timeout:The operation was aborted due to timeout",
+            "usedProviderContent": false,
+            "signals": {
+              "phone": false,
+              "email": false,
+              "moq": false,
+              "price": false,
+              "certificate": false
+            },
+            "regionMentioned": false
+          }
+        ]
+      },
+      {
+        "category": "специи и приправы",
+        "region": "Краснодар",
+        "rawHits": 9,
+        "searchMs": 1900,
+        "candidates": [
+          {
+            "domain": "mukomoloff.ru",
+            "sourceType": "supplier_site",
+            "fetched": true,
+            "usedProviderContent": false,
+            "signals": {
+              "phone": true,
+              "email": true,
+              "moq": false,
+              "price": false,
+              "certificate": true
+            },
+            "regionMentioned": true
+          },
+          {
+            "domain": "ugagro.com",
+            "sourceType": "supplier_site",
+            "fetched": true,
+            "usedProviderContent": false,
+            "signals": {
+              "phone": true,
+              "email": true,
+              "moq": false,
+              "price": true,
+              "certificate": false
+            },
+            "regionMentioned": true
+          },
+          {
+            "domain": "nuts24.ru",
+            "sourceType": "supplier_site",
+            "fetched": true,
+            "usedProviderContent": false,
+            "signals": {
+              "phone": true,
+              "email": false,
+              "moq": false,
+              "price": true,
+              "certificate": false
+            },
+            "regionMentioned": true
+          },
+          {
+            "domain": "2gis.ru",
+            "sourceType": "aggregator",
+            "fetched": true,
+            "usedProviderContent": false,
+            "signals": {
+              "phone": false,
+              "email": false,
+              "moq": false,
+              "price": false,
+              "certificate": false
+            },
+            "regionMentioned": false
+          },
+          {
+            "domain": "pulscen.ru",
+            "sourceType": "aggregator",
+            "fetched": false,
+            "fetchFailure": "http:403",
+            "usedProviderContent": false,
+            "signals": {
+              "phone": false,
+              "email": false,
+              "moq": false,
+              "price": false,
+              "certificate": false
+            },
+            "regionMentioned": false
+          },
+          {
+            "domain": "opt23.ru",
+            "sourceType": "supplier_site",
+            "fetched": true,
+            "usedProviderContent": false,
+            "signals": {
+              "phone": true,
+              "email": true,
+              "moq": false,
+              "price": true,
+              "certificate": true
+            },
+            "regionMentioned": true
+          },
+          {
+            "domain": "yopt.org",
+            "sourceType": "supplier_site",
+            "fetched": true,
+            "usedProviderContent": false,
+            "signals": {
+              "phone": false,
+              "email": false,
+              "moq": false,
+              "price": false,
+              "certificate": false
+            },
+            "regionMentioned": true
+          },
+          {
+            "domain": "dolina-pryanostej.ru",
+            "sourceType": "supplier_site",
+            "fetched": true,
+            "usedProviderContent": false,
+            "signals": {
+              "phone": true,
+              "email": true,
+              "moq": false,
+              "price": true,
+              "certificate": false
+            },
+            "regionMentioned": true
+          }
+        ]
+      },
+      {
+        "category": "мука пшеничная высший сорт",
+        "region": "Ростов-на-Дону",
+        "rawHits": 9,
+        "searchMs": 1143,
+        "candidates": [
+          {
+            "domain": "mukomoloff.ru",
+            "sourceType": "supplier_site",
+            "fetched": true,
+            "usedProviderContent": false,
+            "signals": {
+              "phone": true,
+              "email": true,
+              "moq": false,
+              "price": false,
+              "certificate": true
+            },
+            "regionMentioned": true
+          },
+          {
+            "domain": "pulscen.ru",
+            "sourceType": "aggregator",
+            "fetched": false,
+            "fetchFailure": "http:403",
+            "usedProviderContent": false,
+            "signals": {
+              "phone": false,
+              "email": false,
+              "moq": false,
+              "price": false,
+              "certificate": false
+            },
+            "regionMentioned": false
+          },
+          {
+            "domain": "agroserver.ru",
+            "sourceType": "aggregator",
+            "fetched": false,
+            "fetchFailure": "timeout:The operation was aborted due to timeout",
+            "usedProviderContent": false,
+            "signals": {
+              "phone": false,
+              "email": false,
+              "moq": false,
+              "price": false,
+              "certificate": false
+            },
+            "regionMentioned": false
+          },
+          {
+            "domain": "okolo.market",
+            "sourceType": "supplier_site",
+            "fetched": true,
+            "usedProviderContent": false,
+            "signals": {
+              "phone": true,
+              "email": true,
+              "moq": false,
+              "price": false,
+              "certificate": false
+            },
+            "regionMentioned": true
+          },
+          {
+            "domain": "grainboard.ru",
+            "sourceType": "supplier_site",
+            "fetched": true,
+            "usedProviderContent": false,
+            "signals": {
+              "phone": false,
+              "email": false,
+              "moq": true,
+              "price": true,
+              "certificate": true
+            },
+            "regionMentioned": true
+          },
+          {
+            "domain": "xn--80aewhmamjje.xn--p1ai",
+            "sourceType": "supplier_site",
+            "fetched": true,
+            "usedProviderContent": false,
+            "signals": {
+              "phone": true,
+              "email": true,
+              "moq": false,
+              "price": false,
+              "certificate": true
+            },
+            "regionMentioned": true
+          },
+          {
+            "domain": "gde.ru",
+            "sourceType": "supplier_site",
+            "fetched": true,
+            "usedProviderContent": false,
+            "signals": {
+              "phone": false,
+              "email": false,
+              "moq": true,
+              "price": true,
+              "certificate": false
+            },
+            "regionMentioned": true
+          }
+        ]
+      },
+      {
+        "category": "молоко сухое",
+        "region": "Санкт-Петербург",
+        "rawHits": 9,
+        "searchMs": 1830,
+        "candidates": [
+          {
+            "domain": "pulscen.ru",
+            "sourceType": "aggregator",
+            "fetched": false,
+            "fetchFailure": "http:403",
+            "usedProviderContent": false,
+            "signals": {
+              "phone": false,
+              "email": false,
+              "moq": false,
+              "price": false,
+              "certificate": false
+            },
+            "regionMentioned": false
+          },
+          {
+            "domain": "alligator.market",
+            "sourceType": "supplier_site",
+            "fetched": true,
+            "usedProviderContent": false,
+            "signals": {
+              "phone": false,
+              "email": true,
+              "moq": false,
+              "price": true,
+              "certificate": true
+            },
+            "regionMentioned": true
+          },
+          {
+            "domain": "nevelvend.ru",
+            "sourceType": "supplier_site",
+            "fetched": true,
+            "usedProviderContent": false,
+            "signals": {
+              "phone": true,
+              "email": true,
+              "moq": true,
+              "price": true,
+              "certificate": true
+            },
+            "regionMentioned": true
+          },
+          {
+            "domain": "td-zarya.ru",
+            "sourceType": "supplier_site",
+            "fetched": true,
+            "usedProviderContent": false,
+            "signals": {
+              "phone": true,
+              "email": true,
+              "moq": false,
+              "price": true,
+              "certificate": true
+            },
+            "regionMentioned": true
+          },
+          {
+            "domain": "milknet.biz",
+            "sourceType": "supplier_site",
+            "fetched": true,
+            "usedProviderContent": false,
+            "signals": {
+              "phone": false,
+              "email": false,
+              "moq": true,
+              "price": true,
+              "certificate": true
+            },
+            "regionMentioned": true
+          },
+          {
+            "domain": "mukomoloff.ru",
+            "sourceType": "supplier_site",
+            "fetched": true,
+            "usedProviderContent": false,
+            "signals": {
+              "phone": true,
+              "email": true,
+              "moq": false,
+              "price": false,
+              "certificate": true
+            },
+            "regionMentioned": true
+          },
+          {
+            "domain": "100ing.ru",
+            "sourceType": "supplier_site",
+            "fetched": true,
+            "usedProviderContent": false,
+            "signals": {
+              "phone": true,
+              "email": true,
+              "moq": true,
+              "price": true,
+              "certificate": true
+            },
+            "regionMentioned": true
+          },
+          {
+            "domain": "agroserver.ru",
+            "sourceType": "aggregator",
+            "fetched": false,
+            "fetchFailure": "timeout:The operation was aborted due to timeout",
+            "usedProviderContent": false,
+            "signals": {
+              "phone": false,
+              "email": false,
+              "moq": false,
+              "price": false,
+              "certificate": false
+            },
+            "regionMentioned": false
+          }
+        ]
+      },
+      {
+        "category": "одноразовая посуда для кафе",
+        "region": "Нижний Новгород",
+        "rawHits": 9,
+        "searchMs": 1403,
+        "candidates": [
+          {
+            "domain": "trial-market.ru",
+            "sourceType": "supplier_site",
+            "fetched": false,
+            "fetchFailure": "empty",
+            "usedProviderContent": false,
+            "signals": {
+              "phone": false,
+              "email": false,
+              "moq": false,
+              "price": false,
+              "certificate": false
+            },
+            "regionMentioned": false
+          },
+          {
+            "domain": "mystery.ru",
+            "sourceType": "supplier_site",
+            "fetched": true,
+            "usedProviderContent": false,
+            "signals": {
+              "phone": true,
+              "email": true,
+              "moq": false,
+              "price": true,
+              "certificate": true
+            },
+            "regionMentioned": true
+          },
+          {
+            "domain": "artplast.ru",
+            "sourceType": "supplier_site",
+            "fetched": true,
+            "usedProviderContent": false,
+            "signals": {
+              "phone": true,
+              "email": false,
+              "moq": false,
+              "price": false,
+              "certificate": true
+            },
+            "regionMentioned": false
+          },
+          {
+            "domain": "complexbar.ru",
+            "sourceType": "supplier_site",
+            "fetched": false,
+            "fetchFailure": "http:503",
+            "usedProviderContent": false,
+            "signals": {
+              "phone": false,
+              "email": false,
+              "moq": false,
+              "price": false,
+              "certificate": false
+            },
+            "regionMentioned": false
+          },
+          {
+            "domain": "nnov.ru",
+            "sourceType": "supplier_site",
+            "fetched": true,
+            "usedProviderContent": false,
+            "signals": {
+              "phone": true,
+              "email": true,
+              "moq": false,
+              "price": true,
+              "certificate": false
+            },
+            "regionMentioned": true
+          },
+          {
+            "domain": "opti-com.ru",
+            "sourceType": "supplier_site",
+            "fetched": true,
+            "usedProviderContent": false,
+            "signals": {
+              "phone": true,
+              "email": false,
+              "moq": false,
+              "price": true,
+              "certificate": true
+            },
+            "regionMentioned": true
+          },
+          {
+            "domain": "2gis.ru",
+            "sourceType": "aggregator",
+            "fetched": true,
+            "usedProviderContent": false,
+            "signals": {
+              "phone": false,
+              "email": false,
+              "moq": false,
+              "price": false,
+              "certificate": false
+            },
+            "regionMentioned": false
+          },
+          {
+            "domain": "pfpk.ru",
+            "sourceType": "supplier_site",
+            "fetched": true,
+            "usedProviderContent": false,
+            "signals": {
+              "phone": true,
+              "email": false,
+              "moq": false,
+              "price": false,
+              "certificate": false
+            },
+            "regionMentioned": false
+          }
+        ]
+      }
+    ]
+  }
+}
