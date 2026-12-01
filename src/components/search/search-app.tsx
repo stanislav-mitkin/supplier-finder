@@ -1,0 +1,130 @@
+"use client";
+
+import { AlertTriangle, Search } from "lucide-react";
+import { useState, type FormEvent } from "react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import type { SearchQuery } from "@/lib/pipeline/query";
+import { SearchProgress } from "./search-progress";
+import { SupplierCard } from "./supplier-card";
+import { useSearchStream } from "./use-search-stream";
+
+const EXAMPLES: SearchQuery[] = [
+  { category: "сыр моцарелла", region: "Казань" },
+  { category: "крафт-упаковка для еды", region: "Екатеринбург" },
+  { category: "замороженные овощи", region: "Москва" },
+  { category: "специи и приправы", region: "Краснодар" },
+];
+
+export function SearchApp() {
+  const { state, start } = useSearchStream();
+  const [query, setQuery] = useState<SearchQuery>({ category: "", region: "" });
+  const running = state.phase === "running";
+
+  const submit = (q: SearchQuery) => {
+    setQuery(q);
+    void start(q);
+  };
+  const onSubmit = (e: FormEvent) => {
+    e.preventDefault();
+    submit(query);
+  };
+
+  const incomplete = state.phase === "finished" && (state.interrupted || state.status === "partial");
+
+  return (
+    <div className="flex flex-col gap-6">
+      <form onSubmit={onSubmit} noValidate className="flex flex-col gap-3 rounded-xl border bg-card p-5 shadow-xs">
+        <div className="grid gap-3 sm:grid-cols-[1fr_16rem_auto] sm:items-start">
+          <div className="flex flex-col gap-1.5">
+            <Label htmlFor="category">Что ищем</Label>
+            <Input
+              id="category"
+              placeholder="Например, сыр моцарелла"
+              value={query.category}
+              onChange={(e) => setQuery({ ...query, category: e.target.value })}
+              aria-invalid={Boolean(state.fieldErrors.category)}
+              aria-describedby={state.fieldErrors.category ? "category-error" : undefined}
+            />
+            {state.fieldErrors.category && <p id="category-error" className="text-xs text-destructive">{state.fieldErrors.category}</p>}
+          </div>
+          <div className="flex flex-col gap-1.5">
+            <Label htmlFor="region">Регион</Label>
+            <Input
+              id="region"
+              placeholder="Город или область"
+              value={query.region}
+              onChange={(e) => setQuery({ ...query, region: e.target.value })}
+              aria-invalid={Boolean(state.fieldErrors.region)}
+              aria-describedby={state.fieldErrors.region ? "region-error" : undefined}
+            />
+            {state.fieldErrors.region && <p id="region-error" className="text-xs text-destructive">{state.fieldErrors.region}</p>}
+          </div>
+          <Button type="submit" disabled={running} className="sm:mt-[1.375rem]">
+            <Search className="size-4" aria-hidden />
+            {running ? "Ищем…" : "Найти поставщиков"}
+          </Button>
+        </div>
+        <div className="flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
+          <span>Примеры:</span>
+          {EXAMPLES.map((ex) => (
+            <button
+              key={`${ex.category}-${ex.region}`}
+              type="button"
+              disabled={running}
+              onClick={() => submit(ex)}
+              className="rounded-full border bg-background px-2.5 py-1 hover:bg-muted disabled:opacity-50"
+            >
+              {ex.category} · {ex.region}
+            </button>
+          ))}
+        </div>
+      </form>
+
+      {state.phase !== "idle" && <SearchProgress state={state} />}
+
+      {state.error && (
+        <div role="alert" className="flex items-start gap-2 rounded-xl border border-destructive/30 bg-destructive/5 p-4 text-sm">
+          <AlertTriangle className="mt-0.5 size-4 shrink-0 text-destructive" aria-hidden />
+          <div className="flex flex-col gap-2">
+            <p>{state.error}</p>
+            {state.suppliers.length === 0 && (
+              <Button variant="outline" size="sm" className="w-fit" onClick={() => submit(query)}>Повторить поиск</Button>
+            )}
+          </div>
+        </div>
+      )}
+
+      {incomplete && !state.error && (
+        <p role="status" className="rounded-xl border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">
+          Результаты неполные: поиск был прерван. Показаны поставщики, которых успели обработать.
+        </p>
+      )}
+      {state.warnings.length > 0 && (
+        <ul className="flex flex-col gap-1 text-xs text-muted-foreground">
+          {state.warnings.map((w) => <li key={w}>⚠ {w}</li>)}
+        </ul>
+      )}
+
+      {state.suppliers.length > 0 && (
+        <section className="flex flex-col gap-3">
+          <p className="text-sm text-muted-foreground">
+            Нажмите на любое значение, чтобы увидеть цитату с сайта и ссылку на источник.
+          </p>
+          <div className="grid gap-4 md:grid-cols-2">
+            {state.suppliers.map(({ profile, cached }) => (
+              <SupplierCard key={profile.domain} profile={profile} cached={cached} />
+            ))}
+          </div>
+        </section>
+      )}
+
+      {state.phase === "finished" && state.status === "completed" && state.suppliers.length > 0 && state.durationMs && (
+        <p className="text-center text-xs text-muted-foreground">
+          Найдено {state.suppliers.length} поставщиков за {Math.round(state.durationMs / 1000)} с
+        </p>
+      )}
+    </div>
+  );
+}
