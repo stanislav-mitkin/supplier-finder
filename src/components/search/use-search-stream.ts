@@ -4,6 +4,7 @@ import { useCallback, useRef, useState } from "react";
 import type { SearchRunStatus } from "@/lib/db/schema";
 import type { CandidateInfo, SearchEvent, Stage } from "@/lib/pipeline/events";
 import type { FieldErrors, SearchQuery } from "@/lib/pipeline/query";
+import type { UsageReport } from "@/lib/pipeline/usage";
 import type { SupplierProfile } from "@/lib/profile/types";
 
 export interface SupplierEntry {
@@ -25,6 +26,7 @@ export interface SearchState {
   /** True when the stream ended without a "done" event (network / function cut-off). */
   interrupted: boolean;
   durationMs: number | null;
+  usage: UsageReport | null;
 }
 
 const initial: SearchState = {
@@ -40,6 +42,7 @@ const initial: SearchState = {
   status: null,
   interrupted: false,
   durationMs: null,
+  usage: null,
 };
 
 function reduce(state: SearchState, event: SearchEvent): SearchState {
@@ -56,6 +59,8 @@ function reduce(state: SearchState, event: SearchEvent): SearchState {
       return { ...state, suppliers: [...state.suppliers, { profile: event.profile, cached: event.cached }] };
     case "unavailable":
       return { ...state, unavailable: [...state.unavailable, { domain: event.domain, url: event.url, reason: event.reason }] };
+    case "usage":
+      return { ...state, usage: event.usage };
     case "warning":
       return { ...state, warnings: [...state.warnings, event.message] };
     case "error":

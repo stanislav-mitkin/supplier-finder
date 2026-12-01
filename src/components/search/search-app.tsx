@@ -9,6 +9,7 @@ import type { SearchQuery } from "@/lib/pipeline/query";
 import { SearchProgress } from "./search-progress";
 import { SupplierCard } from "./supplier-card";
 import { useSearchStream } from "./use-search-stream";
+import { formatUsage } from "./format-usage";
 
 const EXAMPLES: SearchQuery[] = [
   { category: "сыр моцарелла", region: "Казань" },
@@ -147,9 +148,11 @@ export function SearchApp() {
         </details>
       )}
 
-      {state.phase === "finished" && state.status === "completed" && state.suppliers.length > 0 && state.durationMs && (
+      {state.phase === "finished" && state.suppliers.length > 0 && (
         <p className="text-center text-xs text-muted-foreground">
-          Найдено {state.suppliers.length} поставщиков за {Math.round(state.durationMs / 1000)} с
+          Найдено {state.suppliers.length} поставщиков
+          {state.durationMs ? ` за ${Math.round(state.durationMs / 1000)} с` : ""}
+          {state.usage && ` · ${formatUsage(state.usage)}`}
         </p>
       )}
     </div>

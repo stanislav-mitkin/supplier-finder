@@ -11,6 +11,7 @@ import type { SearchEvent, Stage, TraceEntry } from "./events";
 import { expandQuery, type ExpansionGenerator } from "./expand";
 import { loadCandidatePages, type ExtractFallback } from "./pages";
 import { normalizeQueryKey, type SearchQuery } from "./query";
+import type { UsageReport } from "./usage";
 
 const DEFAULT_TIME_BUDGET_MS = 240_000;
 /** Reserves are processed only if at least this much time is left. */
@@ -39,6 +40,8 @@ export interface PipelineDeps {
     finish: (runId: string, record: RunRecord) => Promise<void>;
   };
   now?: () => number;
+  /** Resource accounting; its report is emitted before "done". */
+  usage?: { report: () => UsageReport };
   /** Total time budget of the run; used to decide whether reserves fit. */
   timeBudgetMs?: number;
 }
@@ -85,6 +88,11 @@ export async function runSearch(
       record.error = error.message;
       log("error", error);
       emit({ type: "error", ...error });
+    }
+    if (deps.usage) {
+      const usage = deps.usage.report();
+      log("usage", usage);
+      emit({ type: "usage", usage });
     }
     emit({ type: "stage", stage: "done" });
     emit({ type: "done", status, suppliers, durationMs: now() - startedAt });

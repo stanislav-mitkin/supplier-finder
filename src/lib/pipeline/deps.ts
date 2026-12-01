@@ -9,35 +9,55 @@ import { tavilyExtract } from "@/lib/search/tavily";
 import { EXPANSION_SYSTEM, expansionPrompt, expansionSchema } from "./expand";
 import type { PipelineDeps } from "./run";
 import { createRun, finishRun } from "./runs-store";
+import { pricesFromEnv, UsageMeter } from "./usage";
 
 /** Wires the pipeline to real providers, the database and env configuration. */
 export function createPipelineDeps(signal?: AbortSignal): PipelineDeps {
   const env = getEnv();
   const tavilyKey = env.TAVILY_API_KEY;
   const hasDb = Boolean(env.DATABASE_URL);
+  const meter = new UsageMeter();
+  const prices = pricesFromEnv(env);
   return {
-    getProvider: getSearchProvider,
+    getProvider: () => {
+      const provider = getSearchProvider();
+      return {
+        name: provider.name,
+        search: (q, opts) => {
+          meter.addSearchCall();
+          return provider.search(q, opts);
+        },
+      };
+    },
     expand: async (query) => {
-      const { output } = await generateStructured({
+      const { output, usage } = await generateStructured({
         tier: "fast",
         schema: expansionSchema,
         system: EXPANSION_SYSTEM,
         prompt: expansionPrompt(query),
         abortSignal: signal,
       });
+      meter.addLlm("fast", usage);
       return output.phrasings;
     },
     extract: async (prompt) => {
-      const { output } = await generateStructured({
+      const { output, usage } = await generateStructured({
         tier: "extract",
         schema: extractionSchema,
         system: EXTRACTION_SYSTEM,
         prompt,
         abortSignal: signal,
       });
+      meter.addLlm("extract", usage);
       return output;
     },
-    fallback: tavilyKey ? (urls) => tavilyExtract(tavilyKey, urls, signal) : undefined,
+    fallback: tavilyKey
+      ? (urls) => {
+          meter.addExtractCall();
+          return tavilyExtract(tavilyKey, urls, signal);
+        }
+      : undefined,
+    usage: { report: () => meter.report(prices) },
     cache: hasDb ? { get: getCachedProfiles, save: saveProfile } : undefined,
     runs: hasDb ? { create: createRun, finish: finishRun } : undefined,
   };

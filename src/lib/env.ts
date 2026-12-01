@@ -17,6 +17,15 @@ const envSchema = z.object({
   YANDEX_FOLDER_ID: z.string().optional(),
 
   DATABASE_URL: z.string().optional(),
+
+  // Optional prices for the per-search cost estimate (USD).
+  LLM_PRICE_FAST_IN_PER_1M_USD: z.coerce.number().nonnegative().optional(),
+  LLM_PRICE_FAST_OUT_PER_1M_USD: z.coerce.number().nonnegative().optional(),
+  LLM_PRICE_EXTRACT_IN_PER_1M_USD: z.coerce.number().nonnegative().optional(),
+  LLM_PRICE_EXTRACT_OUT_PER_1M_USD: z.coerce.number().nonnegative().optional(),
+  SEARCH_PRICE_PER_CALL_USD: z.coerce.number().nonnegative().optional(),
+  EXTRACT_PRICE_PER_CALL_USD: z.coerce.number().nonnegative().optional(),
+  USD_RUB_RATE: z.coerce.number().positive().optional(),
 });
 
 export type Env = z.infer<typeof envSchema>;
