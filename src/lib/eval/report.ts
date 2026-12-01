@@ -14,7 +14,7 @@ function relevanceLine(r: RelevanceCounts): string {
 export function renderReport(
   rows: QueryMetrics[],
   contacts: Record<ContactCheck, number>,
-  meta: { runAt: string; model: string; searchProvider: string; environment: string; dataNote: string },
+  meta: { runAt: string; model: string; searchProvider: string; environment: string; dataNote: string; avgCostRub?: number | null },
   labels: LabelResult | null = null,
 ): string {
   const t = totals(rows);
@@ -38,6 +38,9 @@ export function renderReport(
     `| Релевантность поставщиков (оценка ИИ): продают искомое / смежное / не то | ${relevanceLine(t.relevance)} |`,
     `| Среднее время поиска | ${t.avgDurationSec === null ? "—" : `${t.avgDurationSec.toFixed(0)} с`} |`,
     `| Среднее число токенов LLM на поиск | ${Math.round(t.avgTokens).toLocaleString("ru-RU")} |`,
+    ...(meta.avgCostRub != null
+      ? [`| Средняя стоимость поиска (LLM + Tavily, по тарифам из env) | ≈ ${meta.avgCostRub.toLocaleString("ru-RU", { maximumFractionDigits: 0 })} ₽ |`]
+      : []),
     "",
     ...labelSection(labels),
     "## Заполненность полей (доля карточек)",

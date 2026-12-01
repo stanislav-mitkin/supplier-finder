@@ -106,7 +106,17 @@ for (const run of runs) {
   console.log(`${run.query.category} / ${run.query.region} [${run.source}]: ${metrics.cards} cards, ${metrics.withContacts} with contacts`);
 }
 
+// Cost from recorded usage and current env prices; runs without usage are skipped.
+const { estimateCostRub, pricesFromEnv } = await import("../src/lib/pipeline/usage");
+const { getEnv } = await import("../src/lib/env");
+const prices = pricesFromEnv(getEnv());
+const costs = prices
+  ? runs.flatMap((r) => r.events.flatMap((e) => (e.type === "usage" ? [estimateCostRub(e.usage, prices)] : [])))
+  : [];
+const avgCostRub = costs.length ? costs.reduce((a, b) => a + b, 0) / costs.length : null;
+
 const meta = {
+  avgCostRub,
   runAt: new Date().toISOString().slice(0, 16).replace("T", " ") + " UTC",
   model: process.env.LLM_MODEL_EXTRACT ?? "gpt-5.5",
   searchProvider: process.env.SEARCH_PROVIDER ?? "tavily",
