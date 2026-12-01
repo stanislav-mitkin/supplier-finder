@@ -3,9 +3,9 @@ import { supplierProfileSchema } from "@/lib/profile/schema";
 import type { SupplierProfile } from "@/lib/profile/types";
 
 export const rfqParamsSchema = z.object({
-  product: z.string().trim().min(2, "Укажите товар").max(200),
-  volume: z.string().trim().min(1, "Укажите объём").max(100),
-  deliveryCity: z.string().trim().min(2, "Укажите город доставки").max(100),
+  product: z.string({ error: "Укажите товар" }).trim().min(2, "Укажите товар").max(200),
+  volume: z.string({ error: "Укажите объём" }).trim().min(1, "Укажите объём").max(100),
+  deliveryCity: z.string({ error: "Укажите город доставки" }).trim().min(2, "Укажите город доставки").max(100),
   dates: z.string().trim().max(100).optional().default(""),
   comment: z.string().trim().max(1000).optional().default(""),
 });

@@ -38,6 +38,10 @@ const AGGREGATOR_DOMAINS = new Set([
   "supl.biz",
   "alligator.market",
   "milknet.biz",
+  "gde.ru",
+  "100best.ru",
+  "okolo.market",
+  "nnov.ru",
 ]);
 
 // Sources that never describe a concrete supplier (encyclopedias, video, Q&A).

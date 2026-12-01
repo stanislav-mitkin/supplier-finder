@@ -33,6 +33,8 @@ describe("RFQ", () => {
     expect(r.success).toBe(false);
     expect(r.error?.issues[0]).toMatchObject({ path: ["request", "volume"], message: "Укажите объём" });
     expect(rfqRequestSchema.safeParse({ profile: { domain: "x" }, request: params }).success).toBe(false);
+    const missing = rfqRequestSchema.safeParse({ profile: profile(), request: {} });
+    expect(missing.error?.issues.map((i) => i.message)).toEqual(["Укажите товар", "Укажите объём", "Укажите город доставки"]);
   });
 
   it("builds an encoded mailto link and caps the body", () => {

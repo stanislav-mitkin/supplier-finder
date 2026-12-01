@@ -53,7 +53,7 @@
 
 ## 7. Проверка и деплой
 
-- [ ] 7.1 `typecheck`, `lint`, `test` проходят
-- [ ] 7.2 Продакшн-деплой; ручной прогон 3 реальных запросов: доля карточек с контактами против baseline 3–4 из 8, время поиска, отчёт о стоимости, оценка без выдуманных фактов
-- [ ] 7.3 `openspec validate add-ranking-shortlist --strict`
-- [ ] 7.4 Commit and push этапа (typecheck/lint/tests зелёные)
+- [x] 7.1 `typecheck`, `lint`, `test` проходят
+- [x] 7.2 Продакшн-деплой; ручной прогон 3 реальных запросов: доля карточек с контактами против baseline 3–4 из 8, время поиска, отчёт о стоимости, оценка без выдуманных фактов
+- [x] 7.3 `openspec validate add-ranking-shortlist --strict`
+- [x] 7.4 Commit and push этапа (typecheck/lint/tests зелёные)

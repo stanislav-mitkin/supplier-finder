@@ -5,7 +5,7 @@
 ## ADDED Requirements
 
 ### Requirement: Supplier score
-The system SHALL compute a score from 0 to 100 for every shown supplier as a sum of visible components: contactability (verified phone or email), region fit (supplier located in the query region, or delivering to it), data completeness (MOQ, price, documents, delivery terms), supplier type and source type (manufacturer and company site above distributor and aggregator), and category relevance. All components except category relevance MUST be computed deterministically from verified profile facts. The user SHALL be able to see how the score is composed.
+The system SHALL compute a score from 0 to 100 for every shown supplier as a sum of visible components: contactability, region fit, data completeness, supplier and source type, and category relevance. All components except category relevance MUST be computed deterministically from verified profile facts, and the user SHALL be able to see how the score is composed.
 
 #### Scenario: Contactable local manufacturer ranks high
 - **WHEN** у поставщика A есть проверенный телефон, он находится в регионе запроса, указаны MOQ и сертификаты, тип — производитель, а у поставщика B нет контактов и он агрегатор

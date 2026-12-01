@@ -27,7 +27,7 @@ The system SHALL let the user write a free-text note (up to 2000 characters) for
 - **THEN** отметка сохраняется и видна в шортлисте
 
 ### Requirement: RFQ draft
-The system SHALL generate a draft request for a commercial proposal (запрос КП) to a selected supplier from the user's request parameters (product, volume, delivery city, desired dates, optional comment) and the supplier's verified profile. The draft MUST ask the supplier for every important parameter missing from the profile (price, MOQ, documents, delivery terms) and MUST NOT state unverified facts about the supplier. The system MUST NOT send the message itself; it SHALL offer to copy the draft and, when the supplier has a verified email, to open it in the user's mail client.
+The system SHALL generate a draft request for a commercial proposal (запрос КП) to a selected supplier from the user's request parameters and the supplier's verified profile. The draft MUST ask for every important term missing from the profile and MUST NOT state unverified facts. The system MUST NOT send the message itself; it SHALL offer copying and, when a verified email exists, opening the draft in the user's mail client.
 
 #### Scenario: Draft asks for missing data
 - **WHEN** у поставщика не указаны цена и сертификаты, и пользователь запрашивает черновик на 500 кг в Казань
