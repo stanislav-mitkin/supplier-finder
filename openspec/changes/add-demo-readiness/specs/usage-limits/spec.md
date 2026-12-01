@@ -5,10 +5,10 @@
 ## ADDED Requirements
 
 ### Requirement: Per-client rate limit
-The system SHALL limit paid operations per client IP address within a rolling hour: fresh searches (default 5) and RFQ drafts (default 10), configurable on the server. Replays of snapshots MUST NOT count against the limit. Client IP addresses MUST be stored only as salted hashes.
+The system SHALL limit paid operations per client IP address within a rolling hour: fresh searches (default 3) and RFQ drafts (default 10), configurable on the server. Replays of snapshots MUST NOT count against the limit. Client IP addresses MUST be stored only as salted hashes.
 
-#### Scenario: Sixth search within an hour
-- **WHEN** с одного IP за последний час уже выполнено 5 новых поисков и пользователь запускает шестой
+#### Scenario: Fourth search within an hour
+- **WHEN** с одного IP за последний час уже выполнено 3 новых поиска и пользователь запускает четвёртый
 - **THEN** новый поиск не запускается, и пользователь видит, через сколько минут лимит освободится
 
 #### Scenario: Replay is not limited
@@ -20,10 +20,10 @@ The system SHALL limit paid operations per client IP address within a rolling ho
 - **THEN** в ней нет IP-адресов в открытом виде, только хэши
 
 ### Requirement: Global daily budget
-The system SHALL enforce a global daily budget of fresh searches (default 100) and RFQ drafts (default 200) across all clients, reset at midnight UTC and configurable on the server. When the budget is exhausted, the system MUST switch to cache-only mode for that operation until reset.
+The system SHALL enforce a global daily budget of fresh searches (default 20) and RFQ drafts (default 200) across all clients, reset at midnight UTC and configurable on the server. When the budget is exhausted, the system MUST switch to cache-only mode for that operation until reset.
 
 #### Scenario: Budget exhausted
-- **WHEN** за сутки выполнено 100 новых поисков
+- **WHEN** за сутки выполнено 20 новых поисков
 - **THEN** новые поиски не запускаются ни для кого до полуночи UTC
 
 ### Requirement: Cache-only mode

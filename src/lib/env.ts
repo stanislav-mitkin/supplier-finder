@@ -22,9 +22,9 @@ const envSchema = z.object({
   SNAPSHOT_TTL_HOURS: z.coerce.number().positive().default(24),
 
   // Public demo protection.
-  RATE_LIMIT_SEARCH_PER_HOUR: z.coerce.number().int().positive().default(5),
+  RATE_LIMIT_SEARCH_PER_HOUR: z.coerce.number().int().positive().default(3),
   RATE_LIMIT_RFQ_PER_HOUR: z.coerce.number().int().positive().default(10),
-  DAILY_SEARCH_BUDGET: z.coerce.number().int().positive().default(100),
+  DAILY_SEARCH_BUDGET: z.coerce.number().int().positive().default(20),
   DAILY_RFQ_BUDGET: z.coerce.number().int().positive().default(200),
   IP_HASH_SALT: z.string().default("supplier-finder"),
 
