@@ -10,6 +10,7 @@ import type { SupplierProfile } from "@/lib/profile/types";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ShortlistButton, ShortlistPanel } from "@/components/shortlist/shortlist-panel";
 import { useShortlist } from "@/components/shortlist/use-shortlist";
+import { RfqDialog } from "@/components/rfq/rfq-dialog";
 import { SearchProgress } from "./search-progress";
 import { ResultsView } from "./results-view";
 import { useSearchStream } from "./use-search-stream";
@@ -163,11 +164,17 @@ function SearchSection({ renderActions }: { renderActions: (profile: SupplierPro
 export function SearchApp() {
   const shortlist = useShortlist();
 
+  const rfq = (profile: SupplierProfile, query: SearchQuery) => (
+    <RfqDialog profile={profile} defaults={{ product: query.category, deliveryCity: query.region }} />
+  );
   const actions = (profile: SupplierProfile, query: SearchQuery) => (
-    <ShortlistButton
-      active={shortlist.has(profile.domain)}
-      onToggle={() => (shortlist.has(profile.domain) ? shortlist.remove(profile.domain) : shortlist.add(profile, query))}
-    />
+    <>
+      <ShortlistButton
+        active={shortlist.has(profile.domain)}
+        onToggle={() => (shortlist.has(profile.domain) ? shortlist.remove(profile.domain) : shortlist.add(profile, query))}
+      />
+      {rfq(profile, query)}
+    </>
   );
 
   return (
@@ -182,7 +189,7 @@ export function SearchApp() {
         <SearchSection renderActions={actions} />
       </TabsContent>
       <TabsContent value="shortlist" keepMounted className="mt-4">
-        <ShortlistPanel entries={shortlist.entries} onRemove={shortlist.remove} onUpdate={shortlist.update} />
+        <ShortlistPanel entries={shortlist.entries} onRemove={shortlist.remove} onUpdate={shortlist.update} renderActions={rfq} />
       </TabsContent>
     </Tabs>
   );
