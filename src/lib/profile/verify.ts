@@ -121,3 +121,14 @@ export function buildVerifiedProfile(
   };
   return { profile, rejected: ctx.rejected };
 }
+
+/**
+ * Empty result: nothing verified besides the name (no contacts, no facts).
+ * Such profiles are listed as unprocessable sources instead of cards.
+ */
+export function isEmptyProfile(p: SupplierProfile): boolean {
+  if (p.status === "no_data") return true;
+  const singles = [p.supplierType, p.location, p.moq, p.price, p.deliveryTerms, p.inn];
+  const lists = [p.categories, p.deliveryRegions, p.phones, p.emails, p.messengers, p.certificates];
+  return singles.every((f) => f === null) && lists.every((l) => l.length === 0);
+}

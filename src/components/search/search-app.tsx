@@ -17,6 +17,12 @@ const EXAMPLES: SearchQuery[] = [
   { category: "специи и приправы", region: "Краснодар" },
 ];
 
+const UNAVAILABLE_REASON: Record<string, string> = {
+  no_data: "сайт не открылся",
+  empty: "нет проверяемых данных",
+  extraction_failed: "ошибка обработки",
+};
+
 export function SearchApp() {
   const { state, start } = useSearchStream();
   const [query, setQuery] = useState<SearchQuery>({ category: "", region: "" });
@@ -118,6 +124,27 @@ export function SearchApp() {
             ))}
           </div>
         </section>
+      )}
+
+      {state.unavailable.length > 0 && (
+        <details className="rounded-xl border bg-muted/30 p-3 text-sm">
+          <summary className="cursor-pointer select-none text-muted-foreground">
+            Не удалось извлечь данные ({state.unavailable.length})
+          </summary>
+          <p className="mt-2 text-xs text-muted-foreground">
+            Сайт не открылся, оказался страницей-списком или не содержит проверяемых фактов. Источник можно открыть вручную.
+          </p>
+          <ul className="mt-2 flex flex-col gap-1">
+            {state.unavailable.map((u) => (
+              <li key={u.domain}>
+                <a href={u.url} target="_blank" rel="noopener noreferrer" className="text-sky-700 hover:underline">
+                  {u.domain}
+                </a>
+                <span className="ml-2 text-xs text-muted-foreground">{UNAVAILABLE_REASON[u.reason] ?? u.reason}</span>
+              </li>
+            ))}
+          </ul>
+        </details>
       )}
 
       {state.phase === "finished" && state.status === "completed" && state.suppliers.length > 0 && state.durationMs && (

@@ -17,6 +17,7 @@ export interface SearchState {
   phrasings: string[];
   candidates: CandidateInfo[];
   suppliers: SupplierEntry[];
+  unavailable: Array<{ domain: string; url: string; reason: string }>;
   warnings: string[];
   error: string | null;
   fieldErrors: FieldErrors;
@@ -32,6 +33,7 @@ const initial: SearchState = {
   phrasings: [],
   candidates: [],
   suppliers: [],
+  unavailable: [],
   warnings: [],
   error: null,
   fieldErrors: {},
@@ -52,6 +54,8 @@ function reduce(state: SearchState, event: SearchEvent): SearchState {
       return { ...state, candidates: event.candidates };
     case "supplier":
       return { ...state, suppliers: [...state.suppliers, { profile: event.profile, cached: event.cached }] };
+    case "unavailable":
+      return { ...state, unavailable: [...state.unavailable, { domain: event.domain, url: event.url, reason: event.reason }] };
     case "warning":
       return { ...state, warnings: [...state.warnings, event.message] };
     case "error":

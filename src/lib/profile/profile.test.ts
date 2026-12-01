@@ -5,7 +5,7 @@ import { isFresh } from "./cache";
 import { extractProfile } from "./extract";
 import type { ExtractionOutput } from "./types";
 import { normalizeEmail, normalizeInn, normalizePhone } from "./validators";
-import { buildVerifiedProfile, normalizeForMatch } from "./verify";
+import { buildVerifiedProfile, isEmptyProfile, normalizeForMatch } from "./verify";
 
 const candidate: Candidate = {
   domain: "example-cheese.ru",
@@ -139,5 +139,14 @@ describe("cache freshness", () => {
     const now = new Date("2026-12-10T00:00:00Z");
     expect(isFresh("2026-12-08T00:00:00Z", now)).toBe(true);
     expect(isFresh("2026-12-02T00:00:00Z", now)).toBe(false);
+  });
+});
+
+describe("isEmptyProfile", () => {
+  it("treats a name-only profile as empty and any verified fact as non-empty", () => {
+    const nameOnly = buildVerifiedProfile(candidate, pages, { ...empty, name: it_("Сырзавод Пример", "ООО «Сырзавод Пример»") });
+    expect(isEmptyProfile(nameOnly.profile)).toBe(true);
+    const withMoq = buildVerifiedProfile(candidate, pages, { ...empty, moq: it_("от 50 кг", "Минимальный заказ — от 50 кг") });
+    expect(isEmptyProfile(withMoq.profile)).toBe(false);
   });
 });

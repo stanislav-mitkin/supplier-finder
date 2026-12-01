@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { SearchProvider } from "@/lib/search/types";
-import { collectCandidates, MAX_CANDIDATES } from "./collect";
+import { collectCandidates, MAX_CANDIDATES, MAX_RESERVE } from "./collect";
 import { classifySource, dedupeCandidates, prioritizeCandidates, registrableDomain, type Candidate } from "./domains";
 import { expandQuery, fallbackPhrasing, sanitizePhrasings } from "./expand";
 import { htmlToText } from "./fetch-page";
@@ -97,6 +97,7 @@ describe("collectCandidates", () => {
     expect(r.errors).toEqual([{ phrasing: "bad", error: "HTTP 500" }]);
     expect(r.uniqueDomains).toBe(20);
     expect(r.candidates).toHaveLength(MAX_CANDIDATES);
+    expect(r.reserve).toHaveLength(MAX_RESERVE);
   });
 });
 
@@ -141,6 +142,19 @@ describe("loadCandidatePages", () => {
     const [r] = await loadCandidatePages([{ ...candidate("d.ru"), url: "https://d.ru/catalog/item-1" }]);
     expect(r.pages.map((p) => p.url)).toEqual(["https://d.ru/"]);
     expect(r.failures[0]).toMatchObject({ reason: "http", detail: "404" });
+  });
+
+  it("prefers the contacts page over the about page", async () => {
+    const html: Record<string, string> = {
+      "https://e.ru/": `<p>${"Поставки специй оптом. ".repeat(4)}</p><a href="/o-kompanii">О компании</a><a href="/kontakty">Контакты</a>`,
+      "https://e.ru/kontakty": `<p>${"Телефон +7 861 123-45-67. ".repeat(3)}</p>`,
+      "https://e.ru/o-kompanii": `<p>${"История компании. ".repeat(5)}</p>`,
+    };
+    vi.stubGlobal("fetch", vi.fn(async (url: string) =>
+      new Response(html[url] ?? "", { status: html[url] ? 200 : 404, headers: { "content-type": "text/html" } }),
+    ));
+    const [r] = await loadCandidatePages([candidate("e.ru")]);
+    expect(r.pages.map((p) => p.url)).toEqual(["https://e.ru/", "https://e.ru/kontakty"]);
   });
 
   it("fetches the contacts page found on the main page", async () => {

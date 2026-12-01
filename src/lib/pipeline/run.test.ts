@@ -12,7 +12,15 @@ const emptyExtraction: ExtractionOutput = {
   messengers: [], moq: null, price: null, certificates: [], delivery_terms: null, inn: null,
 };
 
-const page = (body: string) =>
+const PAGE_TEXT = "Сыр моцарелла оптом от производителя в Казани. ".repeat(3);
+
+/** Extraction with one verifiable fact, so the profile is not empty. */
+const factExtraction: ExtractionOutput = {
+  ...emptyExtraction,
+  categories: [{ value: "моцарелла", evidence: "Сыр моцарелла оптом", source_url: "" }],
+};
+
+const page = (body: string = PAGE_TEXT) =>
   new Response(`<html><body><p>${body}</p></body></html>`, { status: 200, headers: { "content-type": "text/html" } });
 
 function provider(domains: string[]): SearchProvider {
@@ -27,7 +35,7 @@ function deps(overrides: Partial<PipelineDeps> = {}): PipelineDeps & { finished:
   return {
     getProvider: () => provider(["a.ru", "b.ru"]),
     expand: async () => ["моцарелла оптом Казань", "моцарелла производитель Казань", "сыр для пиццы поставщик Казань"],
-    extract: async () => emptyExtraction,
+    extract: async () => factExtraction,
     runs: { create: async () => "run-1", finish: async (_id, r) => void finished.push(structuredClone(r)) },
     finished,
     ...overrides,
@@ -44,7 +52,7 @@ describe("runSearch", () => {
   afterEach(() => vi.unstubAllGlobals());
 
   it("streams stages, suppliers and completes the run record", async () => {
-    vi.stubGlobal("fetch", vi.fn(async () => page("Сыр моцарелла оптом от производителя в Казани. ".repeat(3))));
+    vi.stubGlobal("fetch", vi.fn(async () => page()));
     const d = deps();
     const { events, record } = await collect(d);
 
@@ -59,7 +67,7 @@ describe("runSearch", () => {
   });
 
   it("emits cached suppliers before fetching the rest", async () => {
-    vi.stubGlobal("fetch", vi.fn(async () => page("Текст страницы поставщика достаточной длины для разбора. ".repeat(2))));
+    vi.stubGlobal("fetch", vi.fn(async () => page()));
     const cachedProfile = { domain: "a.ru", name: "A", status: "ok" } as SupplierProfile;
     const save = vi.fn(async () => {});
     const { events } = await collect(deps({ cache: { get: async () => new Map([["a.ru", cachedProfile]]), save } }));
@@ -91,7 +99,7 @@ describe("runSearch", () => {
   });
 
   it("marks the run partial when the time budget ends after some suppliers", async () => {
-    vi.stubGlobal("fetch", vi.fn(async () => page("Текст страницы поставщика достаточной длины для разбора. ".repeat(2))));
+    vi.stubGlobal("fetch", vi.fn(async () => page()));
     const controller = new AbortController();
     let calls = 0;
     const { events, record } = await collect(
@@ -102,7 +110,7 @@ describe("runSearch", () => {
             controller.abort();
             throw Object.assign(new Error("aborted"), { name: "AbortError" });
           }
-          return emptyExtraction;
+          return factExtraction;
         },
       }),
       controller.signal,
@@ -113,11 +121,55 @@ describe("runSearch", () => {
   });
 
   it("keeps running when the run record cannot be stored", async () => {
-    vi.stubGlobal("fetch", vi.fn(async () => page("Текст страницы поставщика достаточной длины для разбора. ".repeat(2))));
+    vi.stubGlobal("fetch", vi.fn(async () => page()));
     const { events } = await collect(deps({
       runs: { create: async () => { throw new Error("db down"); }, finish: async () => {} },
     }));
     expect(events[0]).toEqual({ type: "run", runId: null });
     expect(events.at(-1)).toMatchObject({ type: "done", status: "completed" });
+  });
+
+  it("replaces empty results with reserve candidates", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => page()));
+    const domains = Array.from({ length: 12 }, (_, i) => `s${i}.ru`);
+    const extracted: string[] = [];
+    const { events } = await collect(deps({
+      getProvider: () => provider(domains),
+      extract: async (prompt) => {
+        const domain = /Домен: (\S+)/.exec(prompt)![1];
+        extracted.push(domain);
+        // The first three primary candidates yield nothing verifiable.
+        return ["s0.ru", "s1.ru", "s2.ru"].includes(domain) ? emptyExtraction : factExtraction;
+      },
+    }));
+    const shown = events.filter((e) => e.type === "supplier");
+    const unavailable = events.filter((e) => e.type === "unavailable");
+    expect(shown).toHaveLength(8);
+    expect(unavailable.map((e) => e.type === "unavailable" && e.domain)).toEqual(["s0.ru", "s1.ru", "s2.ru"]);
+    expect(extracted.sort()).toEqual([...domains.slice(0, 11)].sort());
+  });
+
+  it("does not touch reserves when all primary results are useful", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => page()));
+    const extract = vi.fn(async () => factExtraction);
+    const domains = Array.from({ length: 12 }, (_, i) => `s${i}.ru`);
+    await collect(deps({ getProvider: () => provider(domains), extract }));
+    expect(extract).toHaveBeenCalledTimes(8);
+  });
+
+  it("skips reserves when the time budget is nearly spent", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => page()));
+    let t = 0;
+    const extract = vi.fn(async () => emptyExtraction);
+    const domains = Array.from({ length: 12 }, (_, i) => `s${i}.ru`);
+    const { record } = await collect(deps({
+      getProvider: () => provider(domains),
+      extract,
+      timeBudgetMs: 100_000,
+      // Each clock read advances 10s, so less than 90s is left after wave 1.
+      now: () => (t += 10_000),
+    }));
+    expect(extract).toHaveBeenCalledTimes(8);
+    expect(record.candidates.filter((c) => c.outcome === "skipped:reserve_no_time")).toHaveLength(4);
   });
 });

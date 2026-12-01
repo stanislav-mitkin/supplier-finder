@@ -2,14 +2,19 @@ import type { SearchRunStatus } from "@/lib/db/schema";
 import { ConfigError } from "@/lib/env";
 import type { ExtractionGenerator } from "@/lib/profile/extract";
 import { extractProfile } from "@/lib/profile/extract";
+import { isEmptyProfile } from "@/lib/profile/verify";
 import type { SupplierProfile } from "@/lib/profile/types";
 import type { SearchProvider } from "@/lib/search/types";
-import { collectCandidates } from "./collect";
+import { collectCandidates, MAX_CANDIDATES } from "./collect";
 import type { Candidate } from "./domains";
 import type { SearchEvent, Stage, TraceEntry } from "./events";
 import { expandQuery, type ExpansionGenerator } from "./expand";
 import { loadCandidatePages, type ExtractFallback } from "./pages";
 import { normalizeQueryKey, type SearchQuery } from "./query";
+
+const DEFAULT_TIME_BUDGET_MS = 240_000;
+/** Reserves are processed only if at least this much time is left. */
+const RESERVE_MIN_TIME_LEFT_MS = 90_000;
 
 export interface RunRecord {
   status: SearchRunStatus;
@@ -34,6 +39,8 @@ export interface PipelineDeps {
     finish: (runId: string, record: RunRecord) => Promise<void>;
   };
   now?: () => number;
+  /** Total time budget of the run; used to decide whether reserves fit. */
+  timeBudgetMs?: number;
 }
 
 /**
@@ -49,6 +56,7 @@ export async function runSearch(
   signal?: AbortSignal,
 ): Promise<RunRecord> {
   const now = deps.now ?? Date.now;
+  const timeBudgetMs = deps.timeBudgetMs ?? DEFAULT_TIME_BUDGET_MS;
   const startedAt = now();
   const trace: TraceEntry[] = [];
   const record: RunRecord = { status: "running", phrasings: [], candidates: [], trace };
@@ -110,7 +118,7 @@ export async function runSearch(
     }
     if (collected.errors.length > 0) warn(`Часть поисковых запросов не выполнена (${collected.errors.length} из ${expansion.phrasings.length})`);
 
-    const cached = await safeCacheGet(deps, collected.candidates.map((c) => c.domain), log);
+    const cached = await safeCacheGet(deps, [...collected.candidates, ...collected.reserve].map((c) => c.domain), log);
     emit({
       type: "candidates",
       candidates: collected.candidates.map((c) => ({ domain: c.domain, url: c.url, sourceType: c.sourceType, cached: cached.has(c.domain) })),
@@ -125,34 +133,25 @@ export async function runSearch(
       emit({ type: "supplier", profile, cached: true });
     }
 
+    // Wave 1: primary candidates. Wave 2: reserves replace empty results
+    // while enough time budget remains.
     const fresh = collected.candidates.filter((c) => !cached.has(c.domain));
-    if (fresh.length > 0 && !signal?.aborted) {
-      stage("fetching");
-      const loaded = await loadCandidatePages(fresh, { fallback: deps.fallback, abortSignal: signal });
-      for (const r of loaded) for (const f of r.failures) log("fetch_failure", { domain: r.candidate.domain, ...f });
+    const empties = await processWave(fresh, true);
 
-      stage("extracting");
-      await Promise.all(
-        loaded.map(async ({ candidate, pages }) => {
-          if (signal?.aborted) return skip(candidate, "time_budget");
-          const result = await extractProfile(candidate, pages, deps.extract);
-          // A profile finished before the deadline is still valid; only calls
-          // cut off by the deadline are dropped instead of shown as empty cards.
-          if (result.error && signal?.aborted) return skip(candidate, "time_budget");
-          if (result.rejected.length > 0) log("rejected", { domain: candidate.domain, fields: result.rejected });
-          if (result.error) log("error", { domain: candidate.domain, extraction: result.error });
-          suppliers++;
-          record.candidates.push({
-            domain: candidate.domain,
-            sourceType: candidate.sourceType,
-            outcome: result.error ? "extraction_failed" : result.profile.status,
-          });
-          emit({ type: "supplier", profile: result.profile, cached: false });
-          if (!result.error && deps.cache) {
-            await deps.cache.save(result.profile).catch((err) => log("error", `cache save: ${String(err)}`));
-          }
-        }),
-      );
+    const reserves = collected.reserve.slice(0, empties);
+    const timeLeft = timeBudgetMs - (now() - startedAt);
+    if (reserves.length > 0 && !signal?.aborted && timeLeft >= RESERVE_MIN_TIME_LEFT_MS) {
+      log("stage", { reserveWave: reserves.map((c) => c.domain) });
+      for (const c of reserves) {
+        const profile = cached.get(c.domain);
+        if (!profile || suppliers >= MAX_CANDIDATES) continue;
+        suppliers++;
+        record.candidates.push({ domain: c.domain, sourceType: c.sourceType, outcome: "cached" });
+        emit({ type: "supplier", profile, cached: true });
+      }
+      await processWave(reserves.filter((c) => !cached.has(c.domain)), false);
+    } else if (reserves.length > 0) {
+      for (const c of reserves) skip(c, "reserve_no_time");
     }
 
     if (signal?.aborted) {
@@ -163,6 +162,42 @@ export async function runSearch(
   } catch (err) {
     if (err instanceof ConfigError) return finish("failed", { code: "config", message: `Ошибка конфигурации сервера: ${err.message}` });
     return finish(suppliers > 0 ? "partial" : "failed", { code: "internal", message: err instanceof Error ? err.message : String(err) });
+  }
+
+  async function processWave(candidates: Candidate[], announce: boolean): Promise<number> {
+    if (candidates.length === 0 || signal?.aborted) return 0;
+    if (announce) stage("fetching");
+    const loaded = await loadCandidatePages(candidates, { fallback: deps.fallback, abortSignal: signal });
+    for (const r of loaded) for (const f of r.failures) log("fetch_failure", { domain: r.candidate.domain, ...f });
+    if (announce) stage("extracting");
+    let empty = 0;
+    await Promise.all(
+      loaded.map(async ({ candidate, pages }) => {
+        if (signal?.aborted) return skip(candidate, "time_budget");
+        const result = await extractProfile(candidate, pages, deps.extract);
+        // A profile finished before the deadline is still valid; only calls
+        // cut off by the deadline are dropped instead of shown as empty cards.
+        if (result.error && signal?.aborted) return skip(candidate, "time_budget");
+        if (result.rejected.length > 0) log("rejected", { domain: candidate.domain, fields: result.rejected });
+        if (result.error) log("error", { domain: candidate.domain, extraction: result.error });
+
+        if (result.error || isEmptyProfile(result.profile)) {
+          empty++;
+          const reason = result.error ? "extraction_failed" : result.profile.status === "no_data" ? "no_data" : "empty";
+          record.candidates.push({ domain: candidate.domain, sourceType: candidate.sourceType, outcome: reason });
+          emit({ type: "unavailable", domain: candidate.domain, url: candidate.url, reason });
+          return;
+        }
+        if (suppliers >= MAX_CANDIDATES) return skip(candidate, "card_limit");
+        suppliers++;
+        record.candidates.push({ domain: candidate.domain, sourceType: candidate.sourceType, outcome: "ok" });
+        emit({ type: "supplier", profile: result.profile, cached: false });
+        if (deps.cache) {
+          await deps.cache.save(result.profile).catch((err) => log("error", `cache save: ${String(err)}`));
+        }
+      }),
+    );
+    return empty;
   }
 
   function skip(candidate: Candidate, reason: string) {
@@ -177,7 +212,10 @@ async function safeCacheGet(
 ): Promise<Map<string, SupplierProfile>> {
   if (!deps.cache) return new Map();
   try {
-    return await deps.cache.get(domains);
+    const cached = await deps.cache.get(domains);
+    // Older cache entries may hold name-only profiles; reprocess them instead.
+    for (const [domain, profile] of cached) if (isEmptyProfile(profile)) cached.delete(domain);
+    return cached;
   } catch (err) {
     log("error", `cache read: ${String(err)}`);
     return new Map();

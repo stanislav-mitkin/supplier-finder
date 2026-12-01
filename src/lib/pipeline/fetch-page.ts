@@ -57,7 +57,9 @@ function findContactLinks(root: HTMLElement, pageUrl: string): string[] {
       // Ignore malformed hrefs.
     }
   }
-  return [...found].slice(0, 5);
+  // Contacts pages carry phones/emails more often than "about" pages.
+  const isContacts = (u: string) => /contact|kontakt|контакт/i.test(decodeURIComponent(u));
+  return [...found].sort((a, b) => Number(isContacts(b)) - Number(isContacts(a))).slice(0, 5);
 }
 
 export async function fetchPage(url: string, parentSignal?: AbortSignal): Promise<FetchedPage | FetchFailure> {

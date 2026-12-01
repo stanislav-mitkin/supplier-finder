@@ -2,10 +2,13 @@ import type { SearchProvider } from "@/lib/search/types";
 import { dedupeCandidates, prioritizeCandidates, type Candidate, type RankedHit } from "./domains";
 
 export const MAX_CANDIDATES = 8;
+/** Extra candidates processed only to replace empty results. */
+export const MAX_RESERVE = 4;
 const RESULTS_PER_PHRASING = 10;
 
 export interface CollectResult {
   candidates: Candidate[];
+  reserve: Candidate[];
   totalHits: number;
   uniqueDomains: number;
   errors: Array<{ phrasing: string; error: string }>;
@@ -34,8 +37,10 @@ export async function collectCandidates(
   );
   const hits: RankedHit[] = batches.flat();
   const merged = dedupeCandidates(hits);
+  const ranked = prioritizeCandidates(merged, MAX_CANDIDATES + MAX_RESERVE);
   return {
-    candidates: prioritizeCandidates(merged, MAX_CANDIDATES),
+    candidates: ranked.slice(0, MAX_CANDIDATES),
+    reserve: ranked.slice(MAX_CANDIDATES),
     totalHits: hits.length,
     uniqueDomains: merged.length,
     errors,

@@ -18,6 +18,7 @@ export type SearchEvent =
   | { type: "phrasings"; phrasings: string[]; usedFallback: boolean }
   | { type: "candidates"; candidates: CandidateInfo[] }
   | { type: "supplier"; profile: SupplierProfile; cached: boolean }
+  | { type: "unavailable"; domain: string; url: string; reason: "no_data" | "empty" | "extraction_failed" }
   | { type: "warning"; message: string }
   | { type: "done"; status: SearchRunStatus; suppliers: number; durationMs: number }
   | { type: "error"; code: "config" | "provider" | "no_results" | "internal"; message: string };

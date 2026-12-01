@@ -35,7 +35,7 @@ export function SearchProgress({ state }: { state: SearchState }) {
               {step.label}
               {step.stage === "extracting" && total > 0 && (
                 <span className="tabular-nums text-muted-foreground">
-                  {state.suppliers.length}/{total}
+                  {state.suppliers.length + state.unavailable.length}/{total}
                 </span>
               )}
             </li>
